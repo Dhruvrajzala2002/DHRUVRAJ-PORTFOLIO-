@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, Code2 } from 'lucide-react';
-import MagneticWrapper from './MagneticWrapper';
+import { Menu, X, Code2 } from 'lucide-react';
+
 
 const Navbar = ({ activeSection, scrollToSection }) => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -134,20 +134,6 @@ const Navbar = ({ activeSection, scrollToSection }) => {
           })}
         </nav>
 
-        {/* Action CTA Button */}
-        <div className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <MagneticWrapper strength={0.3}>
-            <button
-              onClick={() => handleNavClick('contact')}
-              className="btn btn-primary btn-sm"
-              style={{ fontWeight: 700 }}
-            >
-              <span>Let's Talk</span>
-              <ArrowUpRight size={16} />
-            </button>
-          </MagneticWrapper>
-        </div>
-
         {/* Mobile Hamburger Toggle Button */}
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -221,15 +207,6 @@ const Navbar = ({ activeSection, scrollToSection }) => {
                 </a>
               );
             })}
-
-            <button
-              onClick={() => handleNavClick('contact')}
-              className="btn btn-primary"
-              style={{ marginTop: '8px', width: '100%', justifyContent: 'center' }}
-            >
-              <span>Let's Talk</span>
-              <ArrowUpRight size={18} />
-            </button>
           </motion.div>
         )}
       </AnimatePresence>

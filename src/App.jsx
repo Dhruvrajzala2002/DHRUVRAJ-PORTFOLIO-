@@ -13,8 +13,8 @@ import GlobalBackground3D from './components/GlobalBackground3D';
 import LoadingScreen from './components/LoadingScreen';
 import MouseSpotlight from './components/MouseSpotlight';
 import ScrollProgressBar from './components/ScrollProgressBar';
-import FloatingAIBot from './components/FloatingAIBot';
 import { motion, AnimatePresence } from 'framer-motion';
+
 import { CheckCircle, Cpu } from 'lucide-react';
 
 function App() {
@@ -108,9 +108,6 @@ function App() {
 
       {/* Footer */}
       <Footer scrollToSection={scrollToSection} />
-
-      {/* Floating Interactive AI Assistant Mascot */}
-      <FloatingAIBot scrollToSection={scrollToSection} />
 
       {/* Interactive Modals */}
       <ProjectModal
