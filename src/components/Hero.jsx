@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Download, MessageSquare, Code, Cpu, Sparkles, Terminal, CheckCircle2, ShieldCheck, FileText, Box, Brain, Database } from 'lucide-react';
+import { ArrowRight, Download, MessageSquare, Code, Cpu, Sparkles, Terminal, CheckCircle2, ShieldCheck, FileText, Box, Database } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import MagneticWrapper from './MagneticWrapper';
 
@@ -246,29 +246,7 @@ const Hero = ({ scrollToSection, onOpenResumeModal }) => {
                 <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#FFFFFF' }}>AI Specialist</span>
               </motion.div>
 
-              {/* Floating Badge 2: Top-Left (AI & ML) */}
-              <motion.div
-                animate={{ y: [0, 8, 0], x: [0, -2, 0] }}
-                transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-                style={{
-                  position: 'absolute',
-                  top: '18%',
-                  left: '-20px',
-                  backgroundColor: 'rgba(10, 8, 22, 0.9)',
-                  border: '1px solid rgba(0, 212, 255, 0.4)',
-                  backdropFilter: 'blur(16px)',
-                  borderRadius: '9999px',
-                  padding: '8px 16px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  boxShadow: '0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 212, 255, 0.25)',
-                  zIndex: 4,
-                }}
-              >
-                <Brain size={16} color="var(--accent-primary)" />
-                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#FFFFFF' }}>AI & ML Models</span>
-              </motion.div>
+
 
               {/* Floating Badge 3: Bottom-Left (Full Stack Web) */}
               <motion.div
