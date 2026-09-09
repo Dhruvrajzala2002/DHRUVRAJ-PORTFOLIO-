@@ -51,7 +51,7 @@ const Navbar = ({ activeSection, scrollToSection }) => {
         borderBottom: isScrolled ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid transparent',
       }}
     >
-      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div className="container" style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '100%' }}>
         {/* Brand Logo */}
         <a
           href="#home"
@@ -68,6 +68,7 @@ const Navbar = ({ activeSection, scrollToSection }) => {
             fontWeight: 800,
             fontSize: '1.25rem',
             letterSpacing: '-0.02em',
+            zIndex: 2,
           }}
         >
           <div
@@ -91,8 +92,24 @@ const Navbar = ({ activeSection, scrollToSection }) => {
           </span>
         </a>
 
-        {/* Desktop Navigation Links */}
-        <nav className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
+        {/* Desktop Navigation Links (Centered) */}
+        <nav
+          className="desktop-nav"
+          style={{
+            position: 'absolute',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '28px',
+            backgroundColor: 'rgba(255, 255, 255, 0.03)',
+            padding: '8px 24px',
+            borderRadius: '9999px',
+            border: '1px solid rgba(255, 255, 255, 0.08)',
+            backdropFilter: 'blur(12px)',
+          }}
+        >
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
             return (
@@ -110,7 +127,7 @@ const Navbar = ({ activeSection, scrollToSection }) => {
                   fontWeight: isActive ? 700 : 500,
                   transition: 'color 0.2s ease',
                   position: 'relative',
-                  padding: '4px 0',
+                  padding: '4px 2px',
                 }}
               >
                 {link.label}
