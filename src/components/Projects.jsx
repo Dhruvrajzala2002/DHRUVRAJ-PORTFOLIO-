@@ -113,21 +113,16 @@ const Projects = ({ onSelectProject }) => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.2 }}
             >
-              <Tilt3D maxTilt={5} glare={true}>
+              <Tilt3D maxTilt={4} glare={true}>
                 <div
                   className="glass-card"
                   style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                    gap: '40px',
-                    padding: '40px',
-                    alignItems: 'center',
+                    padding: '36px',
                     borderRadius: '24px',
+                    border: '1px solid var(--border-subtle)',
+                    background: 'linear-gradient(135deg, rgba(15, 15, 20, 0.9) 0%, rgba(10, 10, 15, 0.95) 100%)',
                   }}
                 >
-              {/* Project Details Left Column */}
-              <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                <div>
                   {/* Top Meta Line */}
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
                     <span
@@ -142,12 +137,12 @@ const Projects = ({ onSelectProject }) => {
                     </span>
                     <span
                       style={{
-                        padding: '4px 12px',
+                        padding: '5px 14px',
                         borderRadius: 'var(--radius-full)',
                         backgroundColor: 'var(--accent-primary-subtle)',
                         border: '1px solid var(--border-accent)',
-                        fontSize: '0.75rem',
-                        fontWeight: 600,
+                        fontSize: '0.78rem',
+                        fontWeight: 700,
                         color: 'var(--accent-primary)',
                       }}
                     >
@@ -158,40 +153,40 @@ const Projects = ({ onSelectProject }) => {
                   <h3 style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '8px' }}>
                     {project.title}
                   </h3>
-                  <p style={{ fontSize: '0.9rem', color: 'var(--accent-primary)', fontWeight: 600, marginBottom: '16px' }}>
+                  <p style={{ fontSize: '0.95rem', color: 'var(--accent-primary)', fontWeight: 600, marginBottom: '16px' }}>
                     {project.subtitle}
                   </p>
 
-                  <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '24px' }}>
+                  <p style={{ fontSize: '0.98rem', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '22px' }}>
                     {project.description}
                   </p>
 
                   {/* Feature Checklist */}
-                  <div style={{ marginBottom: '28px' }}>
-                    <h4 style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)', marginBottom: '12px' }}>
+                  <div style={{ marginBottom: '24px' }}>
+                    <h4 style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)', marginBottom: '12px' }}>
                       Key Features
                     </h4>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '10px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
                       {project.features.map((feat, fIdx) => (
                         <div key={fIdx} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <CheckCircle2 size={15} color="var(--accent-primary)" />
-                          <span style={{ fontSize: '0.875rem', color: 'var(--text-primary)', fontWeight: 500 }}>{feat}</span>
+                          <CheckCircle2 size={15} color="var(--accent-primary)" style={{ flexShrink: 0 }} />
+                          <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)', fontWeight: 500 }}>{feat}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   {/* Tech Tags */}
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '32px' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '28px' }}>
                     {project.tags.map((tag, tIdx) => (
                       <span
                         key={tIdx}
                         style={{
                           padding: '6px 14px',
-                          borderRadius: 'var(--radius-sm)',
+                          borderRadius: '8px',
                           backgroundColor: 'rgba(255, 255, 255, 0.04)',
                           border: '1px solid var(--border-subtle)',
-                          fontSize: '0.8rem',
+                          fontSize: '0.82rem',
                           fontFamily: 'var(--font-mono)',
                           color: 'var(--text-secondary)',
                         }}
@@ -200,92 +195,35 @@ const Projects = ({ onSelectProject }) => {
                       </span>
                     ))}
                   </div>
-                </div>
 
-                {/* Action Buttons */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
-                  <button
-                    onClick={() => onSelectProject(project)}
-                    className="btn btn-primary btn-sm"
-                  >
-                    <Eye size={16} />
-                    <span>View Project</span>
-                  </button>
+                  {/* Action Buttons */}
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', paddingTop: '16px', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}>
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary btn-sm"
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <Eye size={16} />
+                      <span>View Live Project</span>
+                      <ExternalLink size={14} />
+                    </a>
 
-                  <button
-                    onClick={() => onSelectProject(project)}
-                    className="btn btn-secondary btn-sm"
-                  >
-                    <GithubIcon size={16} />
-                    <span>GitHub Code</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Visual Interactive Preview Box */}
-              <div
-                style={{
-                  background: 'linear-gradient(145deg, rgba(20, 20, 20, 0.9) 0%, rgba(10, 10, 10, 0.95) 100%)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '24px',
-                  position: 'relative',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '16px',
-                  boxShadow: 'inset 0 0 20px rgba(0,0,0,0.5)',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '12px', borderBottom: '1px solid var(--border-subtle)' }}>
-                  <span style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
-                    System Architecture & Demo
-                  </span>
-                  <Sparkles size={16} color="var(--accent-primary)" />
-                </div>
-
-                <div style={{ padding: '16px', backgroundColor: 'rgba(5,5,5,0.7)', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.03)' }}>
-                  <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--accent-primary)', marginBottom: '4px' }}>
-                    Core Architecture:
-                  </div>
-                  <div style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                    {project.details.architecture}
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-secondary btn-sm"
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <GithubIcon size={16} />
+                      <span>GitHub Code</span>
+                      <ExternalLink size={14} />
+                    </a>
                   </div>
                 </div>
-
-                <div style={{ padding: '16px', backgroundColor: 'rgba(5,5,5,0.7)', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.03)' }}>
-                  <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '4px' }}>
-                    Impact & Capabilities:
-                  </div>
-                  <div style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                    {project.details.impact}
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => onSelectProject(project)}
-                  style={{
-                    marginTop: '8px',
-                    width: '100%',
-                    padding: '12px',
-                    borderRadius: '10px',
-                    backgroundColor: 'var(--accent-primary-subtle)',
-                    border: '1px solid var(--border-accent)',
-                    color: 'var(--accent-primary)',
-                    fontWeight: 700,
-                    fontSize: '0.875rem',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px',
-                  }}
-                >
-                  <span>Explore Interactive Case Study</span>
-                  <ExternalLink size={15} />
-                </button>
-              </div>
-              </div>
-            </Tilt3D>
+              </Tilt3D>
           </motion.div>
           ))}
         </div>
