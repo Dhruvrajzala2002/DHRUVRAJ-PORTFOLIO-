@@ -1,109 +1,48 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Award, CheckCircle2, ChevronLeft, ChevronRight, ExternalLink, Sparkles, ShieldCheck, Calendar, BookOpen, Layers } from 'lucide-react';
+import { Award, CheckCircle2, ShieldCheck, Sparkles, Trophy, Building2, Users, ExternalLink, Calendar, FileText, CheckCircle } from 'lucide-react';
 
 const Certifications = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [dragDirection, setDragDirection] = useState(0);
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
-  const certificates = [
-    {
-      id: 'cert-1',
-      title: 'Artificial Intelligence & Machine Learning',
-      organization: 'Parul University & AI Specialization Track',
-      date: '2025',
-      credentialId: 'MCA-AI-2025-089',
-      category: 'Artificial Intelligence',
-      badge: 'Advanced Specialization',
-      color: '#00D4FF',
-      gradient: 'linear-gradient(135deg, rgba(0, 212, 255, 0.15) 0%, rgba(100, 255, 218, 0.05) 100%)',
-      borderColor: 'rgba(0, 212, 255, 0.4)',
-      iconEmoji: '🤖',
-      description: 'Comprehensive specialization covering Neural Networks, Deep Learning architectures, LLM prompt engineering, OpenAI APIs integration, and intelligent automation systems.',
-      skills: ['OpenAI GPT APIs', 'Deep Learning', 'Neural Networks', 'Python AI Scripting', 'Prompt Engineering'],
-      highlights: [
-        'Mastery in fine-tuning prompt workflows & streaming responses',
-        'End-to-end integration of AI APIs with frontend interfaces',
-        'Theoretical & applied knowledge of MCA AI syllabus',
-      ],
-      verified: true,
-    },
-    {
-      id: 'cert-2',
-      title: 'Full Stack Web Development & Modern React',
-      organization: 'Professional Web Engineering Track',
-      date: '2024',
-      credentialId: 'FS-REACT-2024-412',
-      category: 'Full Stack Engineering',
-      badge: 'Certified Professional',
-      color: '#64FFDA',
-      gradient: 'linear-gradient(135deg, rgba(100, 255, 218, 0.15) 0%, rgba(0, 212, 255, 0.05) 100%)',
-      borderColor: 'rgba(100, 255, 218, 0.4)',
-      iconEmoji: '💻',
-      description: 'Professional certification demonstrating proficiency in full-lifecycle web development, modular React 19 architecture, asynchronous state, REST API integration, and responsive UI.',
-      skills: ['React.js (v19)', 'Node.js', 'JavaScript ES6+', 'Modern CSS3 / Glassmorphism', 'RESTful APIs'],
-      highlights: [
-        'Component lifecycle optimization & custom hooks design',
-        'State management & asynchronous promise handling',
-        'Responsive mobile-first architecture & accessibility',
-      ],
-      verified: true,
-    },
-    {
-      id: 'cert-3',
-      title: 'Python for Data Structures & Algorithms',
-      organization: 'Core Computer Science & Programming',
-      date: '2023',
-      credentialId: 'PY-DSA-2023-771',
-      category: 'Core Programming',
-      badge: 'Distinction Certified',
-      color: '#FFD21F',
-      gradient: 'linear-gradient(135deg, rgba(255, 210, 31, 0.15) 0%, rgba(255, 140, 0, 0.05) 100%)',
-      borderColor: 'rgba(255, 210, 31, 0.4)',
-      iconEmoji: '🐍',
-      description: 'Rigorous validation of Python programming, object-oriented software engineering principles, algorithmic problem solving, recursion, memory optimization, and backend scripting.',
-      skills: ['Python 3', 'Object-Oriented Programming (OOP)', 'Data Structures', 'Algorithmic Optimization', 'Automation'],
-      highlights: [
-        'Clean, modular code design following PEP 8 standards',
-        'Efficient sorting, searching & graph traversal algorithms',
-        'High performance script automation & data manipulation',
-      ],
-      verified: true,
-    },
-    {
-      id: 'cert-4',
-      title: 'Relational Database Design & MySQL Optimization',
-      organization: 'Database Systems & SQL Management',
-      date: '2023',
-      credentialId: 'DB-MYSQL-2023-520',
-      category: 'Database Systems',
-      badge: 'Verified Credential',
-      color: '#38BDF8',
-      gradient: 'linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(129, 140, 248, 0.05) 100%)',
-      borderColor: 'rgba(56, 189, 248, 0.4)',
-      iconEmoji: '🐬',
-      description: 'Specialized certification in relational database schema modeling, complex SQL multi-table joins, subqueries, normalization (1NF to 3NF), index optimization, and ACID transactions.',
-      skills: ['MySQL RDBMS', 'Relational Schema Design', 'Complex SQL Queries & Joins', 'Database Indexing', 'Transactions (ACID)'],
-      highlights: [
-        'Normalized schema design preventing data redundancy',
-        'Optimized query execution plans with indexing',
-        'Foreign key constraints and data integrity maintenance',
-      ],
-      verified: true,
-    },
-  ];
-
-  const handleNext = () => {
-    setDragDirection(1);
-    setCurrentIndex((prev) => (prev + 1) % certificates.length);
+  const certData = {
+    title: 'Smart India Hackathon (SIH) 2026',
+    subtitle: 'Institute-Level Internal Hackathon & National Nomination Round',
+    issuer: 'Parul University (Technical Events Cell)',
+    recognizedBy: 'Ministry of Education (Govt. of India) • AICTE • MHRD Innovation Cell',
+    recipient: 'Mr. Dhruvraj Zala',
+    year: '2026',
+    badge: 'National Hackathon Selection',
+    color: '#00D4FF',
+    accentColor: '#FFD21F',
+    description:
+      'Awarded for active participation and selection in the Smart India Hackathon (SIH) 2026 Institute-Level Internal Hackathon organised by the Technical Events Cell, Parul University. Conducted as the official selection process for nominating teams to the prestigious SIH 2026 National-Level Round.',
+    partners: [
+      { name: 'Ministry of Education', role: 'Government of India' },
+      { name: 'AICTE', role: 'Technical Education Council' },
+      { name: 'MHRD Innovation Cell', role: 'Innovation Division' },
+      { name: 'Parul University', role: 'Technical Events Cell' },
+    ],
+    highlights: [
+      'Successfully competed in SIH-2026 internal rounds among top engineering & MCA teams.',
+      'Demonstrated high-impact technical problem solving, system architecture & teamwork.',
+      'Officially recognized by Provost Prof. (Dr.) K. N. Madhusoodanan & Pro-VC Dr. Kunjal Sinha.',
+      'Part of the university nomination track for the SIH 2026 National Grand Finale.',
+    ],
+    skills: [
+      'Smart India Hackathon',
+      'AI & Full-Stack Prototyping',
+      'System Architecture',
+      'Rapid Problem Solving',
+      'Technical Presentation',
+      'Team Leadership',
+    ],
+    signatories: [
+      { name: 'Dr. Jay Gandhi', designation: 'Senior Manager, Technical Events Cell' },
+      { name: 'Dr. Kunjal Sinha', designation: 'Pro-Vice Chancellor, Parul University' },
+      { name: 'Prof. (Dr.) K. N. Madhusoodanan', designation: 'Provost, Parul University' },
+    ],
   };
-
-  const handlePrev = () => {
-    setDragDirection(-1);
-    setCurrentIndex((prev) => (prev - 1 + certificates.length) % certificates.length);
-  };
-
-  const currentCert = certificates[currentIndex];
 
   return (
     <section id="certifications" className="section section-alt" style={{ position: 'relative', overflow: 'hidden' }}>
@@ -111,12 +50,12 @@ const Certifications = () => {
       <div
         style={{
           position: 'absolute',
-          top: '30%',
+          top: '25%',
           left: '50%',
           transform: 'translateX(-50%)',
-          width: '600px',
-          height: '400px',
-          background: 'radial-gradient(ellipse, rgba(0, 212, 255, 0.06) 0%, rgba(0, 0, 0, 0) 70%)',
+          width: '700px',
+          height: '450px',
+          background: 'radial-gradient(ellipse, rgba(0, 212, 255, 0.07) 0%, rgba(255, 210, 31, 0.03) 40%, rgba(0, 0, 0, 0) 70%)',
           pointerEvents: 'none',
           zIndex: 0,
         }}
@@ -129,382 +68,273 @@ const Certifications = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          style={{ marginBottom: '40px', textAlign: 'center' }}
+          style={{ marginBottom: '45px', textAlign: 'center' }}
         >
           <div className="section-tag" style={{ margin: '0 auto 12px' }}>
-            <Award size={14} />
-            <span>Credentials & Achievements</span>
+            <Trophy size={14} color="#FFD21F" />
+            <span>Honors & Certifications</span>
           </div>
           <h2 className="section-title">
-            Certifications & <span className="text-gold">Accreditations</span>
+            Official <span className="text-gold">Accreditation</span>
           </h2>
           <p className="section-subtitle" style={{ margin: '0 auto', maxWidth: '650px' }}>
-            Swipe or use controls to browse verified certifications across Artificial Intelligence, Full-Stack development, and Core Programming.
+            Verified certificate of achievement and national competition recognition.
           </p>
         </motion.div>
 
-        {/* Swipe Card Deck Area */}
-        <div
-          style={{
-            maxWidth: '820px',
-            margin: '0 auto',
-            position: 'relative',
-            minHeight: '440px',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-          }}
-        >
-          {/* Main Card Viewport */}
-          <div
+        {/* Featured Certificate Card */}
+        <div style={{ maxWidth: '920px', margin: '0 auto' }}>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="glass-card"
             style={{
               position: 'relative',
-              width: '100%',
-              minHeight: '400px',
-              perspective: '1200px',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
+              background: 'linear-gradient(135deg, rgba(10, 15, 25, 0.95) 0%, rgba(8, 8, 12, 0.98) 100%)',
+              backdropFilter: 'blur(20px)',
+              WebkitBackdropFilter: 'blur(20px)',
+              border: '1px solid rgba(0, 212, 255, 0.35)',
+              borderRadius: '24px',
+              padding: '40px',
+              boxShadow: '0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 212, 255, 0.15)',
+              overflow: 'hidden',
             }}
           >
-            {/* Background Peek Card (Next card shadow effect) */}
+            {/* Top Glowing Gradient Accent Line */}
             <div
               style={{
                 position: 'absolute',
-                top: '16px',
-                width: '92%',
-                height: '100%',
-                backgroundColor: 'rgba(13, 13, 13, 0.6)',
-                border: '1px solid rgba(255, 255, 255, 0.05)',
-                borderRadius: '24px',
-                transform: 'scale(0.95)',
-                zIndex: 1,
-                pointerEvents: 'none',
-                filter: 'blur(2px)',
-                opacity: 0.5,
+                top: 0,
+                left: 0,
+                right: 0,
+                height: '3px',
+                background: 'linear-gradient(90deg, #00D4FF 0%, #FFD21F 50%, #64FFDA 100%)',
               }}
             />
 
-            {/* Active Swipeable Card with Framer Motion Drag */}
-            <AnimatePresence mode="wait" custom={dragDirection}>
-              <motion.div
-                key={currentCert.id}
-                custom={dragDirection}
-                initial={{ opacity: 0, x: dragDirection * 80, scale: 0.95 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: -dragDirection * 80, scale: 0.95 }}
-                transition={{ duration: 0.35, ease: [0.25, 1, 0.5, 1] }}
-                drag="x"
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.2}
-                onDragEnd={(e, { offset, velocity }) => {
-                  const swipeThreshold = 50;
-                  if (offset.x < -swipeThreshold || velocity.x < -300) {
-                    handleNext();
-                  } else if (offset.x > swipeThreshold || velocity.x > 300) {
-                    handlePrev();
-                  }
-                }}
-                className="glass-card cert-swipe-card"
-                style={{
-                  position: 'relative',
-                  width: '100%',
-                  background: 'rgba(10, 10, 12, 0.92)',
-                  backdropFilter: 'blur(20px)',
-                  WebkitBackdropFilter: 'blur(20px)',
-                  border: `1px solid ${currentCert.borderColor}`,
-                  borderRadius: '24px',
-                  padding: '36px',
-                  boxShadow: `0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px ${currentCert.color}22`,
-                  zIndex: 2,
-                  cursor: 'grab',
-                  userSelect: 'none',
-                  touchAction: 'pan-y',
-                }}
-                whileTap={{ cursor: 'grabbing' }}
-              >
-                {/* Top Header Strip */}
+            {/* Header Logos & Badges Row */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '16px',
+                marginBottom: '28px',
+                paddingBottom: '20px',
+                borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+              }}
+            >
+              {/* Event & Category Info */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                 <div
                   style={{
+                    width: '54px',
+                    height: '54px',
+                    borderRadius: '16px',
+                    background: 'linear-gradient(135deg, rgba(0, 212, 255, 0.2) 0%, rgba(255, 210, 31, 0.15) 100%)',
+                    border: '1px solid rgba(0, 212, 255, 0.4)',
                     display: 'flex',
                     alignItems: 'center',
-                    justifyContent: 'space-between',
-                    flexWrap: 'wrap',
-                    gap: '12px',
-                    marginBottom: '20px',
+                    justifyContent: 'center',
+                    fontSize: '1.8rem',
+                    boxShadow: '0 0 20px rgba(0, 212, 255, 0.25)',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <div
-                      style={{
-                        fontSize: '1.8rem',
-                        width: '48px',
-                        height: '48px',
-                        borderRadius: '14px',
-                        background: currentCert.gradient,
-                        border: `1px solid ${currentCert.borderColor}`,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        boxShadow: `0 0 15px ${currentCert.color}33`,
-                      }}
-                    >
-                      {currentCert.iconEmoji}
-                    </div>
-                    <div>
-                      <div
-                        style={{
-                          fontSize: '0.78rem',
-                          color: currentCert.color,
-                          fontWeight: 700,
-                          textTransform: 'uppercase',
-                          letterSpacing: '1px',
-                        }}
-                      >
-                        {currentCert.category}
-                      </div>
-                      <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <span>{currentCert.organization}</span>
-                      </div>
-                    </div>
+                  🏆
+                </div>
+                <div>
+                  <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#00D4FF', textTransform: 'uppercase', letterSpacing: '1.2px' }}>
+                    GOVERNMENT OF INDIA & PARUL UNIVERSITY
                   </div>
-
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span
-                      style={{
-                        padding: '5px 12px',
-                        borderRadius: '9999px',
-                        fontSize: '0.75rem',
-                        fontWeight: 700,
-                        backgroundColor: `${currentCert.color}15`,
-                        color: currentCert.color,
-                        border: `1px solid ${currentCert.color}44`,
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                      }}
-                    >
-                      <ShieldCheck size={13} />
-                      {currentCert.badge}
-                    </span>
-                    <span
-                      style={{
-                        padding: '5px 10px',
-                        borderRadius: '9999px',
-                        fontSize: '0.75rem',
-                        fontWeight: 600,
-                        backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                        color: 'var(--text-secondary)',
-                        border: '1px solid rgba(255, 255, 255, 0.08)',
-                      }}
-                    >
-                      {currentCert.date}
-                    </span>
+                  <div style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
+                    SIH-2026 Technical Events Cell
                   </div>
                 </div>
+              </div>
 
-                {/* Certificate Title */}
-                <h3
+              {/* Verified Pill Badges */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                <span
                   style={{
-                    fontSize: '1.45rem',
-                    fontWeight: 800,
+                    padding: '6px 14px',
+                    borderRadius: '9999px',
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    backgroundColor: 'rgba(255, 210, 31, 0.12)',
+                    color: '#FFD21F',
+                    border: '1px solid rgba(255, 210, 31, 0.35)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                  }}
+                >
+                  <Sparkles size={14} />
+                  {certData.badge}
+                </span>
+
+                <span
+                  style={{
+                    padding: '6px 14px',
+                    borderRadius: '9999px',
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    backgroundColor: 'rgba(0, 212, 255, 0.12)',
+                    color: '#00D4FF',
+                    border: '1px solid rgba(0, 212, 255, 0.35)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                  }}
+                >
+                  <ShieldCheck size={14} />
+                  Verified Credential
+                </span>
+
+                <span
+                  style={{
+                    padding: '6px 12px',
+                    borderRadius: '9999px',
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    backgroundColor: 'rgba(255, 255, 255, 0.05)',
                     color: 'var(--text-primary)',
-                    marginBottom: '14px',
-                    lineHeight: 1.3,
+                    border: '1px solid rgba(255, 255, 255, 0.1)',
                   }}
                 >
-                  {currentCert.title}
-                </h3>
+                  {certData.year}
+                </span>
+              </div>
+            </div>
 
-                {/* Description */}
-                <p
-                  style={{
-                    color: 'var(--text-secondary)',
-                    fontSize: '0.94rem',
-                    lineHeight: 1.6,
-                    marginBottom: '22px',
-                  }}
-                >
-                  {currentCert.description}
-                </p>
+            {/* Certificate Title */}
+            <div style={{ marginBottom: '20px' }}>
+              <h3
+                style={{
+                  fontSize: '1.75rem',
+                  fontWeight: 800,
+                  color: 'var(--text-primary)',
+                  marginBottom: '8px',
+                  lineHeight: 1.25,
+                }}
+              >
+                {certData.title}
+              </h3>
+              <div style={{ fontSize: '1.05rem', color: '#64FFDA', fontWeight: 600 }}>
+                {certData.subtitle}
+              </div>
+            </div>
 
-                {/* Key Highlights */}
-                <div style={{ marginBottom: '22px' }}>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                    Key Competencies Verified:
-                  </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '8px' }}>
-                    {currentCert.highlights.map((h, i) => (
-                      <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
-                        <CheckCircle2 size={14} color={currentCert.color} style={{ flexShrink: 0 }} />
-                        <span>{h}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Skills Tags */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '24px' }}>
-                  {currentCert.skills.map((skill, index) => (
-                    <span
-                      key={index}
-                      style={{
-                        padding: '4px 12px',
-                        borderRadius: '8px',
-                        fontSize: '0.78rem',
-                        fontWeight: 600,
-                        backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                        color: 'var(--text-primary)',
-                        border: '1px solid rgba(255, 255, 255, 0.08)',
-                      }}
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Card Footer: Credential ID & Swipe Hint */}
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    paddingTop: '16px',
-                    borderTop: '1px solid rgba(255, 255, 255, 0.06)',
-                    flexWrap: 'wrap',
-                    gap: '10px',
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                    <span style={{ fontFamily: 'monospace', color: 'var(--text-secondary)' }}>ID: {currentCert.credentialId}</span>
-                    <span>•</span>
-                    <span style={{ color: '#64FFDA', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                      <CheckCircle2 size={12} /> Verified
-                    </span>
-                  </div>
-
-                  <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <span>👈 Swipe or drag card 👉</span>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Navigation Controls & Pagination */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              width: '100%',
-              maxWidth: '500px',
-              marginTop: '28px',
-              gap: '16px',
-            }}
-          >
-            {/* Prev Button */}
-            <button
-              onClick={handlePrev}
-              aria-label="Previous certificate"
+            {/* Description Text */}
+            <p
               style={{
-                width: '46px',
-                height: '46px',
-                borderRadius: '50%',
-                background: 'rgba(15, 15, 20, 0.9)',
-                border: '1px solid var(--border-subtle)',
-                color: 'var(--text-primary)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                boxShadow: '0 4px 15px rgba(0, 0, 0, 0.4)',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'var(--accent-primary)';
-                e.currentTarget.style.transform = 'scale(1.08)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--border-subtle)';
-                e.currentTarget.style.transform = 'scale(1)';
+                color: 'var(--text-secondary)',
+                fontSize: '0.98rem',
+                lineHeight: 1.7,
+                marginBottom: '26px',
               }}
             >
-              <ChevronLeft size={22} />
-            </button>
+              {certData.description}
+            </p>
 
-            {/* Pagination Dots */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              {certificates.map((cert, index) => {
-                const isActive = index === currentIndex;
-                return (
-                  <button
-                    key={cert.id}
-                    onClick={() => {
-                      setDragDirection(index > currentIndex ? 1 : -1);
-                      setCurrentIndex(index);
-                    }}
-                    aria-label={`Go to certificate ${index + 1}`}
+            {/* Official Partner Authorities */}
+            <div style={{ marginBottom: '26px' }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+                Organizing & Backing Bodies:
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '10px' }}>
+                {certData.partners.map((p, idx) => (
+                  <div
+                    key={idx}
                     style={{
-                      width: isActive ? '28px' : '8px',
-                      height: '8px',
-                      borderRadius: '9999px',
-                      backgroundColor: isActive ? currentCert.color : 'rgba(255, 255, 255, 0.15)',
-                      border: 'none',
-                      cursor: 'pointer',
-                      transition: 'all 0.3s ease',
-                      boxShadow: isActive ? `0 0 10px ${currentCert.color}` : 'none',
+                      padding: '12px 14px',
+                      borderRadius: '12px',
+                      background: 'rgba(255, 255, 255, 0.03)',
+                      border: '1px solid rgba(255, 255, 255, 0.06)',
                     }}
-                  />
-                );
-              })}
+                  >
+                    <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--text-primary)', marginBottom: '2px' }}>
+                      {p.name}
+                    </div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                      {p.role}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            {/* Counter Text (01 / 04) */}
-            <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-secondary)', fontFamily: 'monospace' }}>
-              <span style={{ color: currentCert.color }}>0{currentIndex + 1}</span> / 0{certificates.length}
+            {/* Key Highlights */}
+            <div style={{ marginBottom: '26px' }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+                Participation Highlights:
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '10px' }}>
+                {certData.highlights.map((h, i) => (
+                  <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+                    <CheckCircle2 size={16} color="#00D4FF" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <span>{h}</span>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            {/* Next Button */}
-            <button
-              onClick={handleNext}
-              aria-label="Next certificate"
+            {/* Skills & Domains */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '30px' }}>
+              {certData.skills.map((skill, index) => (
+                <span
+                  key={index}
+                  style={{
+                    padding: '6px 14px',
+                    borderRadius: '8px',
+                    fontSize: '0.82rem',
+                    fontWeight: 600,
+                    backgroundColor: 'rgba(0, 212, 255, 0.06)',
+                    color: 'var(--text-primary)',
+                    border: '1px solid rgba(0, 212, 255, 0.2)',
+                  }}
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+
+            {/* Signatories & Official Verification Footer */}
+            <div
               style={{
-                width: '46px',
-                height: '46px',
-                borderRadius: '50%',
-                background: 'rgba(15, 15, 20, 0.9)',
-                border: '1px solid var(--border-subtle)',
-                color: 'var(--text-primary)',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                boxShadow: '0 4px 15px rgba(0, 0, 0, 0.4)',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'var(--accent-primary)';
-                e.currentTarget.style.transform = 'scale(1.08)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--border-subtle)';
-                e.currentTarget.style.transform = 'scale(1)';
+                justifyContent: 'space-between',
+                paddingTop: '20px',
+                borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+                flexWrap: 'wrap',
+                gap: '16px',
               }}
             >
-              <ChevronRight size={22} />
-            </button>
-          </div>
+              <div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '4px' }}>
+                  CERTIFIED CANDIDATE:
+                </div>
+                <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#FFD21F', letterSpacing: '0.5px' }}>
+                  {certData.recipient}
+                </div>
+              </div>
+
+              {/* Signatories List */}
+              <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+                {certData.signatories.map((sig, idx) => (
+                  <div key={idx} style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                    <div style={{ fontWeight: 600, color: 'var(--text-secondary)' }}>{sig.name}</div>
+                    <div>{sig.designation}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 640px) {
-          .cert-swipe-card {
-            padding: 24px !important;
-          }
-        }
-      `}</style>
     </section>
   );
 };
