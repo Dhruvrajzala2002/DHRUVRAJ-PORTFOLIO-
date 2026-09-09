@@ -103,12 +103,12 @@ const Navbar = ({ activeSection, scrollToSection }) => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: '28px',
-            backgroundColor: 'rgba(255, 255, 255, 0.03)',
-            padding: '8px 24px',
+            gap: '24px',
+            backgroundColor: 'rgba(9, 24, 42, 0.65)',
+            padding: '8px 22px',
             borderRadius: '9999px',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
-            backdropFilter: 'blur(12px)',
+            border: '1px solid rgba(53, 207, 255, 0.2)',
+            backdropFilter: 'blur(16px)',
           }}
         >
           {navLinks.map((link) => {
@@ -124,11 +124,11 @@ const Navbar = ({ activeSection, scrollToSection }) => {
                 style={{
                   color: isActive ? 'var(--accent-primary)' : 'var(--text-secondary)',
                   textDecoration: 'none',
-                  fontSize: '0.925rem',
+                  fontSize: '0.9rem',
                   fontWeight: isActive ? 700 : 500,
                   transition: 'color 0.2s ease',
                   position: 'relative',
-                  padding: '4px 2px',
+                  padding: '4px 4px',
                 }}
               >
                 {link.label}
@@ -143,6 +143,7 @@ const Navbar = ({ activeSection, scrollToSection }) => {
                       height: '2px',
                       backgroundColor: 'var(--accent-primary)',
                       borderRadius: '2px',
+                      boxShadow: '0 0 10px var(--accent-primary)',
                     }}
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
@@ -151,6 +152,37 @@ const Navbar = ({ activeSection, scrollToSection }) => {
             );
           })}
         </nav>
+
+        {/* Right Connect CTA Button */}
+        <div className="desktop-nav" style={{ zIndex: 2 }}>
+          <button
+            onClick={() => handleNavClick('contact')}
+            style={{
+              padding: '8px 18px',
+              borderRadius: '9999px',
+              background: 'rgba(9, 24, 42, 0.75)',
+              border: '1px solid rgba(53, 207, 255, 0.35)',
+              color: 'var(--text-primary)',
+              fontSize: '0.875rem',
+              fontWeight: 600,
+              cursor: 'pointer',
+              transition: 'all 0.25s ease',
+              backdropFilter: 'blur(12px)',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = 'var(--accent-primary)';
+              e.currentTarget.style.boxShadow = '0 0 15px rgba(53, 207, 255, 0.4)';
+              e.currentTarget.style.color = 'var(--accent-primary)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = 'rgba(53, 207, 255, 0.35)';
+              e.currentTarget.style.boxShadow = 'none';
+              e.currentTarget.style.color = 'var(--text-primary)';
+            }}
+          >
+            Let's Connect
+          </button>
+        </div>
 
         {/* Mobile Hamburger Toggle Button */}
         <button

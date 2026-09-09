@@ -1,35 +1,39 @@
 /* ==========================================================================
    DHRUVRAJ ZALA — PORTFOLIO CSS DESIGN SYSTEM
-   Theme: Premium Dark AI & Web Developer Portfolio
+   Theme: Ultra-Premium Futuristic AI & Full Stack Developer Portfolio
    Color Palette:
-     - Background: #050505
-     - Secondary: #0D0D0D
-     - Card Surface: #121212
-     - Accent: #00D4FF (Cyan Neon)
-     - Primary Text: #FFFFFF
-     - Secondary Text: #A0A0A0
+     - Main background: #050D18 / #09182A (Rich Midnight Navy & Obsidian)
+     - Primary Accent: #35CFFF (Electric Cyan)
+     - Secondary Accent: #7B61FF (Restrained Cyber Violet)
+     - Emerald Accent: #64FFDA / #10B981
+     - Gold Accent: #FFD21F
+     - Main Text: #F3F7FA (Soft White)
+     - Secondary Text: #8FA4BA (Muted Slate)
    ========================================================================== */
 
 :root {
-  --bg-primary: transparent;
-  --bg-secondary: transparent;
-  --bg-card: rgba(18, 18, 18, 0.35);
-  --bg-card-hover: rgba(28, 28, 28, 0.55);
-  --bg-glass: rgba(13, 13, 13, 0.4);
-  --bg-glass-card: rgba(18, 18, 18, 0.25);
+  --bg-primary: #050D18;
+  --bg-secondary: #09182A;
+  --bg-card: rgba(9, 24, 42, 0.55);
+  --bg-card-hover: rgba(13, 35, 60, 0.75);
+  --bg-glass: rgba(5, 13, 24, 0.75);
+  --bg-glass-card: rgba(9, 24, 42, 0.65);
 
-  --accent-primary: #00D4FF;          /* cyan neon */
+  --accent-primary: #35CFFF;          /* Electric Cyan */
+  --accent-secondary: #7B61FF;        /* Cyber Violet */
   --accent-soft: #64FFDA;
-  --accent-primary-glow: rgba(0, 212, 255, 0.15);
-  --accent-primary-subtle: rgba(0, 212, 255, 0.08);
+  --accent-gold: #FFD21F;
+  --accent-primary-glow: rgba(53, 207, 255, 0.2);
+  --accent-primary-subtle: rgba(53, 207, 255, 0.08);
 
-  --text-primary: #FFFFFF;
-  --text-secondary: #A0A0A0;
-  --text-muted: #6E6E6E;
+  --text-primary: #F3F7FA;
+  --text-secondary: #8FA4BA;
+  --text-muted: #5B728A;
 
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-accent: rgba(0, 212, 255, 0.3);
-  --border-glass: rgba(255, 255, 255, 0.1);
+  --border-subtle: rgba(143, 164, 186, 0.12);
+  --border-accent: rgba(53, 207, 255, 0.3);
+  --border-violet: rgba(123, 97, 255, 0.3);
+  --border-glass: rgba(243, 247, 250, 0.08);
 
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -43,9 +47,9 @@
   --transition-normal: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 
-  --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
-  --shadow-cyan: 0 10px 30px -10px rgba(0, 212, 255, 0.25);
-  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 15px 35px -10px rgba(0, 0, 0, 0.7);
+  --shadow-cyan: 0 10px 30px -10px rgba(53, 207, 255, 0.3);
+  --shadow-glass: 0 10px 40px 0 rgba(0, 0, 0, 0.6);
 
   --container-max: 1240px;
   --nav-height: 80px;
@@ -67,7 +71,12 @@ html {
 }
 
 body {
-  background-color: #050505;
+  background-color: #050D18;
+  background-image: 
+    radial-gradient(circle at 15% 20%, rgba(53, 207, 255, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 60%, rgba(123, 97, 255, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(9, 24, 42, 0.9) 0%, #050D18 80%);
+  background-attachment: fixed;
   color: var(--text-primary);
   font-family: var(--font-sans);
   line-height: 1.6;
