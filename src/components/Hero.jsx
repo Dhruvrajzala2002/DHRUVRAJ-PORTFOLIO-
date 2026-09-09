@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Download, MessageSquare, Cpu, Sparkles, Terminal, CheckCircle2, ShieldCheck, FileText, Box } from 'lucide-react';
+import { ArrowRight, Download, MessageSquare, Cpu, Sparkles, Terminal, CheckCircle2, ShieldCheck, FileText, Box, GraduationCap } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import MagneticWrapper from './MagneticWrapper';
 
@@ -222,7 +222,7 @@ const Hero = ({ scrollToSection, onOpenResumeModal }) => {
                 </div>
               </div>
 
-              {/* Floating Badge 1: Top-Right (AI Specialist) */}
+              {/* Floating Badge 1: Top-Right (7.88 CGPA) */}
               <motion.div
                 animate={{ y: [0, -8, 0], x: [0, 2, 0] }}
                 transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
@@ -230,20 +230,22 @@ const Hero = ({ scrollToSection, onOpenResumeModal }) => {
                   position: 'absolute',
                   top: '-12px',
                   right: '-12px',
-                  backgroundColor: 'rgba(10, 8, 22, 0.9)',
-                  border: '1px solid rgba(0, 242, 254, 0.45)',
+                  backgroundColor: 'rgba(10, 8, 22, 0.92)',
+                  border: '1px solid rgba(255, 210, 31, 0.5)',
                   backdropFilter: 'blur(16px)',
                   borderRadius: '9999px',
                   padding: '8px 16px',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
-                  boxShadow: '0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 242, 254, 0.25)',
+                  boxShadow: '0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(255, 210, 31, 0.3)',
                   zIndex: 4,
                 }}
               >
-                <Cpu size={16} color="#38BDF8" />
-                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#FFFFFF' }}>AI Specialist</span>
+                <GraduationCap size={16} color="#FFD21F" />
+                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#FFFFFF', letterSpacing: '0.5px' }}>
+                  <span style={{ color: '#FFD21F' }}>7.88</span> CGPA
+                </span>
               </motion.div>
 
 
