@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import Certifications from './components/Certifications';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -35,7 +36,7 @@ function App() {
   // ScrollSpy to update active navbar section based on viewport scroll position
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'about', 'skills', 'projects', 'education', 'contact'];
+      const sections = ['home', 'about', 'skills', 'projects', 'certifications', 'education', 'contact'];
       const scrollPosition = window.scrollY + 200;
 
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -100,6 +101,8 @@ function App() {
         <Projects
           onSelectProject={(project) => setSelectedProject(project)}
         />
+
+        <Certifications />
 
         <Education />
 
