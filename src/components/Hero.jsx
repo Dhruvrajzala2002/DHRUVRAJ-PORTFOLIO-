@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Download, MessageSquare, Code, Cpu, Sparkles, Terminal, CheckCircle2, ShieldCheck, FileText, Box, Database } from 'lucide-react';
+import { ArrowRight, Download, MessageSquare, Cpu, Sparkles, Terminal, CheckCircle2, ShieldCheck, FileText, Box } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import MagneticWrapper from './MagneticWrapper';
 
@@ -248,53 +248,7 @@ const Hero = ({ scrollToSection, onOpenResumeModal }) => {
 
 
 
-              {/* Floating Badge 3: Bottom-Left (Full Stack Web) */}
-              <motion.div
-                animate={{ y: [0, -7, 0], x: [0, -3, 0] }}
-                transition={{ duration: 5.1, repeat: Infinity, ease: 'easeInOut', delay: 1.2 }}
-                style={{
-                  position: 'absolute',
-                  bottom: '12%',
-                  left: '-16px',
-                  backgroundColor: 'rgba(10, 8, 22, 0.9)',
-                  border: '1px solid rgba(100, 255, 218, 0.4)',
-                  backdropFilter: 'blur(16px)',
-                  borderRadius: '9999px',
-                  padding: '8px 16px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  boxShadow: '0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(100, 255, 218, 0.25)',
-                  zIndex: 4,
-                }}
-              >
-                <Code size={16} color="#64FFDA" />
-                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#FFFFFF' }}>Full Stack Web</span>
-              </motion.div>
 
-              {/* Floating Badge 4: Bottom-Right (MySQL & Python) */}
-              <motion.div
-                animate={{ y: [0, 7, 0], x: [0, 3, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 1.8 }}
-                style={{
-                  position: 'absolute',
-                  bottom: '-12px',
-                  right: '-10px',
-                  backgroundColor: 'rgba(10, 8, 22, 0.9)',
-                  border: '1px solid rgba(0, 212, 255, 0.4)',
-                  backdropFilter: 'blur(16px)',
-                  borderRadius: '9999px',
-                  padding: '8px 16px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  boxShadow: '0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 212, 255, 0.25)',
-                  zIndex: 4,
-                }}
-              >
-                <Database size={16} color="var(--accent-primary)" />
-                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#FFFFFF' }}>MySQL & Python</span>
-              </motion.div>
             </div>
           </motion.div>
         </div>
