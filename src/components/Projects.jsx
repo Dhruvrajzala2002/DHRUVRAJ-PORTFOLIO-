@@ -4,49 +4,88 @@ import { FolderGit2, ExternalLink, Sparkles, CloudRain, Building, MessageSquare,
 import { GithubIcon } from './Icons';
 import Tilt3D from './Tilt3D';
 
-const Projects = () => {
+const Projects = ({ onSelectProject }) => {
   const projectsData = [
     {
       id: 'rainfall-prediction',
       number: '01',
       title: 'Rainfall Prediction',
+      badge: 'Machine Learning',
+      subtitle: 'Supervised ML Predictive Modeling & Climate Analytics',
       category: 'Machine Learning, Scikit-learn',
       icon: <CloudRain size={22} color="#35CFFF" />,
       description:
         'Supervised ML model analyzing temperature, humidity, atmospheric pressure, and precipitation trends to forecast rainfall probability.',
-      tags: ['Python', 'Scikit-Learn', 'Pandas', 'NumPy'],
+      tags: ['Python', 'Scikit-Learn', 'Pandas', 'NumPy', 'Flask'],
       githubUrl: 'https://github.com/Dhruvrajzala2002/rainfall-prediction',
       demoUrl: 'https://rainfall-prediction-demo.vercel.app',
       accentColor: '#35CFFF',
       previewType: 'weather',
+      features: [
+        'Multi-variate meteorological parameter correlation',
+        'Data preprocessing & feature scaling pipeline',
+        'High-accuracy classification & regression models',
+        'Clean visual interface for real-time forecast estimation',
+      ],
+      details: {
+        architecture:
+          'Constructed with Python data science libraries (Pandas, NumPy, Scikit-Learn) with historical climate dataset preprocessing, feature engineering, and model evaluation metrics.',
+        techStack: 'Python, Scikit-Learn, Pandas, NumPy, Flask, Vercel',
+      },
     },
     {
       id: 'hostel-helpdesk',
       number: '02',
       title: 'Hostel Help Desk',
+      badge: 'Full Stack System',
+      subtitle: 'Student Support & Real-time Room Allocation Portal',
       category: 'PHP, MySQL, Bootstrap',
       icon: <Building size={22} color="#7B61FF" />,
       description:
         'Full-stack student support and room management portal with role-based access control, ticket tracking, and database administration.',
-      tags: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap'],
+      tags: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap', 'HTML5'],
       githubUrl: 'https://github.com/Dhruvrajzala2002/hostel-helpdesk-app',
       demoUrl: 'https://hostel-helpdesk.example.com',
       accentColor: '#7B61FF',
       previewType: 'management',
+      features: [
+        'Role-based student and warden authentication',
+        'Complaint ticketing & status resolution workflow',
+        'Relational MySQL room allotment database schema',
+        'Admin dashboard with analytics and management tools',
+      ],
+      details: {
+        architecture:
+          'Built with modular PHP backend controllers connecting to an optimized relational MySQL database with session-based role verification and Bootstrap responsive UX.',
+        techStack: 'PHP, MySQL, JavaScript, HTML5/CSS3, Bootstrap',
+      },
     },
     {
       id: 'ai-chatbot',
       number: '03',
       title: 'AI-Powered Chatbot',
+      badge: 'AI Assistant',
+      subtitle: 'OpenAI GPT Streaming & Intelligent Assistant Interface',
       category: 'React.js, Node.js, OpenAI API',
       icon: <MessageSquare size={22} color="#64FFDA" />,
       description:
         'Interactive intelligent assistant integrating OpenAI GPT models with token streaming, code syntax highlighting, and markdown output.',
-      tags: ['React.js', 'OpenAI API', 'Node.js', 'CSS3'],
+      tags: ['React.js', 'OpenAI API', 'Node.js', 'CSS3', 'REST API'],
       githubUrl: 'https://github.com/Dhruvrajzala2002/ai-powered-chatbot',
       demoUrl: 'https://ai-chatbot-demo.example.com',
       accentColor: '#64FFDA',
       previewType: 'chat',
+      features: [
+        'Server-Sent Events (SSE) token stream rendering',
+        'Markdown formatting & code block syntax highlighting',
+        'Conversation memory state management',
+        'Custom system prompts for programming assistance',
+      ],
+      details: {
+        architecture:
+          'React frontend with Framer Motion animations interfacing with a Node.js Express backend middleware proxying streaming responses from OpenAI GPT API endpoints.',
+        techStack: 'React.js, Node.js, Express, OpenAI API, Modern CSS',
+      },
     },
   ];
 
@@ -121,7 +160,9 @@ const Projects = () => {
                     border: `1px solid rgba(143, 164, 186, 0.14)`,
                     background: 'linear-gradient(145deg, rgba(9, 24, 42, 0.75) 0%, rgba(5, 13, 24, 0.9) 100%)',
                     transition: 'all 0.3s ease',
+                    cursor: onSelectProject ? 'pointer' : 'default',
                   }}
+                  onClick={() => onSelectProject && onSelectProject(project)}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.borderColor = project.accentColor;
                     e.currentTarget.style.boxShadow = `0 15px 35px rgba(0, 0, 0, 0.6), 0 0 25px ${project.accentColor}25`;
@@ -149,16 +190,31 @@ const Projects = () => {
                         {project.icon}
                       </div>
 
-                      <span
-                        style={{
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: '1.2rem',
-                          fontWeight: 800,
-                          color: 'var(--text-muted)',
-                        }}
-                      >
-                        {project.number}
-                      </span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <span
+                          style={{
+                            fontSize: '0.72rem',
+                            padding: '3px 8px',
+                            borderRadius: '6px',
+                            background: 'rgba(255, 255, 255, 0.06)',
+                            border: '1px solid rgba(255, 255, 255, 0.1)',
+                            color: project.accentColor,
+                            fontWeight: 700,
+                          }}
+                        >
+                          {project.badge}
+                        </span>
+                        <span
+                          style={{
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: '1.2rem',
+                            fontWeight: 800,
+                            color: 'var(--text-muted)',
+                          }}
+                        >
+                          {project.number}
+                        </span>
+                      </div>
                     </div>
 
                     {/* Title & Category */}
@@ -259,24 +315,50 @@ const Projects = () => {
                   </div>
 
                   {/* Action Links */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '14px', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        color: project.accentColor,
-                        fontSize: '0.85rem',
-                        fontWeight: 700,
-                        textDecoration: 'none',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '4px',
-                      }}
-                    >
-                      <span>View Project</span>
-                      <ExternalLink size={14} />
-                    </a>
+                  <div
+                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '14px', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          color: project.accentColor,
+                          fontSize: '0.85rem',
+                          fontWeight: 700,
+                          textDecoration: 'none',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                        }}
+                      >
+                        <span>Demo</span>
+                        <ExternalLink size={14} />
+                      </a>
+
+                      <button
+                        onClick={() => onSelectProject && onSelectProject(project)}
+                        style={{
+                          background: 'none',
+                          border: 'none',
+                          color: 'var(--text-primary)',
+                          fontSize: '0.85rem',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                          padding: 0,
+                        }}
+                        onMouseEnter={(e) => (e.currentTarget.style.color = project.accentColor)}
+                        onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
+                      >
+                        <span>Overview</span>
+                        <Sparkles size={13} color={project.accentColor} />
+                      </button>
+                    </div>
 
                     <a
                       href={project.githubUrl}

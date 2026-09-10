@@ -16,20 +16,25 @@ const Skills = () => {
 
   const skillItems = [
     // Programming
-    { name: 'Python', category: 'programming', level: 90, icon: '🐍', desc: 'AI/ML scripting, data structures & backend automation' },
-    { name: 'Java', category: 'programming', level: 82, icon: '☕', desc: 'Object-oriented application development & core algorithms' },
-    { name: 'C++', category: 'programming', level: 80, icon: '⚡', desc: 'High-performance computing, logic & memory management' },
-    { name: 'JavaScript', category: 'programming', level: 88, icon: '🟨', desc: 'ES6+, async programming, React & DOM manipulation' },
+    { name: 'Python', category: 'programming', level: 90, icon: '🐍', desc: 'AI/ML scripting, data structures, Pandas/NumPy & backend automation' },
+    { name: 'JavaScript (ES6+)', category: 'programming', level: 88, icon: '🟨', desc: 'Modern async programming, event-driven architectures & DOM manipulation' },
+    { name: 'Java', category: 'programming', level: 82, icon: '☕', desc: 'Object-oriented application development, standard libraries & core algorithms' },
+    { name: 'C++', category: 'programming', level: 80, icon: '⚡', desc: 'High-performance computing, memory concepts & algorithmic logic' },
 
-    // Web
-    { name: 'JavaScript (Web)', category: 'web', level: 88, icon: '⚡', desc: 'Dynamic web apps, DOM manipulation & client-side logic' },
+    // Web Tech
+    { name: 'React.js', category: 'web', level: 88, icon: '⚛️', desc: 'Component architecture, custom hooks, state management & Framer Motion animations' },
+    { name: 'Node.js & Express', category: 'web', level: 82, icon: '🟢', desc: 'Backend REST API services, middleware integration & token streaming pipelines' },
+    { name: 'HTML5 & CSS3', category: 'web', level: 92, icon: '🌐', desc: 'Semantic layout markup, Flexbox, CSS Grid, Glassmorphism & responsive viewports' },
+    { name: 'REST APIs & Axios', category: 'web', level: 86, icon: '🔗', desc: 'Client-server API contracts, JSON schema handling & asynchronous HTTP protocols' },
 
     // Database
-    { name: 'MySQL', category: 'database', level: 85, icon: '🐬', desc: 'Relational database schema design, queries, joins & optimization' },
+    { name: 'MySQL', category: 'database', level: 85, icon: '🐬', desc: 'Relational schema design, complex joins, indexing & query optimization' },
+    { name: 'Database Architecture', category: 'database', level: 82, icon: '🗄️', desc: 'Entity-relationship modeling, data normalization & relational transaction management' },
 
     // Core Expertise
-    { name: 'Artificial Intelligence', category: 'expertise', level: 88, icon: '🤖', desc: 'OpenAI API integration, machine learning algorithms & prompt design' },
-    { name: 'Fullstack Development', category: 'expertise', level: 92, icon: '💻', desc: 'Full lifecycle web application design, frontend & backend architecture, UX & API development' },
+    { name: 'Artificial Intelligence', category: 'expertise', level: 88, icon: '🤖', desc: 'OpenAI API integration, token streaming, prompt design & AI assistance integration' },
+    { name: 'Machine Learning', category: 'expertise', level: 84, icon: '🧠', desc: 'Scikit-Learn predictive modeling, feature engineering & meteorological data analysis' },
+    { name: 'Fullstack Development', category: 'expertise', level: 92, icon: '💻', desc: 'End-to-end full software development lifecycle, UI/UX craft & backend deployment' },
   ];
 
   const filteredSkills = activeTab === 'all' 

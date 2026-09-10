@@ -7,7 +7,7 @@ const ResumeModal = ({ isOpen, onClose, showToast }) => {
 
   const handleDownload = () => {
     const link = document.createElement('a');
-    link.href = '/Dhruvraj_Zala_Resume.pdf';
+    link.href = './Dhruvraj_Zala_Resume.pdf';
     link.setAttribute('download', 'Dhruvraj_Zala_Resume.pdf');
     link.target = '_blank';
     document.body.appendChild(link);
