@@ -95,7 +95,22 @@ const Footer = ({ scrollToSection }) => {
 
           {/* Copyright line */}
           <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px' }}>
-            © {new Date().getFullYear()} Dhruvrajsinh Zala. All rights reserved. &middot; Design Studio
+            © {new Date().getFullYear()} Dhruvrajsinh Zala. All rights reserved. &middot;{' '}
+            <a
+              href="https://design-studio-one-neon.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                color: 'var(--accent-primary)',
+                textDecoration: 'none',
+                fontWeight: 600,
+                transition: 'opacity 0.2s ease',
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.8')}
+              onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
+            >
+              Design Studio
+            </a>
           </div>
         </div>
       </div>
