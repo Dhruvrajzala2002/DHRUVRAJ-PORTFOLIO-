@@ -72,17 +72,26 @@ const About = () => {
               >
                 <div
                   style={{
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: '12px',
-                    backgroundColor: 'var(--accent-primary-subtle)',
-                    border: '1px solid var(--border-accent)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
+                    width: '52px',
+                    height: '52px',
+                    borderRadius: '16px',
+                    overflow: 'hidden',
+                    border: '1.5px solid var(--accent-primary)',
+                    boxShadow: '0 0 15px rgba(53, 207, 255, 0.4)',
+                    backgroundColor: '#050D18',
+                    flexShrink: 0,
                   }}
                 >
-                  <User size={22} color="var(--accent-primary)" />
+                  <img
+                    src="./dhruvraj-profile.png"
+                    alt="Dhruvraj Zala"
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'center 10%',
+                    }}
+                  />
                 </div>
                 <div>
                   <h3 style={{ fontSize: '1.25rem', fontWeight: 700 }}>Dhruvraj Zala</h3>

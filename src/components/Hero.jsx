@@ -402,84 +402,117 @@ const Hero = ({ scrollToSection, onOpenResumeModal }) => {
             </div>
           </motion.div>
 
-          {/* Right Column: High-Tech Glass Panel with 3D Neural Globe & Floating Tech Chips */}
+          {/* Right Column: High-Tech Visual Portrait Frame */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.2 }}
             style={{
-              position: 'relative',
               display: 'flex',
-              alignItems: 'center',
               justifyContent: 'center',
+              position: 'relative',
             }}
           >
-            {/* Glass Container */}
+            {/* Frosted Liquid Glass Card with Cyberpunk Accents */}
             <div
-              className="glass-card"
+              className="glass-card hero-portrait-card"
               style={{
                 width: '100%',
-                maxWidth: '480px',
-                height: '420px',
-                borderRadius: '28px',
-                background: 'linear-gradient(135deg, rgba(9, 24, 42, 0.7) 0%, rgba(5, 13, 24, 0.85) 100%)',
-                border: '1px solid rgba(53, 207, 255, 0.3)',
-                boxShadow: '0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(53, 207, 255, 0.15)',
-                position: 'relative',
+                maxWidth: '460px',
+                borderRadius: '32px',
+                padding: '24px',
                 display: 'flex',
+                flexDirection: 'column',
                 alignItems: 'center',
-                justifyContent: 'center',
-                overflow: 'hidden',
+                textAlign: 'center',
+                position: 'relative',
+                overflow: 'visible',
+                background: 'linear-gradient(135deg, rgba(9, 24, 42, 0.75) 0%, rgba(5, 13, 24, 0.9) 100%)',
+                border: '1px solid rgba(53, 207, 255, 0.35)',
+                boxShadow: '0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(53, 207, 255, 0.2)',
               }}
             >
-              {/* 3D Neural Globe Canvas */}
-              <NeuralGlobe3D />
-
-              {/* Glowing Center Core Monogram (DZ) */}
+              {/* Rotating Cyberpunk Laser Glow Frame */}
               <div
                 style={{
-                  position: 'absolute',
-                  top: '50%',
-                  left: '50%',
-                  transform: 'translate(-50%, -50%)',
-                  width: '68px',
-                  height: '68px',
-                  borderRadius: '50%',
-                  background: 'linear-gradient(135deg, rgba(9, 24, 42, 0.9) 0%, rgba(5, 13, 24, 0.95) 100%)',
-                  border: '2px solid rgba(53, 207, 255, 0.7)',
-                  boxShadow: '0 0 25px rgba(53, 207, 255, 0.8), inset 0 0 15px rgba(123, 97, 255, 0.5)',
+                  position: 'relative',
+                  width: '100%',
+                  aspectRatio: '1 / 1.14',
+                  borderRadius: '26px',
+                  padding: '3px',
+                  overflow: 'hidden',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#FFFFFF',
-                  fontWeight: 900,
-                  fontSize: '1.25rem',
-                  letterSpacing: '1px',
-                  zIndex: 4,
-                  pointerEvents: 'none',
+                  boxShadow: '0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(53, 207, 255, 0.25)',
+                  backgroundColor: '#050D18',
                 }}
               >
-                DZ
+                {/* 360-deg Continuous Rotating Conic Laser Beam */}
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
+                  style={{
+                    position: 'absolute',
+                    top: '-75%',
+                    left: '-75%',
+                    width: '250%',
+                    height: '250%',
+                    background: 'conic-gradient(from 0deg, transparent 0deg, transparent 240deg, #35CFFF 310deg, #64FFDA 360deg)',
+                    zIndex: 1,
+                  }}
+                />
+
+                {/* Inner Image Container */}
+                <div
+                  style={{
+                    position: 'relative',
+                    width: '100%',
+                    height: '100%',
+                    borderRadius: '23px',
+                    overflow: 'hidden',
+                    zIndex: 2,
+                    backgroundColor: '#050D18',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <img
+                    src="./dhruvraj-profile.png"
+                    alt="Dhruvraj Zala"
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'center 12%',
+                      transition: 'transform 0.5s ease',
+                    }}
+                    onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.04)')}
+                    onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+                  />
+                </div>
               </div>
 
-              {/* 4 Floating Technology Chips (Mockup Style) */}
+              {/* 4 Floating Technology Chips */}
               {/* 1. Python (Top Left) */}
               <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
                 style={{
                   position: 'absolute',
-                  top: '20px',
-                  left: '20px',
+                  top: '12px',
+                  left: '-16px',
                   padding: '8px 16px',
                   borderRadius: '12px',
-                  background: 'rgba(9, 24, 42, 0.88)',
+                  background: 'rgba(9, 24, 42, 0.92)',
                   border: '1px solid rgba(53, 207, 255, 0.4)',
                   boxShadow: '0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(53, 207, 255, 0.2)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
                   zIndex: 5,
+                  backdropFilter: 'blur(12px)',
                 }}
               >
                 <span>🐍</span>
@@ -492,17 +525,18 @@ const Hero = ({ scrollToSection, onOpenResumeModal }) => {
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
                 style={{
                   position: 'absolute',
-                  top: '20px',
-                  right: '20px',
+                  top: '12px',
+                  right: '-16px',
                   padding: '8px 16px',
                   borderRadius: '12px',
-                  background: 'rgba(9, 24, 42, 0.88)',
+                  background: 'rgba(9, 24, 42, 0.92)',
                   border: '1px solid rgba(123, 97, 255, 0.4)',
                   boxShadow: '0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(123, 97, 255, 0.2)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
                   zIndex: 5,
+                  backdropFilter: 'blur(12px)',
                 }}
               >
                 <span>⚛️</span>
@@ -515,17 +549,18 @@ const Hero = ({ scrollToSection, onOpenResumeModal }) => {
                 transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
                 style={{
                   position: 'absolute',
-                  bottom: '20px',
-                  left: '20px',
+                  bottom: '12px',
+                  left: '-16px',
                   padding: '8px 16px',
                   borderRadius: '12px',
-                  background: 'rgba(9, 24, 42, 0.88)',
+                  background: 'rgba(9, 24, 42, 0.92)',
                   border: '1px solid rgba(16, 185, 129, 0.4)',
                   boxShadow: '0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(16, 185, 129, 0.2)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
                   zIndex: 5,
+                  backdropFilter: 'blur(12px)',
                 }}
               >
                 <span>🟢</span>
@@ -538,17 +573,18 @@ const Hero = ({ scrollToSection, onOpenResumeModal }) => {
                 transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
                 style={{
                   position: 'absolute',
-                  bottom: '20px',
-                  right: '20px',
+                  bottom: '12px',
+                  right: '-16px',
                   padding: '8px 16px',
                   borderRadius: '12px',
-                  background: 'rgba(9, 24, 42, 0.88)',
+                  background: 'rgba(9, 24, 42, 0.92)',
                   border: '1px solid rgba(53, 207, 255, 0.4)',
                   boxShadow: '0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(53, 207, 255, 0.2)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
                   zIndex: 5,
+                  backdropFilter: 'blur(12px)',
                 }}
               >
                 <span>🐬</span>
