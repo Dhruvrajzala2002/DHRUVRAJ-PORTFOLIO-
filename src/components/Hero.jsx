@@ -234,7 +234,7 @@ const Hero = ({ scrollToSection, onOpenResumeModal }) => {
                 marginBottom: '8px',
               }}
             >
-              DHRUVRAJ ZALA
+              DHRUVRAJSINH ZALA
             </div>
 
             {/* Large Main Headline */}
@@ -264,7 +264,7 @@ const Hero = ({ scrollToSection, onOpenResumeModal }) => {
                 letterSpacing: '-0.01em',
               }}
             >
-              Building intelligent digital experiences.
+              Building Intelligent Digital Experiences.
             </p>
 
             {/* Detailed Description */}

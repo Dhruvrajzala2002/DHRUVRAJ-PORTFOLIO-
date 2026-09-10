@@ -94,7 +94,7 @@ const About = () => {
                   />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: 700 }}>Dhruvraj Zala</h3>
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 700 }}>Dhruvrajsinh Zala</h3>
                   <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
                     AI & Full Stack Development
                   </span>
@@ -102,7 +102,7 @@ const About = () => {
               </div>
 
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '20px' }}>
-                Hello! I’m <strong style={{ color: 'var(--text-primary)' }}>Dhruvraj Zala</strong>, a Master of Computer Applications (MCA) student specializing in <strong style={{ color: 'var(--text-primary)' }}>Artificial Intelligence at <a href="https://www.paruluniversity.ac.in/" target="_blank" rel="noreferrer" style={{ color: 'var(--accent-primary)', textDecoration: 'underline', fontWeight: 600 }}>Parul University, Vadodara</a></strong>. With a strong foundation in computer applications from my BCA, I’m focused on turning ideas into practical software solutions through modern development and AI technologies.
+                Hello! I’m <strong style={{ color: 'var(--text-primary)' }}>Dhruvrajsinh Zala</strong>, a Master of Computer Applications (MCA) student specializing in <strong style={{ color: 'var(--text-primary)' }}>Artificial Intelligence at <a href="https://www.paruluniversity.ac.in/" target="_blank" rel="noreferrer" style={{ color: 'var(--accent-primary)', textDecoration: 'underline', fontWeight: 600 }}>Parul University, Vadodara</a></strong>. With a strong foundation in computer applications from my BCA, I’m focused on turning ideas into practical software solutions through modern development and AI technologies.
               </p>
 
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '20px' }}>

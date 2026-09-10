@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, ExternalLink } from 'lucide-react';
 
 const Footer = ({ scrollToSection }) => {
   const scrollToTop = () => {
@@ -11,7 +11,7 @@ const Footer = ({ scrollToSection }) => {
       style={{
         backgroundColor: 'rgba(5, 13, 24, 0.95)',
         borderTop: '1px solid rgba(53, 207, 255, 0.15)',
-        padding: '36px 0 28px',
+        padding: '40px 0 30px',
         position: 'relative',
         backdropFilter: 'blur(16px)',
       }}
@@ -48,20 +48,53 @@ const Footer = ({ scrollToSection }) => {
             }}
             onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.08)')}
             onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+            title="Back to Top"
           >
             DZ
           </div>
 
-          <div style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '-0.01em' }}>
-            Dhruvraj Zala
+          <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '-0.01em' }}>
+            Building Intelligent Digital Experiences
           </div>
 
-          <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-            Building intelligent digital experiences.
+          <div style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <span>by <strong style={{ color: 'var(--text-primary)' }}>Dhruvrajsinh Zala</strong></span>
+            <span style={{ color: 'var(--accent-primary)', fontWeight: 700 }}>×</span>
+            <a
+              href="https://design-studio-one-neon.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                color: 'var(--accent-primary)',
+                fontWeight: 700,
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '3px 12px',
+                borderRadius: '8px',
+                background: 'rgba(53, 207, 255, 0.08)',
+                border: '1px solid rgba(53, 207, 255, 0.28)',
+                transition: 'all 0.2s ease',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = 'rgba(53, 207, 255, 0.18)';
+                e.currentTarget.style.borderColor = 'var(--accent-primary)';
+                e.currentTarget.style.boxShadow = '0 0 15px rgba(53, 207, 255, 0.35)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'rgba(53, 207, 255, 0.08)';
+                e.currentTarget.style.borderColor = 'rgba(53, 207, 255, 0.28)';
+                e.currentTarget.style.boxShadow = 'none';
+              }}
+            >
+              <span>Design Studio</span>
+              <ExternalLink size={14} />
+            </a>
           </div>
 
           {/* Quick Nav Links */}
-          <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', justifyContent: 'center', fontSize: '0.85rem' }}>
+          <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', justifyContent: 'center', fontSize: '0.85rem', marginTop: '6px' }}>
             {['home', 'about', 'skills', 'projects', 'certifications', 'education', 'contact'].map((section) => (
               <a
                 key={section}
@@ -86,7 +119,7 @@ const Footer = ({ scrollToSection }) => {
 
           {/* Copyright line */}
           <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '8px' }}>
-            © {new Date().getFullYear()} Dhruvraj Zala. All rights reserved. &middot; Developed with React.js &amp; Three.js
+            © {new Date().getFullYear()} Dhruvrajsinh Zala. All rights reserved. &middot; Developed with React.js &amp; Design Studio
           </div>
         </div>
       </div>
