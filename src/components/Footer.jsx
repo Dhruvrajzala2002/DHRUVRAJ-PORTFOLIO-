@@ -95,7 +95,7 @@ const Footer = ({ scrollToSection }) => {
 
           {/* Copyright line */}
           <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px' }}>
-            © {new Date().getFullYear()} Dhruvrajsinh Zala. All rights reserved. &middot; Developed with React.js &amp; Design Studio
+            © {new Date().getFullYear()} Dhruvrajsinh Zala. All rights reserved. &middot; Design Studio
           </div>
         </div>
       </div>
