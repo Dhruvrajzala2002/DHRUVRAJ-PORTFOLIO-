@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, ExternalLink } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 
 const Footer = ({ scrollToSection }) => {
   const scrollToTop = () => {
@@ -57,41 +57,7 @@ const Footer = ({ scrollToSection }) => {
             Building Intelligent Digital Experiences
           </div>
 
-          <div style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <span>by <strong style={{ color: 'var(--text-primary)' }}>Dhruvrajsinh Zala</strong></span>
-            <span style={{ color: 'var(--accent-primary)', fontWeight: 700 }}>×</span>
-            <a
-              href="https://design-studio-one-neon.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                color: 'var(--accent-primary)',
-                fontWeight: 700,
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-                padding: '3px 12px',
-                borderRadius: '8px',
-                background: 'rgba(53, 207, 255, 0.08)',
-                border: '1px solid rgba(53, 207, 255, 0.28)',
-                transition: 'all 0.2s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = 'rgba(53, 207, 255, 0.18)';
-                e.currentTarget.style.borderColor = 'var(--accent-primary)';
-                e.currentTarget.style.boxShadow = '0 0 15px rgba(53, 207, 255, 0.35)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'rgba(53, 207, 255, 0.08)';
-                e.currentTarget.style.borderColor = 'rgba(53, 207, 255, 0.28)';
-                e.currentTarget.style.boxShadow = 'none';
-              }}
-            >
-              <span>Design Studio</span>
-              <ExternalLink size={14} />
-            </a>
-          </div>
+
 
           {/* Copyright line */}
           <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px' }}>
