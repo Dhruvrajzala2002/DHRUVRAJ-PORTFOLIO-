@@ -93,32 +93,8 @@ const Footer = ({ scrollToSection }) => {
             </a>
           </div>
 
-          {/* Quick Nav Links */}
-          <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', justifyContent: 'center', fontSize: '0.85rem', marginTop: '6px' }}>
-            {['home', 'about', 'skills', 'projects', 'certifications', 'education', 'contact'].map((section) => (
-              <a
-                key={section}
-                href={`#${section}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(section);
-                }}
-                style={{
-                  color: 'var(--text-muted)',
-                  textDecoration: 'none',
-                  textTransform: 'capitalize',
-                  transition: 'color 0.2s ease',
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent-primary)')}
-                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
-              >
-                {section}
-              </a>
-            ))}
-          </div>
-
           {/* Copyright line */}
-          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '8px' }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px' }}>
             © {new Date().getFullYear()} Dhruvrajsinh Zala. All rights reserved. &middot; Developed with React.js &amp; Design Studio
           </div>
         </div>
