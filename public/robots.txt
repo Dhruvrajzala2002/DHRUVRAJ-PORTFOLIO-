@@ -4,4 +4,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://dhruvrajsinhzala2002.github.io/sitemap.xml
+Sitemap: https://dhruvrajzala2002.github.io/DHRUVRAJ-PORTFOLIO-/sitemap.xml
