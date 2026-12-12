@@ -102,27 +102,25 @@ const LoadingScreen = ({ onComplete }) => {
           width: '90%',
         }}
       >
-        {/* Robot Image Container with Laser Scan Animation */}
+        {/* Frameless Robot Image Container with Soft Feathered Blend */}
         <div
           style={{
             position: 'relative',
-            width: '240px',
-            height: '320px',
-            borderRadius: '20px',
-            overflow: 'hidden',
-            boxShadow: '0 0 50px rgba(0, 242, 254, 0.15), inset 0 0 20px rgba(0, 242, 254, 0.05)',
-            border: '1px solid rgba(0, 242, 254, 0.2)',
+            width: '300px',
+            height: '340px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
+            WebkitMaskImage: 'radial-gradient(closest-side at 50% 48%, #000 38%, rgba(0, 0, 0, 0.48) 74%, transparent 98%)',
+            maskImage: 'radial-gradient(closest-side at 50% 48%, #000 38%, rgba(0, 0, 0, 0.48) 74%, transparent 98%)',
           }}
         >
           {/* Thinking Robot Image */}
           <motion.img
-            src="/cyber-robot.jpg"
+            src="./cyber-robot.jpg"
             alt="Thinking AI Loader"
-            initial={{ scale: 1.45, opacity: 0 }}
-            animate={{ scale: 1.35, opacity: 0.9 }}
+            initial={{ scale: 1.12, opacity: 0 }}
+            animate={{ scale: 1.04, opacity: 0.95 }}
             transition={{ duration: 1.5 }}
             style={{
               width: '100%',
@@ -135,8 +133,8 @@ const LoadingScreen = ({ onComplete }) => {
           {/* Scanning Laser Line */}
           <motion.div
             animate={{ 
-              top: ['0%', '100%', '0%'],
-              opacity: [0.4, 1, 0.4]
+              top: ['18%', '82%', '18%'],
+              opacity: [0.3, 0.85, 0.3]
             }}
             transition={{ 
               duration: 3, 
@@ -145,20 +143,14 @@ const LoadingScreen = ({ onComplete }) => {
             }}
             style={{
               position: 'absolute',
-              left: 0,
-              width: '100%',
-              height: '3px',
+              left: '8%',
+              width: '84%',
+              height: '2px',
               background: 'linear-gradient(90deg, transparent, #00f2fe, #4facfe, transparent)',
               boxShadow: '0 0 10px #00f2fe, 0 0 20px #4facfe',
               zIndex: 3,
             }}
           />
-
-          {/* Sci-Fi Corners overlay */}
-          <div style={{ position: 'absolute', top: '10px', left: '10px', width: '12px', height: '12px', borderLeft: '2px solid #00f2fe', borderTop: '2px solid #00f2fe' }} />
-          <div style={{ position: 'absolute', top: '10px', right: '10px', width: '12px', height: '12px', borderRight: '2px solid #00f2fe', borderTop: '2px solid #00f2fe' }} />
-          <div style={{ position: 'absolute', bottom: '10px', left: '10px', width: '12px', height: '12px', borderLeft: '2px solid #00f2fe', borderBottom: '2px solid #00f2fe' }} />
-          <div style={{ position: 'absolute', bottom: '10px', right: '10px', width: '12px', height: '12px', borderRight: '2px solid #00f2fe', borderBottom: '2px solid #00f2fe' }} />
         </div>
 
         {/* Loading Progress Text */}

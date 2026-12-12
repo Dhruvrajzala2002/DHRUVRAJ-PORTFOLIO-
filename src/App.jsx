@@ -10,6 +10,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
 import ResumeModal from './components/ResumeModal';
+import FloatingAIBot from './components/FloatingAIBot';
 import GlobalBackground3D from './components/GlobalBackground3D';
 import LoadingScreen from './components/LoadingScreen';
 import MouseSpotlight from './components/MouseSpotlight';
@@ -100,6 +101,7 @@ function App() {
 
         <Projects
           onSelectProject={(project) => setSelectedProject(project)}
+          isModalOpen={Boolean(selectedProject)}
         />
 
         <Certifications />
@@ -115,6 +117,7 @@ function App() {
       {/* Interactive Modals */}
       <ProjectModal
         project={selectedProject}
+        onSelectProject={(project) => setSelectedProject(project)}
         onClose={() => setSelectedProject(null)}
       />
 
@@ -123,6 +126,9 @@ function App() {
         onClose={() => setIsResumeOpen(false)}
         showToast={showToast}
       />
+
+      {/* Floating Animated AI Robot Assistant */}
+      <FloatingAIBot scrollToSection={scrollToSection} />
 
       {/* Floating Toast Notification */}
       <AnimatePresence>
@@ -134,8 +140,8 @@ function App() {
             transition={{ duration: 0.3 }}
             style={{
               position: 'fixed',
-              bottom: '30px',
-              right: '30px',
+              bottom: '98px',
+              right: '24px',
               zIndex: 3000,
               backgroundColor: '#0D0D0D',
               border: '1px solid var(--border-accent)',

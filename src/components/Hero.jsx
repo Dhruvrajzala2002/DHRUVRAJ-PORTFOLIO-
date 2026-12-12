@@ -248,9 +248,9 @@ const Hero = ({ scrollToSection, onOpenResumeModal }) => {
                 color: 'var(--text-primary)',
               }}
             >
-              AI & FULL STACK <br />
+              FULL STACK <br />
               <span style={{ color: 'var(--accent-primary)', textShadow: '0 0 25px rgba(53, 207, 255, 0.35)' }}>
-                DEVELOPER
+                WEB DEVELOPER
               </span>
             </h1>
 
@@ -493,103 +493,6 @@ const Hero = ({ scrollToSection, onOpenResumeModal }) => {
                   />
                 </div>
               </div>
-
-              {/* 4 Floating Technology Chips */}
-              {/* 1. Python (Top Left) */}
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                style={{
-                  position: 'absolute',
-                  top: '12px',
-                  left: '-16px',
-                  padding: '8px 16px',
-                  borderRadius: '12px',
-                  background: 'rgba(9, 24, 42, 0.92)',
-                  border: '1px solid rgba(53, 207, 255, 0.4)',
-                  boxShadow: '0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(53, 207, 255, 0.2)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  zIndex: 5,
-                  backdropFilter: 'blur(12px)',
-                }}
-              >
-                <span>🐍</span>
-                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#FFFFFF' }}>Python</span>
-              </motion.div>
-
-              {/* 2. React (Top Right) */}
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-                style={{
-                  position: 'absolute',
-                  top: '12px',
-                  right: '-16px',
-                  padding: '8px 16px',
-                  borderRadius: '12px',
-                  background: 'rgba(9, 24, 42, 0.92)',
-                  border: '1px solid rgba(123, 97, 255, 0.4)',
-                  boxShadow: '0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(123, 97, 255, 0.2)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  zIndex: 5,
-                  backdropFilter: 'blur(12px)',
-                }}
-              >
-                <span>⚛️</span>
-                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#FFFFFF' }}>React</span>
-              </motion.div>
-
-              {/* 3. Node.js (Bottom Left) */}
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-                style={{
-                  position: 'absolute',
-                  bottom: '12px',
-                  left: '-16px',
-                  padding: '8px 16px',
-                  borderRadius: '12px',
-                  background: 'rgba(9, 24, 42, 0.92)',
-                  border: '1px solid rgba(16, 185, 129, 0.4)',
-                  boxShadow: '0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(16, 185, 129, 0.2)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  zIndex: 5,
-                  backdropFilter: 'blur(12px)',
-                }}
-              >
-                <span>🟢</span>
-                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#FFFFFF' }}>Node.js</span>
-              </motion.div>
-
-              {/* 4. MySQL (Bottom Right) */}
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
-                style={{
-                  position: 'absolute',
-                  bottom: '12px',
-                  right: '-16px',
-                  padding: '8px 16px',
-                  borderRadius: '12px',
-                  background: 'rgba(9, 24, 42, 0.92)',
-                  border: '1px solid rgba(53, 207, 255, 0.4)',
-                  boxShadow: '0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(53, 207, 255, 0.2)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  zIndex: 5,
-                  backdropFilter: 'blur(12px)',
-                }}
-              >
-                <span>🐬</span>
-                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#FFFFFF' }}>MySQL</span>
-              </motion.div>
             </div>
           </motion.div>
         </div>

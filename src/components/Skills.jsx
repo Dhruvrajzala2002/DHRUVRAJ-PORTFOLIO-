@@ -1,58 +1,107 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Code2, Database, Globe, Brain, Terminal, CheckCircle2, Layers } from 'lucide-react';
-import Tilt3D from './Tilt3D';
+import { Layers } from 'lucide-react';
+
+const skillItems = [
+  { name: 'Python', category: 'programming', level: 90, icon: '🐍', desc: 'AI/ML scripting, data structures, Pandas/NumPy & backend automation' },
+  { name: 'Java', category: 'programming', level: 82, icon: '☕', desc: 'Object-oriented application development, standard libraries & core algorithms' },
+  { name: 'React.js', category: 'web', level: 88, icon: '⚛️', desc: 'Component architecture, custom hooks, state management & Framer Motion animations' },
+  { name: 'Node.js & Express', category: 'web', level: 82, icon: '🟢', desc: 'Backend REST API services, middleware integration & token streaming pipelines' },
+  { name: 'HTML5 & CSS3', category: 'web', level: 92, icon: '🌐', desc: 'Semantic layout markup, Flexbox, CSS Grid, Glassmorphism & responsive viewports' },
+  { name: 'MySQL', category: 'database', level: 85, icon: '🐬', desc: 'Relational schema design, complex joins, indexing & query optimization' },
+  { name: 'Database Architecture', category: 'database', level: 82, icon: '🗄️', desc: 'Entity-relationship modeling, data normalization & relational transaction management' },
+  { name: 'Artificial Intelligence', category: 'expertise', level: 88, icon: '🤖', desc: 'OpenAI API integration, token streaming, prompt design & AI assistance integration' },
+  { name: 'Machine Learning', category: 'expertise', level: 84, icon: '🧠', desc: 'Scikit-Learn predictive modeling, feature engineering & meteorological data analysis' },
+  { name: 'Fullstack Development', category: 'expertise', level: 92, icon: '💻', desc: 'End-to-end full software development lifecycle, UI/UX craft & backend deployment' },
+];
 
 const Skills = () => {
-  const [activeTab, setActiveTab] = useState('all');
+  const stageRef = useRef(null);
+  const cardRefs = useRef([]);
+  const scrollOffsetRef = useRef(0);
+  const isDraggingRef = useRef(false);
+  const dragStartXRef = useRef(0);
+  const dragStartOffsetRef = useRef(0);
 
-  const categories = [
-    { id: 'all', label: 'All Tech' },
-    { id: 'programming', label: 'Programming' },
-    { id: 'web', label: 'Web Tech' },
-    { id: 'database', label: 'Database' },
-    { id: 'expertise', label: 'Core Expertise' },
-  ];
+  useEffect(() => {
+    let frameId;
+    let lastTime = performance.now();
 
-  const skillItems = [
-    // Programming
-    { name: 'Python', category: 'programming', level: 90, icon: '🐍', desc: 'AI/ML scripting, data structures, Pandas/NumPy & backend automation' },
-    { name: 'JavaScript (ES6+)', category: 'programming', level: 88, icon: '🟨', desc: 'Modern async programming, event-driven architectures & DOM manipulation' },
-    { name: 'Java', category: 'programming', level: 82, icon: '☕', desc: 'Object-oriented application development, standard libraries & core algorithms' },
-    { name: 'C++', category: 'programming', level: 80, icon: '⚡', desc: 'High-performance computing, memory concepts & algorithmic logic' },
+    const getPitch = () => {
+      if (window.innerWidth <= 480) return 172;
+      if (window.innerWidth <= 768) return 198;
+      return 236;
+    };
 
-    // Web Tech
-    { name: 'React.js', category: 'web', level: 88, icon: '⚛️', desc: 'Component architecture, custom hooks, state management & Framer Motion animations' },
-    { name: 'Node.js & Express', category: 'web', level: 82, icon: '🟢', desc: 'Backend REST API services, middleware integration & token streaming pipelines' },
-    { name: 'HTML5 & CSS3', category: 'web', level: 92, icon: '🌐', desc: 'Semantic layout markup, Flexbox, CSS Grid, Glassmorphism & responsive viewports' },
-    { name: 'REST APIs & Axios', category: 'web', level: 86, icon: '🔗', desc: 'Client-server API contracts, JSON schema handling & asynchronous HTTP protocols' },
+    const tick = (now) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
 
-    // Database
-    { name: 'MySQL', category: 'database', level: 85, icon: '🐬', desc: 'Relational schema design, complex joins, indexing & query optimization' },
-    { name: 'Database Architecture', category: 'database', level: 82, icon: '🗄️', desc: 'Entity-relationship modeling, data normalization & relational transaction management' },
+      if (!isDraggingRef.current) {
+        scrollOffsetRef.current += dt * 56;
+      }
 
-    // Core Expertise
-    { name: 'Artificial Intelligence', category: 'expertise', level: 88, icon: '🤖', desc: 'OpenAI API integration, token streaming, prompt design & AI assistance integration' },
-    { name: 'Machine Learning', category: 'expertise', level: 84, icon: '🧠', desc: 'Scikit-Learn predictive modeling, feature engineering & meteorological data analysis' },
-    { name: 'Fullstack Development', category: 'expertise', level: 92, icon: '💻', desc: 'End-to-end full software development lifecycle, UI/UX craft & backend deployment' },
-  ];
+      const stageWidth = stageRef.current ? stageRef.current.clientWidth : window.innerWidth;
+      const halfSpan = Math.max(stageWidth * 0.52, 260);
+      const pitch = getPitch();
+      const totalWidth = skillItems.length * pitch;
 
-  const filteredSkills = activeTab === 'all' 
-    ? skillItems 
-    : skillItems.filter(item => item.category === activeTab);
+      for (let i = 0; i < skillItems.length; i++) {
+        const el = cardRefs.current[i];
+        if (!el) continue;
+
+        let x = ((i * pitch - scrollOffsetRef.current) % totalWidth + totalWidth) % totalWidth;
+        if (x > totalWidth / 2) {
+          x -= totalWidth;
+        }
+
+        const t = Math.max(-1.35, Math.min(1.35, x / halfSpan));
+        const tSq = t * t;
+        const rotateY = -t * 28;
+        const translateZ = -90 + 135 * tSq;
+        const scale = 0.85 + 0.21 * tSq;
+        const edgeFade = Math.abs(x) > halfSpan * 1.18 ? Math.max(0, 1 - (Math.abs(x) - halfSpan * 1.18) / 140) : 1;
+
+        el.style.transform = `translate3d(${x.toFixed(1)}px, 0px, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        el.style.zIndex = String(Math.round(10 + tSq * 40));
+        el.style.opacity = edgeFade.toFixed(3);
+      }
+
+      frameId = requestAnimationFrame(tick);
+    };
+
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, []);
+
+  const handlePointerDown = (e) => {
+    isDraggingRef.current = true;
+    dragStartXRef.current = e.clientX;
+    dragStartOffsetRef.current = scrollOffsetRef.current;
+  };
+
+  const handlePointerMove = (e) => {
+    if (!isDraggingRef.current) return;
+    const deltaX = e.clientX - dragStartXRef.current;
+    scrollOffsetRef.current = dragStartOffsetRef.current - deltaX;
+  };
+
+  const handlePointerUp = () => {
+    isDraggingRef.current = false;
+  };
 
   return (
     <section id="skills" className="section">
       <div className="container">
-        {/* Section Header */}
+        {/* Centered Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          style={{ marginBottom: '40px' }}
+          style={{ marginBottom: '36px', textAlign: 'center' }}
         >
-          <div className="section-tag">
+          <div className="section-tag" style={{ margin: '0 auto 14px' }}>
             <Layers size={14} />
             <span>Skills & Tech Stack</span>
           </div>
@@ -60,126 +109,51 @@ const Skills = () => {
             Technical <span className="text-gold">Proficiency</span>
           </h2>
         </motion.div>
-
-        {/* Filter Tabs */}
-        <div
-          style={{
-            display: 'flex',
-            gap: '10px',
-            flexWrap: 'wrap',
-            marginBottom: '40px',
-          }}
-        >
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setActiveTab(cat.id)}
-              className="btn btn-sm"
-              style={{
-                backgroundColor: activeTab === cat.id ? 'var(--accent-primary)' : 'rgba(255, 255, 255, 0.05)',
-                color: activeTab === cat.id ? '#050505' : 'var(--text-secondary)',
-                border: activeTab === cat.id ? '1px solid var(--accent-primary)' : '1px solid var(--border-subtle)',
-                fontWeight: activeTab === cat.id ? 700 : 500,
-                borderRadius: 'var(--radius-full)',
-                transition: 'all 0.25s ease',
-              }}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Skills Grid Cards */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-            gap: '24px',
-          }}
-        >
-          {filteredSkills.map((skill, idx) => (
-            <motion.div
-              key={skill.name + idx}
-              layout
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.3 }}
-            >
-              <Tilt3D maxTilt={8} glare={true} style={{ height: '100%' }}>
-                <div
-                  className="glass-card"
-                  style={{
-                    padding: '24px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    height: '100%',
-                    borderRadius: '20px',
-                  }}
-                >
-                  <div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                        <span style={{ fontSize: '1.5rem' }}>{skill.icon}</span>
-                        <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                          {skill.name}
-                        </h3>
-                      </div>
-                      <span
-                        style={{
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: '0.85rem',
-                          color: 'var(--accent-primary)',
-                          fontWeight: 700,
-                          backgroundColor: 'var(--accent-primary-subtle)',
-                          padding: '2px 8px',
-                          borderRadius: '6px',
-                          border: '1px solid var(--border-accent)',
-                        }}
-                      >
-                        {skill.level}%
-                      </span>
-                    </div>
-
-                    <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '20px' }}>
-                      {skill.desc}
-                    </p>
-                  </div>
-
-                  {/* Progress Level Meter Bar with Glowing Leading Edge */}
-                  <div>
-                    <div
-                      style={{
-                        width: '100%',
-                        height: '7px',
-                        backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                        borderRadius: 'var(--radius-full)',
-                        overflow: 'hidden',
-                        position: 'relative',
-                      }}
-                    >
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.level}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, ease: 'easeOut', delay: 0.1 }}
-                        style={{
-                          height: '100%',
-                          background: 'linear-gradient(90deg, #00D4FF 0%, #64FFDA 100%)',
-                          borderRadius: 'var(--radius-full)',
-                          position: 'relative',
-                          boxShadow: '0 0 10px rgba(0, 212, 255, 0.6)',
-                        }}
-                      />
-                    </div>
-                  </div>
-                </div>
-              </Tilt3D>
-            </motion.div>
-          ))}
-        </div>
       </div>
+
+      {/* Full-Width 3D Concave Curved Gallery */}
+      <motion.div
+        ref={stageRef}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="skills-arc-stage"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onMouseLeave={handlePointerUp}
+        aria-label="Technical Proficiency 3D Gallery"
+      >
+        <div className="skills-arc-track">
+          {skillItems.map((skill, idx) => (
+            <div
+              key={skill.name}
+              ref={(el) => {
+                cardRefs.current[idx] = el;
+              }}
+              className="skills-arc-card"
+            >
+              <div>
+                <div className="skills-arc-card-top" style={{ marginBottom: '16px' }}>
+                  <div className="skills-arc-icon" aria-hidden="true">
+                    <span>{skill.icon}</span>
+                  </div>
+                  <span className="skills-arc-level">{skill.level}%</span>
+                </div>
+
+                <h3 className="skills-arc-title">{skill.name}</h3>
+                <p className="skills-arc-desc">{skill.desc}</p>
+              </div>
+
+              <div className="skills-arc-meter" aria-label={`${skill.name} proficiency ${skill.level}%`}>
+                <div className="skills-arc-meter-fill" style={{ width: `${skill.level}%` }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </motion.div>
     </section>
   );
 };

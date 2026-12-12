@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, Copy, Check, MessageSquare, Sparkles, Palette, ExternalLink } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Copy, Check, MessageSquare, Sparkles, ExternalLink } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
 const Contact = ({ showToast }) => {
@@ -214,41 +214,6 @@ const Contact = ({ showToast }) => {
                 }}
               >
                 Anand, Gujarat — 388001
-              </a>
-            </div>
-
-            {/* Graphics Design Studio Card */}
-            <div className="glass-card" style={{ padding: '24px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-                <div style={{ padding: '10px', borderRadius: '12px', backgroundColor: 'var(--accent-primary-subtle)', border: '1px solid var(--border-accent)' }}>
-                  <Palette size={20} color="var(--accent-primary)" />
-                </div>
-                <a
-                  href="https://design-studio-one-neon.vercel.app"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-secondary btn-sm"
-                  style={{ padding: '6px 12px', fontSize: '0.8rem', textDecoration: 'none' }}
-                >
-                  <span>Visit Studio</span>
-                  <ExternalLink size={14} color="var(--accent-primary)" />
-                </a>
-              </div>
-              <h3 style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.08em', marginBottom: '4px' }}>
-                Graphics Design
-              </h3>
-              <a
-                href="https://design-studio-one-neon.vercel.app"
-                target="_blank"
-                rel="noreferrer"
-                style={{
-                  fontSize: '1rem',
-                  fontWeight: 700,
-                  color: 'var(--text-primary)',
-                  textDecoration: 'none',
-                }}
-              >
-                Design Studio Portfolio
               </a>
             </div>
           </motion.div>

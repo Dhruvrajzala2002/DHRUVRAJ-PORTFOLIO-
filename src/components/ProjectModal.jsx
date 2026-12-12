@@ -1,171 +1,362 @@
-import React from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, CheckCircle2, Cpu, Server, Code, Sparkles } from 'lucide-react';
+import {
+  X,
+  ExternalLink,
+  CheckCircle2,
+  Cpu,
+  Layers,
+  FileText,
+  Sparkles,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
 import { GithubIcon } from './Icons';
+import { projectsData } from '../data/projectsData';
 
-const ProjectModal = ({ project, onClose }) => {
-  if (!project) return null;
+const slideVariants = {
+  enter: (direction) => ({
+    opacity: 0,
+    x: direction >= 0 ? 48 : -48,
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+  },
+  exit: (direction) => ({
+    opacity: 0,
+    x: direction >= 0 ? -48 : 48,
+  }),
+};
+
+const ProjectModal = ({ project, onSelectProject, onClose }) => {
+  const [imgError, setImgError] = useState(false);
+  const [direction, setDirection] = useState(1);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [project?.id]);
+
+  const currentIndex = project
+    ? projectsData.findIndex((item) => item.id === project.id)
+    : -1;
+
+  const navigateBy = useCallback(
+    (step) => {
+      if (!onSelectProject || currentIndex === -1) return;
+      setDirection(step);
+      const nextIndex = (currentIndex + step + projectsData.length) % projectsData.length;
+      onSelectProject(projectsData[nextIndex]);
+    },
+    [currentIndex, onSelectProject]
+  );
+
+  useEffect(() => {
+    if (!project) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose();
+      } else if (event.key === 'ArrowLeft') {
+        navigateBy(-1);
+      } else if (event.key === 'ArrowRight') {
+        navigateBy(1);
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [project, onClose, navigateBy]);
+
+  const prevProject =
+    currentIndex !== -1
+      ? projectsData[(currentIndex - 1 + projectsData.length) % projectsData.length]
+      : null;
+  const nextProject =
+    currentIndex !== -1
+      ? projectsData[(currentIndex + 1) % projectsData.length]
+      : null;
 
   return (
     <AnimatePresence>
-      <div
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          zIndex: 2000,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '20px',
-          backgroundColor: 'rgba(0, 0, 0, 0.85)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-        }}
-        onClick={onClose}
-      >
+      {project && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.9, y: 20 }}
-          transition={{ duration: 0.3 }}
-          onClick={(e) => e.stopPropagation()}
-          className="glass-card"
-          style={{
-            maxWidth: '750px',
-            width: '100%',
-            maxHeight: '90vh',
-            overflowY: 'auto',
-            padding: '36px',
-            position: 'relative',
-            border: '1px solid var(--border-accent)',
-          }}
+          key="project-modal-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
+          className="project-modal-backdrop"
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-modal-title"
         >
-          {/* Close Button */}
-          <button
-            onClick={onClose}
-            aria-label="Close modal"
-            style={{
-              position: 'absolute',
-              top: '20px',
-              right: '20px',
-              background: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid var(--border-subtle)',
-              color: 'var(--text-primary)',
-              borderRadius: '50%',
-              width: '36px',
-              height: '36px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease',
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent-primary)')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, y: 24 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 20 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="project-modal-panel"
+            style={{ borderColor: project.accentColor ? `${project.accentColor}55` : undefined }}
           >
-            <X size={20} />
-          </button>
+            {/* Close Button */}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close modal"
+              className="project-modal-close"
+            >
+              <X size={18} />
+            </button>
 
-          {/* Modal Header */}
-          <div style={{ marginBottom: '24px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-              <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent-primary)', fontWeight: 800 }}>
-                {project.number}
-              </span>
-              <span style={{ fontSize: '0.8rem', padding: '4px 12px', borderRadius: 'var(--radius-full)', backgroundColor: 'var(--accent-primary-subtle)', border: '1px solid var(--border-accent)', color: 'var(--accent-primary)', fontWeight: 600 }}>
-                {project.badge}
-              </span>
-            </div>
-            <h2 style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '4px' }}>
-              {project.title}
-            </h2>
-            <p style={{ fontSize: '0.95rem', color: 'var(--accent-primary)', fontWeight: 600 }}>
-              {project.subtitle}
-            </p>
-          </div>
-
-          {/* Description */}
-          <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '28px' }}>
-            {project.description}
-          </p>
-
-          {/* Key Features Section */}
-          <div style={{ marginBottom: '28px' }}>
-            <h4 style={{ fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)', marginBottom: '14px' }}>
-              Highlighted Features
-            </h4>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
-              {project.features.map((feat, idx) => (
-                <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', borderRadius: '10px', backgroundColor: 'rgba(255, 255, 255, 0.03)', border: '1px solid var(--border-subtle)' }}>
-                  <CheckCircle2 size={16} color="var(--accent-primary)" />
-                  <span style={{ fontSize: '0.875rem', color: 'var(--text-primary)', fontWeight: 600 }}>{feat}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Architecture Breakdown */}
-          <div style={{ marginBottom: '28px', padding: '20px', borderRadius: '14px', backgroundColor: 'rgba(5, 5, 5, 0.8)', border: '1px solid var(--border-subtle)' }}>
-            <h4 style={{ fontSize: '0.85rem', color: 'var(--accent-primary)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Cpu size={16} /> Architecture & Technical Approach
-            </h4>
-            <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-              {project.details.architecture}
-            </p>
-            <div style={{ marginTop: '12px', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-              <strong>Tech Stack:</strong> {project.details.techStack}
-            </div>
-          </div>
-
-          {/* Tech Tags */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '32px' }}>
-            {project.tags.map((tag, tIdx) => (
-              <span
-                key={tIdx}
-                style={{
-                  padding: '6px 14px',
-                  borderRadius: 'var(--radius-sm)',
-                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid var(--border-subtle)',
-                  fontSize: '0.8rem',
-                  fontFamily: 'var(--font-mono)',
-                  color: 'var(--text-secondary)',
-                }}
+            <AnimatePresence mode="wait" custom={direction}>
+              <motion.div
+                key={project.id}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
               >
-                {tag}
-              </span>
-            ))}
-          </div>
+                {/* Project Header */}
+                <div style={{ marginBottom: '22px', paddingRight: '44px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '10px' }}>
+                    <span style={{ fontFamily: 'var(--font-mono)', color: project.accentColor || 'var(--accent-primary)', fontWeight: 800, fontSize: '0.95rem' }}>
+                      {project.number}
+                    </span>
+                    <span
+                      style={{
+                        fontSize: '0.78rem',
+                        padding: '4px 12px',
+                        borderRadius: 'var(--radius-full)',
+                        backgroundColor: 'var(--accent-primary-subtle)',
+                        border: '1px solid var(--border-accent)',
+                        color: project.accentColor || 'var(--accent-primary)',
+                        fontWeight: 600,
+                      }}
+                    >
+                      {project.badge}
+                    </span>
+                  </div>
+                  <h2
+                    id="project-modal-title"
+                    style={{ fontSize: 'clamp(1.6rem, 3vw, 2.15rem)', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.2 }}
+                  >
+                    {project.title}
+                  </h2>
+                </div>
 
-          {/* Modal Action Buttons */}
-          <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-primary"
-              style={{ flex: 1, textDecoration: 'none' }}
-            >
-              <span>Live Demonstration</span>
-              <ExternalLink size={18} />
-            </a>
+                {/* Project Image / Screenshot */}
+                <div className="project-modal-preview">
+                  <div className="project-modal-preview-bar">
+                    <div className="project-modal-preview-dots" aria-hidden="true">
+                      <span style={{ background: '#FF5F56' }} />
+                      <span style={{ background: '#FFBD2E' }} />
+                      <span style={{ background: '#27C93F' }} />
+                    </div>
+                    <span style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
+                      {project.id}.app
+                    </span>
+                  </div>
 
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-secondary"
-              style={{ flex: 1, textDecoration: 'none' }}
-            >
-              <GithubIcon size={18} />
-              <span>View Source Code</span>
-            </a>
-          </div>
+                  {project.image && !imgError ? (
+                    <img
+                      src={project.image}
+                      alt={`${project.title} interface screenshot`}
+                      className="project-modal-preview-img"
+                      onError={() => setImgError(true)}
+                    />
+                  ) : (
+                    <div
+                      style={{
+                        height: '190px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '10px',
+                        padding: '24px',
+                        background: 'radial-gradient(circle at center, rgba(53, 207, 255, 0.12) 0%, #040912 70%)',
+                        color: 'var(--text-secondary)',
+                      }}
+                    >
+                      {project.icon}
+                      <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>{project.title} Preview</span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Project Overview */}
+                <div
+                  style={{
+                    marginBottom: '22px',
+                    padding: '18px 20px',
+                    borderRadius: '14px',
+                    backgroundColor: 'rgba(5, 13, 24, 0.78)',
+                    border: '1px solid var(--border-subtle)',
+                  }}
+                >
+                  <h3 className="project-modal-section-label">
+                    <Cpu size={15} />
+                    <span>Project Overview</span>
+                  </h3>
+                  <p style={{ fontSize: '0.98rem', color: 'var(--text-primary)', fontWeight: 600, marginBottom: '8px' }}>
+                    {project.subtitle}
+                  </p>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
+                    {project.details.architecture}
+                  </p>
+                </div>
+
+                {/* Project Description */}
+                <div style={{ marginBottom: '22px' }}>
+                  <h3 className="project-modal-section-label">
+                    <FileText size={15} />
+                    <span>Project Description</span>
+                  </h3>
+                  <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7, fontSize: '0.96rem' }}>
+                    {project.description}
+                  </p>
+                </div>
+
+                {/* Technologies Used */}
+                <div style={{ marginBottom: '24px' }}>
+                  <h3 className="project-modal-section-label">
+                    <Layers size={15} />
+                    <span>Technologies Used</span>
+                  </h3>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        style={{
+                          padding: '6px 14px',
+                          borderRadius: 'var(--radius-sm)',
+                          backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                          border: '1px solid var(--border-subtle)',
+                          fontSize: '0.8rem',
+                          fontFamily: 'var(--font-mono)',
+                          color: 'var(--text-primary)',
+                        }}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                    <strong style={{ color: 'var(--text-secondary)' }}>Stack Summary:</strong> {project.details.techStack}
+                  </p>
+                </div>
+
+                {/* Key Features */}
+                <div style={{ marginBottom: '28px' }}>
+                  <h3 className="project-modal-section-label">
+                    <Sparkles size={15} />
+                    <span>Key Features</span>
+                  </h3>
+                  <div className="project-modal-features-grid">
+                    {project.features.map((feat) => (
+                      <div
+                        key={feat}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'flex-start',
+                          gap: '10px',
+                          padding: '12px 14px',
+                          borderRadius: '10px',
+                          backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                          border: '1px solid var(--border-subtle)',
+                        }}
+                      >
+                        <CheckCircle2 size={16} color={project.accentColor || 'var(--accent-primary)'} style={{ flexShrink: 0, marginTop: '2px' }} />
+                        <span style={{ fontSize: '0.875rem', color: 'var(--text-primary)', fontWeight: 500, lineHeight: 1.45 }}>
+                          {feat}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Modal Action Buttons */}
+                <div className="project-modal-actions">
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
+                    <span>Live Demo</span>
+                    <ExternalLink size={18} />
+                  </a>
+
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secondary"
+                  >
+                    <GithubIcon size={18} />
+                    <span>View Source Code</span>
+                  </a>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Modal Carousel Switcher */}
+            {onSelectProject && prevProject && nextProject && (
+              <div className="project-modal-carousel-bar">
+                <button
+                  type="button"
+                  className="project-modal-carousel-step"
+                  onClick={() => navigateBy(-1)}
+                  aria-label={`Previous project: ${prevProject.title}`}
+                >
+                  <ChevronLeft size={16} />
+                  <span>{prevProject.number}</span>
+                </button>
+
+                <div className="carousel-dots" aria-label="Switch project">
+                  {projectsData.map((item, idx) => {
+                    const isActive = item.id === project.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className={`carousel-dot${isActive ? ' is-active' : ''}`}
+                        style={{ '--dot-accent': item.accentColor }}
+                        aria-label={`View ${item.title}`}
+                        onClick={() => {
+                          setDirection(idx >= currentIndex ? 1 : -1);
+                          onSelectProject(item);
+                        }}
+                      />
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  className="project-modal-carousel-step"
+                  onClick={() => navigateBy(1)}
+                  aria-label={`Next project: ${nextProject.title}`}
+                >
+                  <span>{nextProject.number}</span>
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+            )}
+          </motion.div>
         </motion.div>
-      </div>
+      )}
     </AnimatePresence>
   );
 };
