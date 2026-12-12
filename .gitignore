@@ -12,6 +12,16 @@ dist
 dist-ssr
 *.local
 
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Temporary & OS files
+*.tmp
+*.temp
+Thumbs.db
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
