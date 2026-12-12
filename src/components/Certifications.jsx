@@ -96,6 +96,8 @@ const Certifications = () => {
               <img
                 src={certData.imageSrc}
                 alt={certData.alt}
+                loading="lazy"
+                decoding="async"
                 style={{
                   width: '100%',
                   height: 'auto',

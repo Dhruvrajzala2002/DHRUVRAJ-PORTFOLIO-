@@ -84,7 +84,9 @@ const About = () => {
                 >
                   <img
                     src="./dhruvraj-profile.png"
-                    alt="Dhruvraj Zala"
+                    alt="Dhruvraj Zala — Full Stack Web Developer avatar"
+                    loading="lazy"
+                    decoding="async"
                     style={{
                       width: '100%',
                       height: '100%',
@@ -140,9 +142,9 @@ const About = () => {
                     {item.icon}
                   </div>
                   <div>
-                    <h4 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-primary)' }}>
+                    <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-primary)' }}>
                       {item.title}
-                    </h4>
+                    </h3>
                     <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
                       {item.description}
                     </p>

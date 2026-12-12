@@ -112,18 +112,18 @@ const ResumeModal = ({ isOpen, onClose, showToast }) => {
             </div>
 
             <div>
-              <h4 style={{ fontSize: '0.9rem', textTransform: 'uppercase', color: 'var(--accent-primary)', letterSpacing: '0.08em', marginBottom: '8px' }}>
+              <h3 style={{ fontSize: '0.9rem', textTransform: 'uppercase', color: 'var(--accent-primary)', letterSpacing: '0.08em', marginBottom: '8px' }}>
                 Career Objective
-              </h4>
+              </h3>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
                 To secure an entry-level position in the IT industry as a Software Developer, Fullstack Developer, or AI Engineer, where I can apply my technical expertise in Artificial Intelligence and Fullstack Development to drive innovation and solve real-world problems.
               </p>
             </div>
 
             <div>
-              <h4 style={{ fontSize: '0.9rem', textTransform: 'uppercase', color: 'var(--accent-primary)', letterSpacing: '0.08em', marginBottom: '8px' }}>
+              <h3 style={{ fontSize: '0.9rem', textTransform: 'uppercase', color: 'var(--accent-primary)', letterSpacing: '0.08em', marginBottom: '8px' }}>
                 Education Summary
-              </h4>
+              </h3>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <li style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
                   🎓 <strong>MCA</strong> — Parul University, Vadodara (2025–2027, Pursuing) | <em>Specialization: Artificial Intelligence</em>
@@ -135,9 +135,9 @@ const ResumeModal = ({ isOpen, onClose, showToast }) => {
             </div>
 
             <div>
-              <h4 style={{ fontSize: '0.9rem', textTransform: 'uppercase', color: 'var(--accent-primary)', letterSpacing: '0.08em', marginBottom: '8px' }}>
+              <h3 style={{ fontSize: '0.9rem', textTransform: 'uppercase', color: 'var(--accent-primary)', letterSpacing: '0.08em', marginBottom: '8px' }}>
                 Technical Skills & Projects
-              </h4>
+              </h3>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {['Python', 'Java', 'C++', 'JavaScript', 'MySQL', 'Artificial Intelligence', 'AI Chatbot', 'Hostel Help Desk'].map((skill, sIdx) => (
                   <span key={sIdx} style={{ padding: '4px 10px', borderRadius: '6px', backgroundColor: 'rgba(255, 255, 255, 0.05)', fontSize: '0.8rem', color: 'var(--text-secondary)', border: '1px solid var(--border-subtle)' }}>

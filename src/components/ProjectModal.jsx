@@ -171,8 +171,9 @@ const ProjectModal = ({ project, onSelectProject, onClose }) => {
                   {project.image && !imgError ? (
                     <img
                       src={project.image}
-                      alt={`${project.title} interface screenshot`}
+                      alt={`${project.title} web application screenshot — Dhruvraj Zala project`}
                       className="project-modal-preview-img"
+                      decoding="async"
                       onError={() => setImgError(true)}
                     />
                   ) : (

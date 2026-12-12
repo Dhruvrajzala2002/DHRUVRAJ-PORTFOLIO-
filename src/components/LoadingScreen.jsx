@@ -118,7 +118,7 @@ const LoadingScreen = ({ onComplete }) => {
           {/* Thinking Robot Image */}
           <motion.img
             src="./cyber-robot.jpg"
-            alt="Thinking AI Loader"
+            alt="Dhruvraj Zala portfolio AI loading animation"
             initial={{ scale: 1.12, opacity: 0 }}
             animate={{ scale: 1.04, opacity: 0.95 }}
             transition={{ duration: 1.5 }}

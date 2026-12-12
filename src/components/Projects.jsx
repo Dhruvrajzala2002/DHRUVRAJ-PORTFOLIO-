@@ -194,13 +194,14 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
                 >
                   <img
                     src={project.image}
-                    alt={project.title}
+                    alt={`${project.title} — Dhruvraj Zala project preview`}
                     className="cylinder-card-img"
+                    decoding="async"
                     draggable={false}
                   />
                   <div className="cylinder-card-overlay">
                     <span className="cylinder-card-number">{project.number}</span>
-                    <span className="cylinder-card-title">{project.title}</span>
+                    <h3 className="cylinder-card-title">{project.title}</h3>
                   </div>
                 </button>
               ))}
