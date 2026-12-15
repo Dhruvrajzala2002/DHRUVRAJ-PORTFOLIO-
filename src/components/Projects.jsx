@@ -1,88 +1,85 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { FolderGit2, ArrowUpRight } from 'lucide-react';
+import { FolderGit2, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { projectsData } from '../data/projectsData';
 
-const arcItems = [...projectsData, ...projectsData];
+const slides = [...projectsData, ...projectsData];
+const TOTAL_PROJECTS = projectsData.length;
 
 const Projects = ({ onSelectProject, isModalOpen = false }) => {
-  const stageRef = useRef(null);
-  const cardRefs = useRef([]);
-  const scrollOffsetRef = useRef(0);
-  const isDraggingRef = useRef(false);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [isResetting, setIsResetting] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+
   const dragStartXRef = useRef(0);
-  const dragStartOffsetRef = useRef(0);
+  const isDraggingRef = useRef(false);
   const dragMovedRef = useRef(false);
 
+  const handleNext = useCallback(() => {
+    setSlideIndex((prev) => (prev >= TOTAL_PROJECTS ? TOTAL_PROJECTS : prev + 1));
+  }, []);
+
+  const handlePrev = useCallback(() => {
+    if (slideIndex <= 0) {
+      setIsResetting(true);
+      setSlideIndex(TOTAL_PROJECTS);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setIsResetting(false);
+          setSlideIndex(TOTAL_PROJECTS - 1);
+        });
+      });
+    } else {
+      setSlideIndex((prev) => prev - 1);
+    }
+  }, [slideIndex]);
+
   useEffect(() => {
-    let frameId;
-    let lastTime = performance.now();
+    if (isPaused || isModalOpen) return undefined;
 
-    const getPitch = () => {
-      if (window.innerWidth <= 480) return 196;
-      if (window.innerWidth <= 768) return 228;
-      return 268;
-    };
+    const timer = setInterval(() => {
+      if (isDraggingRef.current) return;
+      handleNext();
+    }, 1800);
 
-    const tick = (now) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
+    return () => clearInterval(timer);
+  }, [isPaused, isModalOpen, handleNext]);
 
-      if (!isDraggingRef.current && !isModalOpen) {
-        scrollOffsetRef.current += dt * 72;
-      }
-
-      const stageWidth = stageRef.current ? stageRef.current.clientWidth : window.innerWidth;
-      const halfSpan = Math.max(stageWidth * 0.52, 260);
-      const pitch = getPitch();
-      const totalWidth = arcItems.length * pitch;
-
-      for (let i = 0; i < arcItems.length; i++) {
-        const el = cardRefs.current[i];
-        if (!el) continue;
-
-        let x = ((i * pitch - scrollOffsetRef.current) % totalWidth + totalWidth) % totalWidth;
-        if (x > totalWidth / 2) {
-          x -= totalWidth;
-        }
-
-        const t = Math.max(-1.35, Math.min(1.35, x / halfSpan));
-        const tSq = t * t;
-        const rotateY = -t * 26;
-        const translateZ = -80 + 120 * tSq;
-        const scale = 0.86 + 0.16 * tSq;
-        const edgeFade = Math.abs(x) > halfSpan * 1.18 ? Math.max(0, 1 - (Math.abs(x) - halfSpan * 1.18) / 140) : 1;
-
-        el.style.transform = `translate3d(${x.toFixed(1)}px, 0px, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-        el.style.zIndex = String(Math.round(10 + tSq * 40));
-        el.style.opacity = edgeFade.toFixed(3);
-      }
-
-      frameId = requestAnimationFrame(tick);
-    };
-
-    frameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameId);
-  }, [isModalOpen]);
+  const handleTransitionEnd = () => {
+    if (slideIndex >= TOTAL_PROJECTS) {
+      setIsResetting(true);
+      setSlideIndex(0);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setIsResetting(false);
+        });
+      });
+    }
+  };
 
   const handlePointerDown = (e) => {
     isDraggingRef.current = true;
     dragStartXRef.current = e.clientX;
-    dragStartOffsetRef.current = scrollOffsetRef.current;
     dragMovedRef.current = false;
   };
 
   const handlePointerMove = (e) => {
     if (!isDraggingRef.current) return;
-    const deltaX = e.clientX - dragStartXRef.current;
-    if (Math.abs(deltaX) > 6) {
+    if (Math.abs(e.clientX - dragStartXRef.current) > 8) {
       dragMovedRef.current = true;
     }
-    scrollOffsetRef.current = dragStartOffsetRef.current - deltaX;
   };
 
-  const handlePointerUp = () => {
+  const handlePointerUp = (e) => {
+    if (!isDraggingRef.current) return;
     isDraggingRef.current = false;
+    const deltaX = e.clientX - dragStartXRef.current;
+
+    if (deltaX < -45) {
+      handleNext();
+    } else if (deltaX > 45) {
+      handlePrev();
+    }
   };
 
   const handleCardClick = (project) => {
@@ -91,6 +88,9 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
       onSelectProject(project);
     }
   };
+
+  const activeDotIndex = slideIndex % TOTAL_PROJECTS;
+  const centerCardIndex = slideIndex + 1;
 
   return (
     <section id="projects" className="section" style={{ position: 'relative' }}>
@@ -133,57 +133,103 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
             </a>
           </div>
         </motion.div>
-      </div>
 
-      {/* Full-Width 3D Concave Curved Sliding Gallery */}
-      <motion.div
-        ref={stageRef}
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="projects-arc-stage"
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
-        onMouseLeave={handlePointerUp}
-        aria-roledescription="carousel"
-        aria-label="Featured Projects 3D Sliding Gallery"
-      >
-        <div className="projects-arc-track">
-          {arcItems.map((project, idx) => (
-            <button
-              key={`${project.id}-${idx}`}
-              ref={(el) => {
-                cardRefs.current[idx] = el;
+        {/* Horizontal Sliding Carousel */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="projects-slider-wrapper"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => {
+            setIsPaused(false);
+            isDraggingRef.current = false;
+          }}
+          aria-roledescription="carousel"
+          aria-label="Featured Projects Sliding Carousel"
+        >
+          <div
+            className="projects-slider-viewport"
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+          >
+            <div
+              className="projects-slider-track"
+              onTransitionEnd={handleTransitionEnd}
+              style={{
+                transform: `translateX(calc(-${slideIndex} * (100% + var(--projects-gap)) / var(--visible-projects)))`,
+                transition: isResetting ? 'none' : 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
               }}
-              type="button"
-              className="projects-arc-card"
-              style={{ '--project-accent': project.accentColor }}
-              onClick={() => handleCardClick(project)}
-              aria-label={`View details for ${project.title}`}
             >
-              <div className="project-slide-img-wrap">
-                <img
-                  src={project.image}
-                  alt={`${project.title} — Dhruvraj Zala project preview`}
-                  className="project-slide-img"
-                  decoding="async"
-                  draggable={false}
-                />
-              </div>
-              <div className="project-slide-footer">
-                <div className="project-slide-meta">
-                  <span className="project-slide-number">{project.number}</span>
-                  <h3 className="project-slide-title">{project.title}</h3>
-                </div>
-                <ArrowUpRight size={16} className="project-slide-arrow" aria-hidden="true" />
-              </div>
+              {slides.map((project, idx) => (
+                <button
+                  key={`${project.id}-${idx}`}
+                  type="button"
+                  className={`project-slide-card${idx === centerCardIndex ? ' is-active' : ''}`}
+                  style={{ '--project-accent': project.accentColor }}
+                  onClick={() => handleCardClick(project)}
+                  aria-label={`View details for ${project.title}`}
+                >
+                  <div className="project-slide-img-wrap">
+                    <img
+                      src={project.image}
+                      alt={`${project.title} — Dhruvraj Zala project preview`}
+                      className="project-slide-img"
+                      decoding="async"
+                      draggable={false}
+                    />
+                  </div>
+                  <div className="project-slide-footer">
+                    <div className="project-slide-meta">
+                      <span className="project-slide-number">{project.number}</span>
+                      <h3 className="project-slide-title">{project.title}</h3>
+                    </div>
+                    <ArrowUpRight size={16} className="project-slide-arrow" aria-hidden="true" />
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Slider Navigation Controls */}
+          <div className="skills-slider-controls">
+            <button
+              type="button"
+              className="skills-slider-btn"
+              onClick={handlePrev}
+              aria-label="Previous project"
+            >
+              <ChevronLeft size={18} />
             </button>
-          ))}
-        </div>
-      </motion.div>
+
+            <div className="skills-slider-dots" role="tablist" aria-label="Project slides">
+              {projectsData.map((project, idx) => (
+                <button
+                  key={project.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === activeDotIndex}
+                  aria-label={`Slide to ${project.title}`}
+                  className={`skills-slider-dot${idx === activeDotIndex ? ' is-active' : ''}`}
+                  onClick={() => setSlideIndex(idx)}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              className="skills-slider-btn"
+              onClick={handleNext}
+              aria-label="Next project"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 };
