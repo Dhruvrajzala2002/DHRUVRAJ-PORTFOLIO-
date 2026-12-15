@@ -248,7 +248,7 @@ const Hero = ({ scrollToSection, onOpenResumeModal }) => {
                 color: 'var(--text-primary)',
               }}
             >
-              FULL STACK <br />
+              I&apos;m <br />
               <span style={{ color: 'var(--accent-primary)', textShadow: '0 0 25px rgba(53, 207, 255, 0.35)' }}>
                 WEB DEVELOPER
               </span>
