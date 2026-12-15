@@ -57,12 +57,19 @@ const Skills = () => {
   useEffect(() => {
     if (isPaused) return undefined;
 
+    const initialTimer = setTimeout(() => {
+      if (!isDraggingRef.current) handleNext();
+    }, 900);
+
     const timer = setInterval(() => {
       if (isDraggingRef.current) return;
       handleNext();
-    }, 1800);
+    }, 2200);
 
-    return () => clearInterval(timer);
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(timer);
+    };
   }, [isPaused, handleNext]);
 
   const handleTransitionEnd = () => {
@@ -150,7 +157,7 @@ const Skills = () => {
               onTransitionEnd={handleTransitionEnd}
               style={{
                 transform: `translateX(calc(-${slideIndex} * (100% + var(--skills-gap)) / var(--visible-skills)))`,
-                transition: isResetting ? 'none' : 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
+                transition: isResetting ? 'none' : 'transform 0.72s cubic-bezier(0.16, 1, 0.3, 1)',
               }}
             >
               {slides.map((skill, idx) => (
