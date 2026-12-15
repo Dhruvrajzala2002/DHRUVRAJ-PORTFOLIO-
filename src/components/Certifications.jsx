@@ -31,10 +31,10 @@ const Certifications = () => {
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          initial={{ opacity: 0, x: -32 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           style={{ marginBottom: '40px', textAlign: 'center' }}
         >
           <div className="section-tag" style={{ margin: '0 auto 12px' }}>
@@ -49,10 +49,11 @@ const Certifications = () => {
         {/* Clean Centerpiece Certificate Showcase Card */}
         <div style={{ maxWidth: '840px', margin: '0 auto' }}>
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, x: 64 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            whileHover={{ y: -4 }}
             className="glass-card"
             style={{
               position: 'relative',
@@ -79,7 +80,11 @@ const Certifications = () => {
             />
 
             {/* Clickable Certificate Image Container */}
-            <div
+            <motion.div
+              initial={{ opacity: 0, x: -28 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
               onClick={() => setIsModalOpen(true)}
               style={{
                 position: 'relative',
@@ -143,7 +148,7 @@ const Certifications = () => {
                   Click to View Fullscreen
                 </span>
               </div>
-            </div>
+            </motion.div>
 
             {/* Action Buttons */}
             <div
@@ -211,10 +216,10 @@ const Certifications = () => {
 
             {/* Modal Content */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.92, y: 20 }}
-              transition={{ duration: 0.3 }}
+              initial={{ opacity: 0, y: 36 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 24 }}
+              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
               style={{
                 position: 'relative',
                 maxWidth: '1000px',
