@@ -190,7 +190,7 @@ const FloatingAIBot = ({ scrollToSection }) => {
             {/* AI Greeting Message */}
             <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '16px' }}>
               Hi! I&apos;m Dhruvraj&apos;s AI assistant. He specializes in{' '}
-              <strong style={{ color: 'var(--accent-primary)' }}>AI &amp; Full Stack Development</strong>. Where would you like to go?
+              <strong style={{ color: 'var(--accent-primary)' }}>AI &amp; Web Development</strong>. Where would you like to go?
             </p>
 
             {/* Quick Interactive Actions */}

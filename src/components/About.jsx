@@ -11,7 +11,7 @@ const About = () => {
     },
     {
       icon: <Code size={22} color="var(--accent-primary)" />,
-      title: 'Fullstack Development',
+      title: 'Web Development',
       description: 'Crafting responsive, high-performance web applications using modern technologies like React, JavaScript, HTML5, CSS3, and Node.js.',
     },
     {
@@ -84,7 +84,7 @@ const About = () => {
                 >
                   <img
                     src="./dhruvraj-profile.png"
-                    alt="Dhruvraj Zala — Full Stack Web Developer avatar"
+                    alt="Dhruvraj Zala — Web Developer avatar"
                     loading="lazy"
                     decoding="async"
                     style={{
@@ -98,7 +98,7 @@ const About = () => {
                 <div>
                   <h3 style={{ fontSize: '1.25rem', fontWeight: 700 }}>Dhruvrajsinh Zala</h3>
                   <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                    AI & Full Stack Development
+                    AI & Web Development
                   </span>
                 </div>
               </div>
@@ -108,7 +108,7 @@ const About = () => {
               </p>
 
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '20px' }}>
-                I enjoy building <strong style={{ color: 'var(--text-primary)' }}>AI-powered applications, full-stack web platforms, and intelligent APIs</strong> that solve real-world problems. From integrating AI capabilities into web applications to developing systems for areas like hostel management and education, I focus on writing clean, maintainable code and creating simple, effective user experiences.
+                I enjoy building <strong style={{ color: 'var(--text-primary)' }}>AI-powered applications, modern web platforms, and intelligent APIs</strong> that solve real-world problems. From integrating AI capabilities into web applications to developing systems for areas like hostel management and education, I focus on writing clean, maintainable code and creating simple, effective user experiences.
               </p>
 
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '24px' }}>

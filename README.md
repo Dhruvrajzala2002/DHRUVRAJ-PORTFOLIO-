@@ -6,7 +6,7 @@
 
   <h1>Dhruvrajsinh Zala</h1>
 
-  <p><strong>AI & Full Stack Developer | MCA (Artificial Intelligence) Student</strong></p>
+  <p><strong>AI & Web Developer | MCA (Artificial Intelligence) Student</strong></p>
 
   <p>
     <a href="https://github.com/Dhruvrajzala2002"><img src="https://img.shields.io/badge/GitHub-Dhruvrajzala2002-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
@@ -27,7 +27,7 @@
   </p>
 
   <p align="center">
-    <i>An ultra-modern, high-performance developer portfolio featuring interactive 3D WebGL visuals, neural animations, custom interactive modals, and real-world AI/Full-Stack showcase projects.</i>
+    <i>An ultra-modern, high-performance developer portfolio featuring interactive 3D WebGL visuals, neural animations, custom interactive modals, and real-world AI & Web showcase projects.</i>
   </p>
 
 </div>
@@ -141,7 +141,7 @@ This repository contains the source code for the personal portfolio of **Dhruvra
 ## 🏆 Certifications & Achievements
 
 - 🥇 **Smart India Hackathon (SIH) 2026** — *Ministry of Education's Innovation Cell (MIC), AICTE, Government of India*
-  - Recognized for innovative software problem-solving and full-stack implementation.
+  - Recognized for innovative software problem-solving and end-to-end web implementation.
   - Complete certificate available to preview and download directly inside the portfolio.
 
 ---

@@ -89,7 +89,7 @@ const ResumeModal = ({ isOpen, onClose, showToast }) => {
                 Dhruvraj Zala
               </h2>
               <p style={{ fontSize: '0.9rem', color: 'var(--accent-primary)', fontWeight: 600 }}>
-                MCA Student | AI & Fullstack Development Enthusiast
+                MCA Student | AI & Web Development Enthusiast
               </p>
             </div>
           </div>
@@ -116,7 +116,7 @@ const ResumeModal = ({ isOpen, onClose, showToast }) => {
                 Career Objective
               </h3>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                To secure an entry-level position in the IT industry as a Software Developer, Fullstack Developer, or AI Engineer, where I can apply my technical expertise in Artificial Intelligence and Fullstack Development to drive innovation and solve real-world problems.
+                To secure an entry-level position in the IT industry as a Software Developer, Web Developer, or AI Engineer, where I can apply my technical expertise in Artificial Intelligence and Web Development to drive innovation and solve real-world problems.
               </p>
             </div>
 

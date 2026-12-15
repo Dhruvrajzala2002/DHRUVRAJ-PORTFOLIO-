@@ -11,7 +11,7 @@ const Competencies = () => {
     },
     {
       icon: <Server size={24} color="var(--accent-primary)" />,
-      title: 'Full-Stack Web Development',
+      title: 'Web Development',
       desc: 'Building responsive frontend interfaces using React.js and HTML5/CSS3 combined with modular backend logic using PHP and Node.js.',
     },
     {

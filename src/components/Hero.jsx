@@ -480,7 +480,7 @@ const Hero = ({ scrollToSection, onOpenResumeModal }) => {
                 >
                   <img
                     src="./dhruvraj-profile.png"
-                    alt="Dhruvraj Zala — Full Stack Web Developer portrait"
+                    alt="Dhruvraj Zala — Web Developer portrait"
                     decoding="async"
                     fetchPriority="high"
                     style={{

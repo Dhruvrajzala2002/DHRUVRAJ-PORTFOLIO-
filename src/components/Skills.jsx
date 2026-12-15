@@ -12,7 +12,7 @@ const skillItems = [
   { name: 'Database Architecture', category: 'database', level: 82, icon: '🗄️', desc: 'Entity-relationship modeling, data normalization & relational transaction management' },
   { name: 'Artificial Intelligence', category: 'expertise', level: 88, icon: '🤖', desc: 'OpenAI API integration, token streaming, prompt design & AI assistance integration' },
   { name: 'Machine Learning', category: 'expertise', level: 84, icon: '🧠', desc: 'Scikit-Learn predictive modeling, feature engineering & meteorological data analysis' },
-  { name: 'Fullstack Development', category: 'expertise', level: 92, icon: '💻', desc: 'End-to-end full software development lifecycle, UI/UX craft & backend deployment' },
+  { name: 'Web Development', category: 'expertise', level: 92, icon: '💻', desc: 'End-to-end software development lifecycle, UI/UX craft & backend deployment' },
 ];
 
 const Skills = () => {
