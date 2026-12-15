@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Layers, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Layers } from 'lucide-react';
 
 const skillItems = [
   { name: 'Python', category: 'programming', level: 90, icon: '🐍', desc: 'AI/ML scripting, data structures, Pandas/NumPy & backend automation' },
@@ -15,100 +15,79 @@ const skillItems = [
   { name: 'Web Development', category: 'expertise', level: 92, icon: '💻', desc: 'End-to-end software development lifecycle, UI/UX craft & backend deployment' },
 ];
 
-const slides = [...skillItems, ...skillItems];
-const TOTAL_SKILLS = skillItems.length;
-
 const Skills = () => {
-  const [slideIndex, setSlideIndex] = useState(0);
-  const [isResetting, setIsResetting] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
-  const [isDesktop3Up, setIsDesktop3Up] = useState(true);
-
-  const dragStartXRef = useRef(0);
+  const stageRef = useRef(null);
+  const cardRefs = useRef([]);
+  const scrollOffsetRef = useRef(0);
   const isDraggingRef = useRef(false);
+  const dragStartXRef = useRef(0);
+  const dragStartOffsetRef = useRef(0);
 
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 961px)');
-    const updateLayout = () => setIsDesktop3Up(mq.matches);
-    updateLayout();
-    mq.addEventListener('change', updateLayout);
-    return () => mq.removeEventListener('change', updateLayout);
-  }, []);
+    let frameId;
+    let lastTime = performance.now();
 
-  const handleNext = useCallback(() => {
-    setSlideIndex((prev) => (prev >= TOTAL_SKILLS ? TOTAL_SKILLS : prev + 1));
-  }, []);
-
-  const handlePrev = useCallback(() => {
-    if (slideIndex <= 0) {
-      setIsResetting(true);
-      setSlideIndex(TOTAL_SKILLS);
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setIsResetting(false);
-          setSlideIndex(TOTAL_SKILLS - 1);
-        });
-      });
-    } else {
-      setSlideIndex((prev) => prev - 1);
-    }
-  }, [slideIndex]);
-
-  useEffect(() => {
-    if (isPaused) return undefined;
-
-    const initialTimer = setTimeout(() => {
-      if (!isDraggingRef.current) handleNext();
-    }, 900);
-
-    const timer = setInterval(() => {
-      if (isDraggingRef.current) return;
-      handleNext();
-    }, 2200);
-
-    return () => {
-      clearTimeout(initialTimer);
-      clearInterval(timer);
+    const getPitch = () => {
+      if (window.innerWidth <= 480) return 172;
+      if (window.innerWidth <= 768) return 198;
+      return 236;
     };
-  }, [isPaused, handleNext]);
 
-  const handleTransitionEnd = () => {
-    if (slideIndex >= TOTAL_SKILLS) {
-      setIsResetting(true);
-      setSlideIndex(0);
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setIsResetting(false);
-        });
-      });
-    }
-  };
+    const tick = (now) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (!isDraggingRef.current) {
+        scrollOffsetRef.current += dt * 56;
+      }
+
+      const stageWidth = stageRef.current ? stageRef.current.clientWidth : window.innerWidth;
+      const halfSpan = Math.max(stageWidth * 0.52, 260);
+      const pitch = getPitch();
+      const totalWidth = skillItems.length * pitch;
+
+      for (let i = 0; i < skillItems.length; i++) {
+        const el = cardRefs.current[i];
+        if (!el) continue;
+
+        let x = ((i * pitch - scrollOffsetRef.current) % totalWidth + totalWidth) % totalWidth;
+        if (x > totalWidth / 2) {
+          x -= totalWidth;
+        }
+
+        const t = Math.max(-1.35, Math.min(1.35, x / halfSpan));
+        const tSq = t * t;
+        const rotateY = -t * 28;
+        const translateZ = -90 + 135 * tSq;
+        const scale = 0.85 + 0.21 * tSq;
+        const edgeFade = Math.abs(x) > halfSpan * 1.18 ? Math.max(0, 1 - (Math.abs(x) - halfSpan * 1.18) / 140) : 1;
+
+        el.style.transform = `translate3d(${x.toFixed(1)}px, 0px, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        el.style.zIndex = String(Math.round(10 + tSq * 40));
+        el.style.opacity = edgeFade.toFixed(3);
+      }
+
+      frameId = requestAnimationFrame(tick);
+    };
+
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, []);
 
   const handlePointerDown = (e) => {
     isDraggingRef.current = true;
     dragStartXRef.current = e.clientX;
+    dragStartOffsetRef.current = scrollOffsetRef.current;
   };
 
-  const handlePointerUp = (e) => {
+  const handlePointerMove = (e) => {
     if (!isDraggingRef.current) return;
-    isDraggingRef.current = false;
     const deltaX = e.clientX - dragStartXRef.current;
-
-    if (deltaX < -45) {
-      handleNext();
-    } else if (deltaX > 45) {
-      handlePrev();
-    }
+    scrollOffsetRef.current = dragStartOffsetRef.current - deltaX;
   };
 
-  const centerOffset = isDesktop3Up ? 1 : 0;
-  const centerCardIndex = slideIndex + centerOffset;
-  const activeDotIndex = centerCardIndex % TOTAL_SKILLS;
-
-  const getCardPositionClass = (idx) => {
-    if (idx === centerCardIndex) return ' is-center';
-    if (idx < centerCardIndex) return ' is-left';
-    return ' is-right';
+  const handlePointerUp = () => {
+    isDraggingRef.current = false;
   };
 
   return (
@@ -130,100 +109,51 @@ const Skills = () => {
             Technical <span className="text-gold">Proficiency</span>
           </h2>
         </motion.div>
-
-        {/* Horizontal Carousel with Coverflow Depth */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="skills-slider-wrapper"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => {
-            setIsPaused(false);
-            isDraggingRef.current = false;
-          }}
-          aria-roledescription="carousel"
-          aria-label="Technical Proficiency Carousel"
-        >
-          <div
-            className="skills-slider-viewport"
-            onPointerDown={handlePointerDown}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-          >
-            <div
-              className="skills-slider-track"
-              onTransitionEnd={handleTransitionEnd}
-              style={{
-                transform: `translateX(calc(-${slideIndex} * (100% + var(--skills-gap)) / var(--visible-skills)))`,
-                transition: isResetting ? 'none' : 'transform 0.72s cubic-bezier(0.16, 1, 0.3, 1)',
-              }}
-            >
-              {slides.map((skill, idx) => (
-                <div
-                  key={`${skill.name}-${idx}`}
-                  className={`skills-slider-card${getCardPositionClass(idx)}`}
-                >
-                  <div>
-                    <div className="skills-arc-card-top" style={{ marginBottom: '16px' }}>
-                      <div className="skills-arc-icon" aria-hidden="true">
-                        <span>{skill.icon}</span>
-                      </div>
-                      <span className="skills-arc-level">{skill.level}%</span>
-                    </div>
-
-                    <h3 className="skills-arc-title">{skill.name}</h3>
-                    <p className="skills-arc-desc">{skill.desc}</p>
-                  </div>
-
-                  <div className="skills-arc-meter" aria-label={`${skill.name} proficiency ${skill.level}%`}>
-                    <div className="skills-arc-meter-fill" style={{ width: `${skill.level}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Carousel Navigation Controls */}
-          <div className="skills-slider-controls">
-            <button
-              type="button"
-              className="skills-slider-btn"
-              onClick={handlePrev}
-              aria-label="Previous skill"
-            >
-              <ChevronLeft size={18} />
-            </button>
-
-            <div className="skills-slider-dots" role="tablist" aria-label="Skill slides">
-              {skillItems.map((skill, idx) => (
-                <button
-                  key={skill.name}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === activeDotIndex}
-                  aria-label={`Focus ${skill.name}`}
-                  className={`skills-slider-dot${idx === activeDotIndex ? ' is-active' : ''}`}
-                  onClick={() => {
-                    const nextStart = (idx - centerOffset + TOTAL_SKILLS) % TOTAL_SKILLS;
-                    setSlideIndex(nextStart);
-                  }}
-                />
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="skills-slider-btn"
-              onClick={handleNext}
-              aria-label="Next skill"
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
-        </motion.div>
       </div>
+
+      {/* Full-Width 3D Concave Curved Gallery */}
+      <motion.div
+        ref={stageRef}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="skills-arc-stage"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onMouseLeave={handlePointerUp}
+        aria-label="Technical Proficiency 3D Gallery"
+      >
+        <div className="skills-arc-track">
+          {skillItems.map((skill, idx) => (
+            <div
+              key={skill.name}
+              ref={(el) => {
+                cardRefs.current[idx] = el;
+              }}
+              className="skills-arc-card"
+            >
+              <div>
+                <div className="skills-arc-card-top" style={{ marginBottom: '16px' }}>
+                  <div className="skills-arc-icon" aria-hidden="true">
+                    <span>{skill.icon}</span>
+                  </div>
+                  <span className="skills-arc-level">{skill.level}%</span>
+                </div>
+
+                <h3 className="skills-arc-title">{skill.name}</h3>
+                <p className="skills-arc-desc">{skill.desc}</p>
+              </div>
+
+              <div className="skills-arc-meter" aria-label={`${skill.name} proficiency ${skill.level}%`}>
+                <div className="skills-arc-meter-fill" style={{ width: `${skill.level}%` }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </motion.div>
     </section>
   );
 };
