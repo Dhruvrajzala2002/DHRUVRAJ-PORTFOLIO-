@@ -9,11 +9,12 @@ const ANGLE_STEP = 360 / TOTAL_PANELS;
 
 const Projects = ({ onSelectProject, isModalOpen = false }) => {
   const [radius, setRadius] = useState(470);
-  const radiusRef = useRef(470);
 
   const ringRef = useRef(null);
   const panelRefs = useRef([]);
+  const radiusRef = useRef(470);
   const rotationRef = useRef(0);
+  const targetRotationRef = useRef(0);
   const isDraggingRef = useRef(false);
   const dragStartXRef = useRef(0);
   const dragStartRotationRef = useRef(0);
@@ -47,7 +48,25 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
     return () => window.removeEventListener('resize', updateRadius);
   }, []);
 
-  // Continuous 60fps 3D cylinder animation loop
+  // Auto-advance carousel step every 2.2s (snappy carousel glide from card to card)
+  useEffect(() => {
+    if (isModalOpen) return undefined;
+
+    const advanceStep = () => {
+      if (isDraggingRef.current) return;
+      targetRotationRef.current -= ANGLE_STEP;
+    };
+
+    const initialTimer = setTimeout(advanceStep, 1200);
+    const interval = setInterval(advanceStep, 2400);
+
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(interval);
+    };
+  }, [isModalOpen]);
+
+  // 60fps eased 3D carousel render loop
   useEffect(() => {
     let frameId;
     let lastTime = performance.now();
@@ -56,25 +75,42 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      if (!isDraggingRef.current && !isModalOpen) {
-        rotationRef.current -= dt * 16;
+      if (!isDraggingRef.current) {
+        const ease = 1 - Math.exp(-dt * 5.8);
+        const diff = targetRotationRef.current - rotationRef.current;
+        if (Math.abs(diff) < 0.02) {
+          rotationRef.current = targetRotationRef.current;
+        } else {
+          rotationRef.current += diff * ease;
+        }
       }
 
       if (ringRef.current) {
-        ringRef.current.style.transform = `translateZ(${-radiusRef.current}px) rotateX(-5deg) rotateY(${rotationRef.current}deg)`;
+        ringRef.current.style.transform = `translateZ(${-radiusRef.current}px) rotateX(-6deg) rotateY(${rotationRef.current}deg)`;
       }
 
       for (let i = 0; i < TOTAL_PANELS; i++) {
+        const item = ringItems[i];
         const angleRad = ((rotationRef.current + i * ANGLE_STEP) * Math.PI) / 180;
         const frontness = Math.cos(angleRad);
 
         const el = panelRefs.current[i];
         if (el) {
           const isVisible = frontness > 0.05;
-          const visibilityRatio = isVisible ? Math.min(1, (frontness - 0.05) / 0.55) : 0;
-          el.style.opacity = visibilityRatio.toFixed(3);
-          el.style.pointerEvents = frontness > 0.2 ? 'auto' : 'none';
+          const focusFactor = isVisible ? Math.min(1, (frontness - 0.05) / 0.85) : 0;
+          const cardScale = 0.88 + 0.12 * focusFactor;
+          const cardOpacity = isVisible ? 0.35 + 0.65 * focusFactor : 0;
+
+          el.style.opacity = cardOpacity.toFixed(3);
+          el.style.pointerEvents = frontness > 0.25 ? 'auto' : 'none';
           el.style.zIndex = String(Math.round((frontness + 1) * 50));
+          el.style.transform = `rotateY(${item.angle}deg) translateZ(${radiusRef.current}px) scale(${cardScale.toFixed(3)})`;
+
+          if (frontness > 0.92) {
+            el.classList.add('is-active-slide');
+          } else {
+            el.classList.remove('is-active-slide');
+          }
         }
       }
 
@@ -83,7 +119,7 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
 
     frameId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frameId);
-  }, [isModalOpen]);
+  }, [ringItems]);
 
   const handlePointerDown = (e) => {
     isDraggingRef.current = true;
@@ -99,10 +135,14 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
       dragMovedRef.current = true;
     }
     rotationRef.current = dragStartRotationRef.current + deltaX * 0.35;
+    targetRotationRef.current = rotationRef.current;
   };
 
   const handlePointerUp = () => {
+    if (!isDraggingRef.current) return;
     isDraggingRef.current = false;
+    // Snap cleanly to the nearest carousel slide
+    targetRotationRef.current = Math.round(rotationRef.current / ANGLE_STEP) * ANGLE_STEP;
   };
 
   const handleCardClick = (project) => {
@@ -161,9 +201,7 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
           className="projects-carousel-wrapper"
-          onMouseLeave={() => {
-            isDraggingRef.current = false;
-          }}
+          onMouseLeave={handlePointerUp}
           aria-roledescription="carousel"
           aria-label="Featured Projects 3D Carousel"
         >

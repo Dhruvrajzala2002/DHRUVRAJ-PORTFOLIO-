@@ -492,8 +492,9 @@ textarea:focus-visible {
 }
 
 .cylinder-card:hover,
-.cylinder-card:focus-visible {
-  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.88), 0 0 0 1px var(--project-accent, var(--accent-primary)), 0 0 26px rgba(53, 207, 255, 0.25);
+.cylinder-card:focus-visible,
+.cylinder-card.is-active-slide {
+  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.88), 0 0 0 1px var(--project-accent, var(--accent-primary)), 0 0 28px rgba(53, 207, 255, 0.25);
   outline: none;
 }
 
