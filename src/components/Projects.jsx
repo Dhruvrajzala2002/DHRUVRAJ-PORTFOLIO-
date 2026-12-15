@@ -14,16 +14,22 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
   const isDraggingRef = useRef(false);
   const dragMovedRef = useRef(false);
 
-  // Simple continuous slide interval
+  // Faster continuous slide interval
   useEffect(() => {
     if (isModalOpen) return undefined;
 
-    const timer = setInterval(() => {
+    const stepSlide = () => {
       if (isDraggingRef.current) return;
       setSlideIndex((prev) => (prev >= TOTAL_UNIQUE ? TOTAL_UNIQUE : prev + 1));
-    }, 2600);
+    };
 
-    return () => clearInterval(timer);
+    const initialTimer = setTimeout(stepSlide, 700);
+    const timer = setInterval(stepSlide, 1400);
+
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(timer);
+    };
   }, [isModalOpen]);
 
   const handleTransitionEnd = () => {
@@ -131,7 +137,7 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
             onTransitionEnd={handleTransitionEnd}
             style={{
               transform: `translateX(calc(-${slideIndex} * (100% + var(--slider-gap)) / var(--visible-cards)))`,
-              transition: isResetting ? 'none' : 'transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)',
+              transition: isResetting ? 'none' : 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)',
             }}
           >
             {slides.map((project, idx) => (
