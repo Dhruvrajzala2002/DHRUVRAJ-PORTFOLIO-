@@ -557,69 +557,107 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   3D Carousel Technical Proficiency Section
+   Sliding Carousel Technical Proficiency Section
    ========================================================================== */
-.skills-carousel-stage {
+.skills-slider-wrapper {
   position: relative;
   width: 100%;
-  height: 390px;
-  perspective: 1200px;
-  perspective-origin: 50% 45%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow-x: clip;
-  overflow-y: visible;
+}
+
+.skills-slider-viewport {
+  --visible-skills: 3;
+  --skills-gap: 24px;
+  width: 100%;
+  overflow: hidden;
+  padding: 12px 4px 20px;
   user-select: none;
   touch-action: pan-y;
-  cursor: grab;
 }
 
-.skills-carousel-stage:active {
-  cursor: grabbing;
+.skills-slider-track {
+  display: flex;
+  gap: var(--skills-gap);
+  will-change: transform;
 }
 
-.skills-carousel-glow {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(680px, 88%);
-  height: 48px;
-  background: radial-gradient(ellipse at center, rgba(53, 207, 255, 0.18) 0%, rgba(123, 97, 255, 0.08) 45%, transparent 75%);
-  filter: blur(18px);
-  pointer-events: none;
-}
-
-.skills-carousel-ring {
-  position: relative;
-  width: 240px;
-  height: 306px;
-  transform-style: preserve-3d;
-}
-
-.skills-carousel-card {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 22px 20px;
+.skills-slider-card {
+  flex: 0 0 calc((100% - (var(--visible-skills) - 1) * var(--skills-gap)) / var(--visible-skills));
+  min-width: 0;
+  min-height: 270px;
+  padding: 24px 22px;
   border-radius: 20px;
-  background: linear-gradient(155deg, rgba(13, 35, 60, 0.92) 0%, rgba(5, 13, 24, 0.98) 100%);
-  border: 1px solid rgba(53, 207, 255, 0.22);
-  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: linear-gradient(155deg, rgba(13, 35, 60, 0.9) 0%, rgba(5, 13, 24, 0.97) 100%);
+  border: 1px solid rgba(53, 207, 255, 0.18);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  backface-visibility: hidden;
-  -webkit-font-smoothing: antialiased;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
-.skills-carousel-card:hover,
-.skills-carousel-card.is-active-slide {
+.skills-slider-card:hover {
+  transform: translateY(-6px);
   border-color: var(--accent-primary);
-  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.85), 0 0 28px rgba(53, 207, 255, 0.26);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.8), 0 0 26px rgba(53, 207, 255, 0.22);
+}
+
+.skills-slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.skills-slider-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: rgba(9, 24, 42, 0.82);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all var(--transition-fast);
+}
+
+.skills-slider-btn:hover,
+.skills-slider-btn:focus-visible {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: rgba(53, 207, 255, 0.12);
+  transform: scale(1.06);
+  outline: none;
+}
+
+.skills-slider-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.skills-slider-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.skills-slider-dot.is-active {
+  width: 26px;
+  background: var(--accent-primary);
+  box-shadow: 0 0 12px rgba(53, 207, 255, 0.5);
 }
 
 .skills-arc-card-top {
@@ -989,23 +1027,27 @@ textarea:focus-visible {
   outline: none;
 }
 
+@media (max-width: 960px) {
+  .skills-slider-viewport {
+    --visible-skills: 2;
+    --skills-gap: 20px;
+  }
+}
+
 @media (max-width: 768px) {
-  .skills-carousel-stage {
-    height: 340px;
-    perspective: 1000px;
+  .skills-slider-viewport {
+    --visible-skills: 2;
+    --skills-gap: 16px;
   }
-  .skills-carousel-ring {
-    width: 200px;
-    height: 270px;
-  }
-  .skills-carousel-card {
-    padding: 18px 16px;
+  .skills-slider-card {
+    min-height: 245px;
+    padding: 20px 18px;
   }
   .skills-arc-title {
     font-size: 0.98rem;
   }
   .skills-arc-desc {
-    font-size: 0.76rem;
+    font-size: 0.78rem;
   }
   .projects-arc-stage {
     height: 270px;
@@ -1040,36 +1082,36 @@ textarea:focus-visible {
   }
 }
 
+@media (max-width: 540px) {
+  .skills-slider-viewport {
+    --visible-skills: 1;
+    --skills-gap: 16px;
+  }
+}
+
 @media (max-width: 480px) {
-  .skills-carousel-stage {
-    height: 305px;
-    perspective: 860px;
-  }
-  .skills-carousel-ring {
-    width: 176px;
-    height: 244px;
-  }
-  .skills-carousel-card {
-    padding: 14px 13px;
+  .skills-slider-card {
+    min-height: 225px;
+    padding: 18px 16px;
     border-radius: 16px;
   }
   .skills-arc-icon {
-    width: 34px;
-    height: 34px;
-    font-size: 1.1rem;
+    width: 36px;
+    height: 36px;
+    font-size: 1.15rem;
     border-radius: 10px;
   }
   .skills-arc-level {
-    font-size: 0.72rem;
-    padding: 3px 7px;
+    font-size: 0.76rem;
+    padding: 3px 8px;
   }
   .skills-arc-title {
-    font-size: 0.9rem;
-    margin-bottom: 6px;
+    font-size: 0.98rem;
+    margin-bottom: 8px;
   }
   .skills-arc-desc {
-    font-size: 0.7rem;
-    line-height: 1.4;
+    font-size: 0.78rem;
+    line-height: 1.45;
   }
   .projects-arc-stage {
     height: 240px;
