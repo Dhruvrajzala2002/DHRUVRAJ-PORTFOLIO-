@@ -22,9 +22,18 @@ const Skills = () => {
   const [slideIndex, setSlideIndex] = useState(0);
   const [isResetting, setIsResetting] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
+  const [isDesktop3Up, setIsDesktop3Up] = useState(true);
 
   const dragStartXRef = useRef(0);
   const isDraggingRef = useRef(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 961px)');
+    const updateLayout = () => setIsDesktop3Up(mq.matches);
+    updateLayout();
+    mq.addEventListener('change', updateLayout);
+    return () => mq.removeEventListener('change', updateLayout);
+  }, []);
 
   const handleNext = useCallback(() => {
     setSlideIndex((prev) => (prev >= TOTAL_SKILLS ? TOTAL_SKILLS : prev + 1));
@@ -85,7 +94,15 @@ const Skills = () => {
     }
   };
 
-  const activeDotIndex = slideIndex % TOTAL_SKILLS;
+  const centerOffset = isDesktop3Up ? 1 : 0;
+  const centerCardIndex = slideIndex + centerOffset;
+  const activeDotIndex = centerCardIndex % TOTAL_SKILLS;
+
+  const getCardPositionClass = (idx) => {
+    if (idx === centerCardIndex) return ' is-center';
+    if (idx < centerCardIndex) return ' is-left';
+    return ' is-right';
+  };
 
   return (
     <section id="skills" className="section">
@@ -107,7 +124,7 @@ const Skills = () => {
           </h2>
         </motion.div>
 
-        {/* Horizontal Sliding Carousel */}
+        {/* Horizontal Carousel with Coverflow Depth */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -120,7 +137,7 @@ const Skills = () => {
             isDraggingRef.current = false;
           }}
           aria-roledescription="carousel"
-          aria-label="Technical Proficiency Sliding Carousel"
+          aria-label="Technical Proficiency Carousel"
         >
           <div
             className="skills-slider-viewport"
@@ -137,7 +154,10 @@ const Skills = () => {
               }}
             >
               {slides.map((skill, idx) => (
-                <div key={`${skill.name}-${idx}`} className="skills-slider-card">
+                <div
+                  key={`${skill.name}-${idx}`}
+                  className={`skills-slider-card${getCardPositionClass(idx)}`}
+                >
                   <div>
                     <div className="skills-arc-card-top" style={{ marginBottom: '16px' }}>
                       <div className="skills-arc-icon" aria-hidden="true">
@@ -158,7 +178,7 @@ const Skills = () => {
             </div>
           </div>
 
-          {/* Slider Navigation Controls */}
+          {/* Carousel Navigation Controls */}
           <div className="skills-slider-controls">
             <button
               type="button"
@@ -176,9 +196,12 @@ const Skills = () => {
                   type="button"
                   role="tab"
                   aria-selected={idx === activeDotIndex}
-                  aria-label={`Slide to ${skill.name}`}
+                  aria-label={`Focus ${skill.name}`}
                   className={`skills-slider-dot${idx === activeDotIndex ? ' is-active' : ''}`}
-                  onClick={() => setSlideIndex(idx)}
+                  onClick={() => {
+                    const nextStart = (idx - centerOffset + TOTAL_SKILLS) % TOTAL_SKILLS;
+                    setSlideIndex(nextStart);
+                  }}
                 />
               ))}
             </div>
