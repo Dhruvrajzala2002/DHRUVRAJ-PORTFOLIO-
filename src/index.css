@@ -361,6 +361,13 @@ textarea:focus-visible {
   }
 }
 
+@media (max-width: 1024px) {
+  .projects-slider-viewport {
+    --visible-cards: 2;
+    --slider-gap: 20px;
+  }
+}
+
 @media (max-width: 768px) {
   .container {
     padding: 0 20px;
@@ -422,104 +429,89 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   Minimal Interactive Projects Carousel & Project Details Modal
+   Simple Horizontal Projects Slide Carousel & Project Details Modal
    ========================================================================== */
-.projects-carousel-wrapper {
-  max-width: 1080px;
-  margin: 0 auto;
-  position: relative;
-  overflow: visible;
-}
-
-.cylinder-stage {
-  position: relative;
+.projects-slider-viewport {
+  --visible-cards: 3;
+  --slider-gap: 24px;
   width: 100%;
-  height: 310px;
-  perspective: 1200px;
-  perspective-origin: 50% 45%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow-x: clip;
-  overflow-y: visible;
+  overflow: hidden;
+  padding: 8px 2px 18px;
   user-select: none;
   touch-action: pan-y;
-  cursor: grab;
 }
 
-.cylinder-stage:active {
-  cursor: grabbing;
+.projects-slider-track {
+  display: flex;
+  gap: var(--slider-gap);
+  will-change: transform;
 }
 
-.cylinder-floor-glow {
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(680px, 88%);
-  height: 44px;
-  background: radial-gradient(ellipse at center, rgba(53, 207, 255, 0.18) 0%, rgba(123, 97, 255, 0.08) 45%, transparent 75%);
-  filter: blur(18px);
-  pointer-events: none;
-}
-
-.cylinder-ring {
-  position: relative;
-  width: 300px;
-  height: 244px;
-  transform-style: preserve-3d;
-}
-
-.cylinder-card {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.project-slide-card {
+  flex: 0 0 calc((100% - (var(--visible-cards) - 1) * var(--slider-gap)) / var(--visible-cards));
+  min-width: 0;
   padding: 0;
-  border-radius: 16px;
+  border-radius: 18px;
   overflow: hidden;
-  border: none;
-  background: #071222;
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(155deg, rgba(9, 24, 42, 0.88) 0%, rgba(5, 13, 24, 0.96) 100%);
   color: var(--text-primary);
   text-align: left;
   cursor: pointer;
-  backface-visibility: hidden;
-  -webkit-font-smoothing: antialiased;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.06);
-  transition: box-shadow var(--transition-fast);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
-.cylinder-card:hover,
-.cylinder-card:focus-visible,
-.cylinder-card.is-active-slide {
-  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.88), 0 0 0 1px var(--project-accent, var(--accent-primary)), 0 0 28px rgba(53, 207, 255, 0.25);
+.project-slide-card:hover,
+.project-slide-card:focus-visible {
+  transform: translateY(-5px);
+  border-color: var(--project-accent, var(--accent-primary));
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.72), 0 0 22px rgba(53, 207, 255, 0.18);
   outline: none;
 }
 
-.cylinder-card-img {
+.project-slide-img-wrap {
   width: 100%;
-  height: 172px;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  flex-shrink: 0;
-  pointer-events: none;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #040912;
 }
 
-.cylinder-card-overlay {
-  flex: 1;
+.project-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  transition: transform var(--transition-normal);
+}
+
+.project-slide-card:hover .project-slide-img {
+  transform: scale(1.04);
+}
+
+.project-slide-footer {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
-  padding: 0 16px;
-  background: linear-gradient(180deg, rgba(9, 24, 42, 0.96) 0%, rgba(5, 13, 24, 0.99) 100%);
+  padding: 16px 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
-  pointer-events: none;
 }
 
-.cylinder-card-number {
+.project-slide-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.project-slide-number {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   font-weight: 700;
@@ -528,14 +520,27 @@ textarea:focus-visible {
   flex-shrink: 0;
 }
 
-.cylinder-card-title {
-  font-size: 1rem;
+.project-slide-title {
+  font-size: 1.02rem;
   font-weight: 700;
   line-height: 1.25;
   color: #FFFFFF;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  margin: 0;
+}
+
+.project-slide-arrow {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.project-slide-card:hover .project-slide-arrow,
+.project-slide-card:focus-visible .project-slide-arrow {
+  color: var(--project-accent, var(--accent-primary));
+  transform: translate(2px, -2px);
 }
 
 .carousel-dots {
@@ -964,6 +969,13 @@ textarea:focus-visible {
   outline: none;
 }
 
+@media (max-width: 1024px) {
+  .projects-slider-viewport {
+    --visible-cards: 2;
+    --slider-gap: 20px;
+  }
+}
+
 @media (max-width: 768px) {
   .skills-arc-stage {
     height: 330px;
@@ -982,19 +994,15 @@ textarea:focus-visible {
   .skills-arc-desc {
     font-size: 0.76rem;
   }
-  .cylinder-stage {
-    height: 260px;
-    perspective: 1000px;
+  .projects-slider-viewport {
+    --visible-cards: 2;
+    --slider-gap: 16px;
   }
-  .cylinder-ring {
-    width: 240px;
-    height: 198px;
+  .project-slide-footer {
+    padding: 14px 14px;
   }
-  .cylinder-card-img {
-    height: 136px;
-  }
-  .cylinder-card-title {
-    font-size: 0.9rem;
+  .project-slide-title {
+    font-size: 0.94rem;
   }
   .project-modal-backdrop {
     padding: 12px;
@@ -1041,26 +1049,18 @@ textarea:focus-visible {
     font-size: 0.7rem;
     line-height: 1.4;
   }
-  .cylinder-stage {
-    height: 220px;
-    perspective: 850px;
+  .projects-slider-viewport {
+    --visible-cards: 1;
+    --slider-gap: 16px;
   }
-  .cylinder-ring {
-    width: 196px;
-    height: 166px;
+  .project-slide-footer {
+    padding: 14px 16px;
   }
-  .cylinder-card-img {
-    height: 112px;
+  .project-slide-number {
+    font-size: 0.8rem;
   }
-  .cylinder-card-overlay {
-    padding: 0 12px;
-    gap: 8px;
-  }
-  .cylinder-card-number {
-    font-size: 0.74rem;
-  }
-  .cylinder-card-title {
-    font-size: 0.84rem;
+  .project-slide-title {
+    font-size: 0.95rem;
   }
   .project-modal-preview {
     max-width: 100%;
