@@ -3,16 +3,16 @@ import { motion } from 'framer-motion';
 import { FolderGit2, ArrowUpRight } from 'lucide-react';
 import { projectsData } from '../data/projectsData';
 
-const RING_REPEATS = 3;
+const RING_REPEATS = 2;
 const TOTAL_PANELS = projectsData.length * RING_REPEATS;
 const ANGLE_STEP = 360 / TOTAL_PANELS;
 
 const Projects = ({ onSelectProject, isModalOpen = false }) => {
-  const [radius, setRadius] = useState(470);
+  const [radius, setRadius] = useState(520);
 
   const ringRef = useRef(null);
   const panelRefs = useRef([]);
-  const radiusRef = useRef(470);
+  const radiusRef = useRef(520);
   const rotationRef = useRef(0);
   const targetRotationRef = useRef(0);
   const isDraggingRef = useRef(false);
@@ -34,11 +34,11 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
   // Responsive cylinder radius matching card widths in index.css
   useEffect(() => {
     const updateRadius = () => {
-      let nextRadius = 470;
+      let nextRadius = 520;
       if (window.innerWidth <= 480) {
-        nextRadius = 305;
+        nextRadius = 340;
       } else if (window.innerWidth <= 768) {
-        nextRadius = 375;
+        nextRadius = 415;
       }
       radiusRef.current = nextRadius;
       setRadius(nextRadius);
