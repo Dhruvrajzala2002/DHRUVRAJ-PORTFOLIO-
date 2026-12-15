@@ -6,14 +6,70 @@ import { projectsData } from '../data/projectsData';
 const slides = [...projectsData, ...projectsData];
 const TOTAL_PROJECTS = projectsData.length;
 
+const ProjectCardPreview = ({ project }) => {
+  const [failed, setFailed] = useState(false);
+  const retriedRef = useRef(false);
+
+  const handleImgError = (e) => {
+    if (!retriedRef.current) {
+      retriedRef.current = true;
+      e.currentTarget.src = `${project.image}?retry=1`;
+      return;
+    }
+    setFailed(true);
+  };
+
+  if (failed || !project.image) {
+    return (
+      <div
+        style={{
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '8px',
+          background: `radial-gradient(circle at center, ${project.accentColor}1f 0%, #040912 75%)`,
+          color: 'var(--text-secondary)',
+        }}
+      >
+        {project.icon}
+        <span style={{ fontSize: '0.82rem', fontWeight: 600 }}>{project.title}</span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={project.image}
+      alt={`${project.title} — Dhruvraj Zala project preview`}
+      className="project-slide-img"
+      loading="eager"
+      decoding="async"
+      draggable={false}
+      onError={handleImgError}
+    />
+  );
+};
+
 const Projects = ({ onSelectProject, isModalOpen = false }) => {
   const [slideIndex, setSlideIndex] = useState(0);
   const [isResetting, setIsResetting] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
+  const [isDesktop3Up, setIsDesktop3Up] = useState(true);
 
   const dragStartXRef = useRef(0);
   const isDraggingRef = useRef(false);
   const dragMovedRef = useRef(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 961px)');
+    const updateLayout = () => setIsDesktop3Up(mq.matches);
+    updateLayout();
+    mq.addEventListener('change', updateLayout);
+    return () => mq.removeEventListener('change', updateLayout);
+  }, []);
 
   const handleNext = useCallback(() => {
     setSlideIndex((prev) => (prev >= TOTAL_PROJECTS ? TOTAL_PROJECTS : prev + 1));
@@ -37,12 +93,19 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
   useEffect(() => {
     if (isPaused || isModalOpen) return undefined;
 
+    const initialTimer = setTimeout(() => {
+      if (!isDraggingRef.current) handleNext();
+    }, 1000);
+
     const timer = setInterval(() => {
       if (isDraggingRef.current) return;
       handleNext();
-    }, 1800);
+    }, 2200);
 
-    return () => clearInterval(timer);
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(timer);
+    };
   }, [isPaused, isModalOpen, handleNext]);
 
   const handleTransitionEnd = () => {
@@ -89,8 +152,9 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
     }
   };
 
-  const activeDotIndex = slideIndex % TOTAL_PROJECTS;
-  const centerCardIndex = slideIndex + 1;
+  const centerOffset = isDesktop3Up ? 1 : 0;
+  const centerCardIndex = slideIndex + centerOffset;
+  const activeDotIndex = centerCardIndex % TOTAL_PROJECTS;
 
   return (
     <section id="projects" className="section" style={{ position: 'relative' }}>
@@ -101,7 +165,7 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          style={{ marginBottom: '36px' }}
+          style={{ marginBottom: '30px' }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
             <div>
@@ -161,7 +225,7 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
               onTransitionEnd={handleTransitionEnd}
               style={{
                 transform: `translateX(calc(-${slideIndex} * (100% + var(--projects-gap)) / var(--visible-projects)))`,
-                transition: isResetting ? 'none' : 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
+                transition: isResetting ? 'none' : 'transform 0.72s cubic-bezier(0.16, 1, 0.3, 1)',
               }}
             >
               {slides.map((project, idx) => (
@@ -174,20 +238,17 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
                   aria-label={`View details for ${project.title}`}
                 >
                   <div className="project-slide-img-wrap">
-                    <img
-                      src={project.image}
-                      alt={`${project.title} — Dhruvraj Zala project preview`}
-                      className="project-slide-img"
-                      decoding="async"
-                      draggable={false}
-                    />
+                    <ProjectCardPreview project={project} />
+                    <span className="project-slide-badge">{project.badge}</span>
                   </div>
                   <div className="project-slide-footer">
                     <div className="project-slide-meta">
                       <span className="project-slide-number">{project.number}</span>
                       <h3 className="project-slide-title">{project.title}</h3>
                     </div>
-                    <ArrowUpRight size={16} className="project-slide-arrow" aria-hidden="true" />
+                    <span className="project-slide-arrow" aria-hidden="true">
+                      <ArrowUpRight size={15} />
+                    </span>
                   </div>
                 </button>
               ))}
@@ -212,9 +273,12 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
                   type="button"
                   role="tab"
                   aria-selected={idx === activeDotIndex}
-                  aria-label={`Slide to ${project.title}`}
+                  aria-label={`Focus ${project.title}`}
                   className={`skills-slider-dot${idx === activeDotIndex ? ' is-active' : ''}`}
-                  onClick={() => setSlideIndex(idx)}
+                  onClick={() => {
+                    const nextStart = (idx - centerOffset + TOTAL_PROJECTS) % TOTAL_PROJECTS;
+                    setSlideIndex(nextStart);
+                  }}
                 />
               ))}
             </div>
