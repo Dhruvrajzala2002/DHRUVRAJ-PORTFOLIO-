@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Layers } from 'lucide-react';
 
@@ -15,56 +15,75 @@ const skillItems = [
   { name: 'Web Development', category: 'expertise', level: 92, icon: '💻', desc: 'End-to-end software development lifecycle, UI/UX craft & backend deployment' },
 ];
 
+const TOTAL_CARDS = skillItems.length;
+const ANGLE_STEP = 360 / TOTAL_CARDS;
+
 const Skills = () => {
-  const stageRef = useRef(null);
+  const [radius, setRadius] = useState(440);
+
+  const ringRef = useRef(null);
   const cardRefs = useRef([]);
-  const scrollOffsetRef = useRef(0);
+  const radiusRef = useRef(440);
+  const rotationRef = useRef(0);
   const isDraggingRef = useRef(false);
   const dragStartXRef = useRef(0);
-  const dragStartOffsetRef = useRef(0);
+  const dragStartRotationRef = useRef(0);
+
+  useEffect(() => {
+    const updateRadius = () => {
+      let nextRadius = 440;
+      if (window.innerWidth <= 480) {
+        nextRadius = 315;
+      } else if (window.innerWidth <= 768) {
+        nextRadius = 365;
+      }
+      radiusRef.current = nextRadius;
+      setRadius(nextRadius);
+    };
+    updateRadius();
+    window.addEventListener('resize', updateRadius);
+    return () => window.removeEventListener('resize', updateRadius);
+  }, []);
 
   useEffect(() => {
     let frameId;
     let lastTime = performance.now();
-
-    const getPitch = () => {
-      if (window.innerWidth <= 480) return 172;
-      if (window.innerWidth <= 768) return 198;
-      return 236;
-    };
 
     const tick = (now) => {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
       if (!isDraggingRef.current) {
-        scrollOffsetRef.current += dt * 56;
+        rotationRef.current -= dt * 18;
       }
 
-      const stageWidth = stageRef.current ? stageRef.current.clientWidth : window.innerWidth;
-      const halfSpan = Math.max(stageWidth * 0.52, 260);
-      const pitch = getPitch();
-      const totalWidth = skillItems.length * pitch;
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translateZ(${-radiusRef.current}px) rotateX(-5deg) rotateY(${rotationRef.current}deg)`;
+      }
 
-      for (let i = 0; i < skillItems.length; i++) {
+      for (let i = 0; i < TOTAL_CARDS; i++) {
+        const angle = i * ANGLE_STEP;
+        const angleRad = ((rotationRef.current + angle) * Math.PI) / 180;
+        const frontness = Math.cos(angleRad);
+
         const el = cardRefs.current[i];
-        if (!el) continue;
+        if (el) {
+          const isVisible = frontness > 0.08;
+          const focusFactor = isVisible ? Math.min(1, (frontness - 0.08) / 0.85) : 0;
+          const cardScale = 0.86 + 0.14 * focusFactor;
+          const cardOpacity = isVisible ? 0.25 + 0.75 * focusFactor : 0;
 
-        let x = ((i * pitch - scrollOffsetRef.current) % totalWidth + totalWidth) % totalWidth;
-        if (x > totalWidth / 2) {
-          x -= totalWidth;
+          el.style.opacity = cardOpacity.toFixed(3);
+          el.style.pointerEvents = frontness > 0.25 ? 'auto' : 'none';
+          el.style.zIndex = String(Math.round((frontness + 1) * 50));
+          el.style.transform = `rotateY(${angle}deg) translateZ(${radiusRef.current}px) scale(${cardScale.toFixed(3)})`;
+
+          if (frontness > 0.94) {
+            el.classList.add('is-active-slide');
+          } else {
+            el.classList.remove('is-active-slide');
+          }
         }
-
-        const t = Math.max(-1.35, Math.min(1.35, x / halfSpan));
-        const tSq = t * t;
-        const rotateY = -t * 28;
-        const translateZ = -90 + 135 * tSq;
-        const scale = 0.85 + 0.21 * tSq;
-        const edgeFade = Math.abs(x) > halfSpan * 1.18 ? Math.max(0, 1 - (Math.abs(x) - halfSpan * 1.18) / 140) : 1;
-
-        el.style.transform = `translate3d(${x.toFixed(1)}px, 0px, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-        el.style.zIndex = String(Math.round(10 + tSq * 40));
-        el.style.opacity = edgeFade.toFixed(3);
       }
 
       frameId = requestAnimationFrame(tick);
@@ -77,13 +96,13 @@ const Skills = () => {
   const handlePointerDown = (e) => {
     isDraggingRef.current = true;
     dragStartXRef.current = e.clientX;
-    dragStartOffsetRef.current = scrollOffsetRef.current;
+    dragStartRotationRef.current = rotationRef.current;
   };
 
   const handlePointerMove = (e) => {
     if (!isDraggingRef.current) return;
     const deltaX = e.clientX - dragStartXRef.current;
-    scrollOffsetRef.current = dragStartOffsetRef.current - deltaX;
+    rotationRef.current = dragStartRotationRef.current + deltaX * 0.35;
   };
 
   const handlePointerUp = () => {
@@ -111,29 +130,34 @@ const Skills = () => {
         </motion.div>
       </div>
 
-      {/* Full-Width 3D Concave Curved Gallery */}
+      {/* 3D Carousel Stage */}
       <motion.div
-        ref={stageRef}
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="skills-arc-stage"
+        className="skills-carousel-stage"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         onMouseLeave={handlePointerUp}
-        aria-label="Technical Proficiency 3D Gallery"
+        aria-roledescription="carousel"
+        aria-label="Technical Proficiency 3D Carousel"
       >
-        <div className="skills-arc-track">
+        <div className="skills-carousel-glow" aria-hidden="true" />
+
+        <div ref={ringRef} className="skills-carousel-ring">
           {skillItems.map((skill, idx) => (
             <div
               key={skill.name}
               ref={(el) => {
                 cardRefs.current[idx] = el;
               }}
-              className="skills-arc-card"
+              className="skills-carousel-card"
+              style={{
+                transform: `rotateY(${idx * ANGLE_STEP}deg) translateZ(${radius}px)`,
+              }}
             >
               <div>
                 <div className="skills-arc-card-top" style={{ marginBottom: '16px' }}>
