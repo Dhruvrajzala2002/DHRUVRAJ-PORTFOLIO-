@@ -1,5 +1,5 @@
 import React from 'react';
-import { CloudRain, Building, MessageSquare, FileText, ShieldCheck } from 'lucide-react';
+import { CloudRain, Building, FileText, ShieldCheck } from 'lucide-react';
 
 export const projectsData = [
   {
@@ -59,36 +59,8 @@ export const projectsData = [
     },
   },
   {
-    id: 'ai-chatbot',
-    number: '03',
-    title: 'AI-Powered Chatbot',
-    badge: 'AI Assistant',
-    subtitle: 'OpenAI GPT Streaming & Intelligent Assistant Interface',
-    category: 'React.js, Node.js, OpenAI API',
-    icon: <MessageSquare size={22} color="#64FFDA" />,
-    image: './projects/ai-chatbot.jpg',
-    description:
-      'Interactive intelligent assistant integrating OpenAI GPT models with token streaming, code syntax highlighting, and markdown output.',
-    tags: ['React.js', 'OpenAI API', 'Node.js', 'CSS3', 'REST API'],
-    githubUrl: 'https://github.com/Dhruvrajzala2002?tab=repositories',
-    demoUrl: 'https://ai-chatbot-demo.example.com',
-    accentColor: '#64FFDA',
-    previewType: 'chat',
-    features: [
-      'Server-Sent Events (SSE) token stream rendering',
-      'Markdown formatting & code block syntax highlighting',
-      'Conversation memory state management',
-      'Custom system prompts for programming assistance',
-    ],
-    details: {
-      architecture:
-        'React frontend with Framer Motion animations interfacing with a Node.js Express backend middleware proxying streaming responses from OpenAI GPT API endpoints.',
-      techStack: 'React.js, Node.js, Express, OpenAI API, Modern CSS',
-    },
-  },
-  {
     id: 'papergen-ai',
-    number: '04',
+    number: '03',
     title: 'PaperGen AI',
     badge: 'LLM & EdTech',
     subtitle: "LLM-Based Autonomous Question Paper & Examination Generator",
@@ -116,7 +88,7 @@ export const projectsData = [
   },
   {
     id: 'factmatch-india',
-    number: '05',
+    number: '04',
     title: 'FactMatch India',
     badge: 'NLP & Fake News Detection',
     subtitle: 'Multilingual Fake News & Fact-Checking Detection System',

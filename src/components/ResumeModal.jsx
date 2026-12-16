@@ -139,7 +139,7 @@ const ResumeModal = ({ isOpen, onClose, showToast }) => {
                 Technical Skills & Projects
               </h3>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                {['Python', 'Java', 'C++', 'JavaScript', 'MySQL', 'Artificial Intelligence', 'AI Chatbot', 'Hostel Help Desk'].map((skill, sIdx) => (
+                {['Python', 'Java', 'C++', 'JavaScript', 'MySQL', 'Artificial Intelligence', 'PaperGen AI', 'FactMatch India', 'Hostel Help Desk'].map((skill, sIdx) => (
                   <span key={sIdx} style={{ padding: '4px 10px', borderRadius: '6px', backgroundColor: 'rgba(255, 255, 255, 0.05)', fontSize: '0.8rem', color: 'var(--text-secondary)', border: '1px solid var(--border-subtle)' }}>
                     {skill}
                   </span>
