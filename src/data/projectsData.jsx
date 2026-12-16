@@ -1,38 +1,10 @@
 import React from 'react';
-import { CloudRain, Building, FileText, ShieldCheck } from 'lucide-react';
+import { Building, FileText, ShieldCheck } from 'lucide-react';
 
 export const projectsData = [
   {
-    id: 'rainfall-prediction',
-    number: '01',
-    title: 'Rainfall Prediction',
-    badge: 'Machine Learning',
-    subtitle: 'Supervised ML Predictive Modeling & Climate Analytics',
-    category: 'Machine Learning, Scikit-learn',
-    icon: <CloudRain size={22} color="#35CFFF" />,
-    image: './projects/rainfall-prediction.jpg',
-    description:
-      'Supervised ML model analyzing temperature, humidity, atmospheric pressure, and precipitation trends to forecast rainfall probability.',
-    tags: ['Python', 'Scikit-Learn', 'Pandas', 'NumPy', 'Flask'],
-    githubUrl: 'https://github.com/Dhruvrajzala2002?tab=repositories',
-    demoUrl: 'https://rainfall-prediction-demo.vercel.app',
-    accentColor: '#35CFFF',
-    previewType: 'weather',
-    features: [
-      'Multi-variate meteorological parameter correlation',
-      'Data preprocessing & feature scaling pipeline',
-      'High-accuracy classification & regression models',
-      'Clean visual interface for real-time forecast estimation',
-    ],
-    details: {
-      architecture:
-        'Constructed with Python data science libraries (Pandas, NumPy, Scikit-Learn) with historical climate dataset preprocessing, feature engineering, and model evaluation metrics.',
-      techStack: 'Python, Scikit-Learn, Pandas, NumPy, Flask, Vercel',
-    },
-  },
-  {
     id: 'hostel-helpdesk',
-    number: '02',
+    number: '01',
     title: 'Hostel Help Desk',
     badge: 'Web Application',
     subtitle: 'Student Support & Real-time Room Allocation Portal',
@@ -60,7 +32,7 @@ export const projectsData = [
   },
   {
     id: 'papergen-ai',
-    number: '03',
+    number: '02',
     title: 'PaperGen AI',
     badge: 'LLM & EdTech',
     subtitle: "LLM-Based Autonomous Question Paper & Examination Generator",
@@ -88,7 +60,7 @@ export const projectsData = [
   },
   {
     id: 'factmatch-india',
-    number: '04',
+    number: '03',
     title: 'FactMatch India',
     badge: 'NLP & Fake News Detection',
     subtitle: 'Multilingual Fake News & Fact-Checking Detection System',
