@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050B16"/>
+      <stop offset="55%" stop-color="#081224"/>
+      <stop offset="100%" stop-color="#050A14"/>
+    </linearGradient>
+    <linearGradient id="violetGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#35CFFF"/>
+    </linearGradient>
+    <linearGradient id="cyanArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#35CFFF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#35CFFF" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="emeraldBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2CE6B8"/>
+      <stop offset="100%" stop-color="#35CFFF"/>
+    </linearGradient>
+    <radialGradient id="topGlow" cx="72%" cy="18%" r="45%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+  <rect width="1280" height="720" fill="url(#topGlow)"/>
+
+  <!-- Top Header Bar -->
+  <rect x="0" y="0" width="1280" height="64" fill="#071020" opacity="0.95"/>
+  <line x1="0" y1="64" x2="1280" y2="64" stroke="#1A2C46" stroke-width="1"/>
+
+  <!-- Brand -->
+  <rect x="28" y="16" width="32" height="32" rx="9" fill="url(#violetGlow)"/>
+  <path d="M36 30 L44 25 L52 30 L44 35 Z M38 33 V38 C38 39.5 41 41 44 41 C47 41 50 39.5 50 38 V33" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="38" fill="#F8FAFC" font-size="18" font-weight="700" letter-spacing="-0.3">EDU AI</text>
+  <rect x="148" y="21" width="112" height="22" rx="11" fill="#10253A" stroke="#2CE6B8" stroke-opacity="0.45"/>
+  <circle cx="163" cy="32" r="4" fill="#2CE6B8"/>
+  <text x="174" y="36" fill="#2CE6B8" font-size="11" font-weight="600">AI Tutor Active</text>
+
+  <!-- Top Nav Pills -->
+  <text x="340" y="37" fill="#35CFFF" font-size="13" font-weight="600">Overview</text>
+  <rect x="336" y="59" width="66" height="3" rx="1.5" fill="#35CFFF"/>
+  <text x="435" y="37" fill="#8EA4C0" font-size="13" font-weight="500">AI Tutor</text>
+  <text x="518" y="37" fill="#8EA4C0" font-size="13" font-weight="500">Smart Notes</text>
+  <text x="624" y="37" fill="#8EA4C0" font-size="13" font-weight="500">Adaptive Quizzes</text>
+  <text x="760" y="37" fill="#8EA4C0" font-size="13" font-weight="500">Analytics</text>
+
+  <!-- Right Header Badges -->
+  <rect x="960" y="18" width="188" height="28" rx="14" fill="#121D34" stroke="#8B5CF6" stroke-opacity="0.5"/>
+  <text x="980" y="36" fill="#C4B5FD" font-size="11.5" font-weight="600">Personalized Study Engine</text>
+  <circle cx="1186" cy="32" r="14" fill="#172844" stroke="#35CFFF" stroke-opacity="0.5"/>
+  <text x="1186" y="36" text-anchor="middle" fill="#35CFFF" font-size="11" font-weight="700">DZ</text>
+  <text x="1210" y="36" fill="#CBD5E1" font-size="12" font-weight="600">Student</text>
+
+  <!-- Left Sidebar -->
+  <rect x="24" y="88" width="224" height="608" rx="14" fill="#091326" stroke="#182B47"/>
+  <text x="44" y="120" fill="#64748B" font-size="11" font-weight="700" letter-spacing="1.2">LEARNING MODULES</text>
+
+  <rect x="38" y="138" width="196" height="42" rx="10" fill="#132645" stroke="#35CFFF" stroke-opacity="0.45"/>
+  <circle cx="58" cy="159" r="5" fill="#35CFFF"/>
+  <text x="74" y="164" fill="#F8FAFC" font-size="13.5" font-weight="600">AI Study Assistant</text>
+
+  <rect x="38" y="190" width="196" height="40" rx="10" fill="transparent"/>
+  <circle cx="58" cy="210" r="4.5" fill="#8B5CF6"/>
+  <text x="74" y="215" fill="#94A3B8" font-size="13.5" font-weight="500">Course Roadmaps</text>
+
+  <circle cx="58" cy="254" r="4.5" fill="#2CE6B8"/>
+  <text x="74" y="259" fill="#94A3B8" font-size="13.5" font-weight="500">Smart Flashcards</text>
+
+  <circle cx="58" cy="298" r="4.5" fill="#FFD21F"/>
+  <text x="74" y="303" fill="#94A3B8" font-size="13.5" font-weight="500">Mock Exam Builder</text>
+
+  <circle cx="58" cy="342" r="4.5" fill="#FF6B9D"/>
+  <text x="74" y="347" fill="#94A3B8" font-size="13.5" font-weight="500">Weak-Topic Radar</text>
+
+  <!-- Sidebar Streak Card -->
+  <rect x="38" y="492" width="196" height="184" rx="12" fill="#0D1A31" stroke="#22385B"/>
+  <text x="54" y="520" fill="#94A3B8" font-size="11" font-weight="700" letter-spacing="0.8">WEEKLY STUDY GOAL</text>
+  <text x="54" y="556" fill="#F8FAFC" font-size="28" font-weight="800">86%</text>
+  <text x="122" y="556" fill="#2CE6B8" font-size="12.5" font-weight="600">+14% this wk</text>
+  <rect x="54" y="576" width="164" height="8" rx="4" fill="#162844"/>
+  <rect x="54" y="576" width="141" height="8" rx="4" fill="url(#emeraldBar)"/>
+  <text x="54" y="614" fill="#CBD5E1" font-size="12" font-weight="600">18.5 / 21 hrs completed</text>
+  <text x="54" y="636" fill="#64748B" font-size="11">12-day focus streak active</text>
+  <rect x="54" y="648" width="164" height="14" rx="7" fill="#12233E"/>
+  <text x="136" y="659" text-anchor="middle" fill="#35CFFF" font-size="9.5" font-weight="700">NEXT: ML OPTIMIZATION</text>
+
+  <!-- Top KPI Row -->
+  <rect x="268" y="88" width="236" height="112" rx="14" fill="#091326" stroke="#182B47"/>
+  <text x="288" y="118" fill="#8EA4C0" font-size="12" font-weight="600">CONCEPT MASTERY</text>
+  <text x="288" y="160" fill="#F8FAFC" font-size="32" font-weight="800">91.4%</text>
+  <rect x="406" y="138" width="76" height="24" rx="12" fill="#0F2C38"/>
+  <text x="444" y="154" text-anchor="middle" fill="#2CE6B8" font-size="11.5" font-weight="700">+6.2%</text>
+  <text x="288" y="184" fill="#64748B" font-size="11.5">Across 6 active AI courses</text>
+
+  <rect x="522" y="88" width="236" height="112" rx="14" fill="#091326" stroke="#182B47"/>
+  <text x="542" y="118" fill="#8EA4C0" font-size="12" font-weight="600">AI DOUBTS RESOLVED</text>
+  <text x="542" y="160" fill="#F8FAFC" font-size="32" font-weight="800">1,284</text>
+  <rect x="652" y="138" width="84" height="24" rx="12" fill="#1C1940"/>
+  <text x="694" y="154" text-anchor="middle" fill="#A78BFA" font-size="11.5" font-weight="700">Instant</text>
+  <text x="542" y="184" fill="#64748B" font-size="11.5">Step-by-step explanations</text>
+
+  <rect x="776" y="88" width="236" height="112" rx="14" fill="#091326" stroke="#182B47"/>
+  <text x="796" y="118" fill="#8EA4C0" font-size="12" font-weight="600">QUIZ ACCURACY</text>
+  <text x="796" y="160" fill="#F8FAFC" font-size="32" font-weight="800">88.0%</text>
+  <rect x="912" y="138" width="80" height="24" rx="12" fill="#0D263E"/>
+  <text x="952" y="154" text-anchor="middle" fill="#35CFFF" font-size="11.5" font-weight="700">Adaptive</text>
+  <text x="796" y="184" fill="#64748B" font-size="11.5">42 smart quizzes completed</text>
+
+  <rect x="1030" y="88" width="226" height="112" rx="14" fill="#091326" stroke="#182B47"/>
+  <text x="1050" y="118" fill="#8EA4C0" font-size="12" font-weight="600">FLASHCARDS DUE</text>
+  <text x="1050" y="160" fill="#F8FAFC" font-size="32" font-weight="800">24</text>
+  <rect x="1124" y="138" width="112" height="24" rx="12" fill="#2B2112"/>
+  <text x="1180" y="154" text-anchor="middle" fill="#FFD21F" font-size="11.5" font-weight="700">Spaced Rep</text>
+  <text x="1050" y="184" fill="#64748B" font-size="11.5">Estimated review: 9 mins</text>
+
+  <!-- Center Panel: Interactive AI Tutor & Concept Breakdown -->
+  <rect x="268" y="218" width="540" height="478" rx="14" fill="#091326" stroke="#182B47"/>
+  <text x="292" y="252" fill="#F8FAFC" font-size="15" font-weight="700">AI TUTOR // INTERACTIVE CONCEPT STUDIO</text>
+  <rect x="688" y="232" width="100" height="24" rx="12" fill="#132645" stroke="#35CFFF" stroke-opacity="0.4"/>
+  <text x="738" y="248" text-anchor="middle" fill="#35CFFF" font-size="11" font-weight="600">Context Aware</text>
+  <line x1="268" y1="270" x2="808" y2="270" stroke="#162844"/>
+
+  <!-- User Prompt Bubble -->
+  <rect x="372" y="290" width="412" height="48" rx="12" fill="#162747" stroke="#35CFFF" stroke-opacity="0.3"/>
+  <text x="392" y="319" fill="#E2E8F0" font-size="13" font-weight="500">Explain Backpropagation with a simple neural net intuition + quiz</text>
+
+  <!-- AI Response Card -->
+  <rect x="292" y="356" width="492" height="244" rx="12" fill="#0C1930" stroke="#233A60"/>
+  <circle cx="316" cy="382" r="11" fill="url(#violetGlow)"/>
+  <text x="336" y="387" fill="#35CFFF" font-size="13" font-weight="700">EDU AI Tutor</text>
+  <text x="428" y="387" fill="#64748B" font-size="11.5">• Structured Summary</text>
+
+  <text x="312" y="420" fill="#E2E8F0" font-size="12.5" font-weight="600">1. Forward Pass → Measure Prediction Error (Loss)</text>
+  <text x="312" y="446" fill="#94A3B8" font-size="12">Inputs flow through weighted layers to compute an output prediction.</text>
+
+  <text x="312" y="482" fill="#E2E8F0" font-size="12.5" font-weight="600">2. Backward Pass → Chain Rule Gradient Attribution</text>
+  <text x="312" y="508" fill="#94A3B8" font-size="12">Each weight receives its exact share of loss sensitivity via partial derivatives.</text>
+
+  <!-- Mini Visual Formula / Code Box -->
+  <rect x="312" y="528" width="452" height="52" rx="8" fill="#060D1A" stroke="#1E3252"/>
+  <text x="330" y="551" fill="#2CE6B8" font-size="12" font-family="monospace">w_new = w_old - learning_rate * (dLoss / dw)</text>
+  <text x="330" y="570" fill="#8B5CF6" font-size="11" font-family="monospace">// Adaptive difficulty check generated: 3 practice questions ready</text>
+
+  <!-- Bottom Input Bar inside Tutor -->
+  <rect x="292" y="620" width="492" height="52" rx="12" fill="#0D1A31" stroke="#22385B"/>
+  <text x="314" y="651" fill="#64748B" font-size="13">Ask a follow-up, paste syllabus notes, or generate flashcards...</text>
+  <rect x="692" y="630" width="80" height="32" rx="8" fill="url(#violetGlow)"/>
+  <text x="732" y="651" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Ask AI</text>
+
+  <!-- Right Column Top: Learning Progress Area Chart -->
+  <rect x="828" y="218" width="428" height="232" rx="14" fill="#091326" stroke="#182B47"/>
+  <text x="850" y="250" fill="#F8FAFC" font-size="14" font-weight="700">LEARNING VELOCITY &amp; RETENTION</text>
+  <text x="850" y="270" fill="#64748B" font-size="11.5">7-Day Recall Score vs Study Hours</text>
+
+  <!-- Gridlines -->
+  <line x1="852" y1="305" x2="1232" y2="305" stroke="#13223A" stroke-dasharray="4 4"/>
+  <line x1="852" y1="345" x2="1232" y2="345" stroke="#13223A" stroke-dasharray="4 4"/>
+  <line x1="852" y1="385" x2="1232" y2="385" stroke="#13223A" stroke-dasharray="4 4"/>
+
+  <!-- Area & Line -->
+  <path d="M 852 396 C 905 384, 945 352, 995 358 C 1045 364, 1085 316, 1135 312 C 1180 308, 1205 288, 1232 284 L 1232 414 L 852 414 Z" fill="url(#cyanArea)"/>
+  <path d="M 852 396 C 905 384, 945 352, 995 358 C 1045 364, 1085 316, 1135 312 C 1180 308, 1205 288, 1232 284" fill="none" stroke="#35CFFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 852 404 C 910 398, 955 376, 1005 380 C 1055 384, 1095 344, 1145 338 C 1185 334, 1210 318, 1232 314" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="1135" cy="312" r="5" fill="#35CFFF" stroke="#091326" stroke-width="2"/>
+  <circle cx="1232" cy="284" r="5" fill="#2CE6B8" stroke="#091326" stroke-width="2"/>
+
+  <text x="852" y="434" fill="#64748B" font-size="11">Mon</text>
+  <text x="915" y="434" fill="#64748B" font-size="11">Tue</text>
+  <text x="978" y="434" fill="#64748B" font-size="11">Wed</text>
+  <text x="1041" y="434" fill="#64748B" font-size="11">Thu</text>
+  <text x="1104" y="434" fill="#64748B" font-size="11">Fri</text>
+  <text x="1167" y="434" fill="#64748B" font-size="11">Sat</text>
+  <text x="1216" y="434" fill="#2CE6B8" font-size="11" font-weight="700">Sun</text>
+
+  <!-- Right Column Bottom: Subject Mastery Breakdown -->
+  <rect x="828" y="468" width="428" height="228" rx="14" fill="#091326" stroke="#182B47"/>
+  <text x="850" y="500" fill="#F8FAFC" font-size="14" font-weight="700">TOPIC MASTERY MATRIX</text>
+
+  <text x="850" y="534" fill="#CBD5E1" font-size="12.5" font-weight="600">Deep Learning &amp; Neural Nets</text>
+  <text x="1232" y="534" text-anchor="end" fill="#2CE6B8" font-size="12.5" font-weight="700">94%</text>
+  <rect x="850" y="544" width="382" height="8" rx="4" fill="#152642"/>
+  <rect x="850" y="544" width="359" height="8" rx="4" fill="#2CE6B8"/>
+
+  <text x="850" y="582" fill="#CBD5E1" font-size="12.5" font-weight="600">Data Structures &amp; Algorithms</text>
+  <text x="1232" y="582" text-anchor="end" fill="#35CFFF" font-size="12.5" font-weight="700">89%</text>
+  <rect x="850" y="592" width="382" height="8" rx="4" fill="#152642"/>
+  <rect x="850" y="592" width="340" height="8" rx="4" fill="#35CFFF"/>
+
+  <text x="850" y="630" fill="#CBD5E1" font-size="12.5" font-weight="600">Database Systems &amp; SQL</text>
+  <text x="1232" y="630" text-anchor="end" fill="#A78BFA" font-size="12.5" font-weight="700">86%</text>
+  <rect x="850" y="640" width="382" height="8" rx="4" fill="#152642"/>
+  <rect x="850" y="640" width="328" height="8" rx="4" fill="#8B5CF6"/>
+
+  <text x="850" y="676" fill="#64748B" font-size="11">AI Study Recommendation: Practice 2 dynamic programming sets</text>
+</svg>

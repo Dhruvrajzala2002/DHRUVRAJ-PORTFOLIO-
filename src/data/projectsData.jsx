@@ -1,5 +1,5 @@
 import React from 'react';
-import { Building, FileText, ShieldCheck, HeartPulse } from 'lucide-react';
+import { Building, FileText, ShieldCheck, HeartPulse, GraduationCap } from 'lucide-react';
 
 export const projectsData = [
   {
@@ -112,6 +112,34 @@ export const projectsData = [
       architecture:
         'Built with React 18, Vite, Tailwind CSS, and MediaPipe Tasks Vision for local browser-side POS rPPG extraction, integrated with an Express + Mongoose/MongoDB backend with JWT authentication and Helmet security.',
       techStack: 'React 18, MediaPipe Vision, Recharts, Tailwind CSS, Express, MongoDB',
+    },
+  },
+  {
+    id: 'edu-ai',
+    number: '05',
+    title: 'EDU AI',
+    badge: 'EdTech & AI Assistant',
+    subtitle: 'AI-Powered Smart Learning, Tutoring & Study Assistant Platform',
+    category: 'React, AI Tutor, Smart Notes, Adaptive Quizzes',
+    icon: <GraduationCap size={22} color="#8B5CF6" />,
+    image: './projects/edu-ai.svg',
+    description:
+      'Intelligent education platform featuring an interactive AI tutor, structured study roadmaps, smart notes summarization, and adaptive quiz analytics.',
+    tags: ['React', 'JavaScript', 'AI/LLM', 'Tailwind CSS', 'Node.js'],
+    githubUrl: 'https://github.com/Dhruvrajzala2002?tab=repositories',
+    demoUrl: 'https://github.com/Dhruvrajzala2002?tab=repositories',
+    accentColor: '#8B5CF6',
+    previewType: 'eduai',
+    features: [
+      'Context-aware AI tutor for step-by-step concept explanations',
+      'Personalized course roadmaps & weekly learning goal tracking',
+      'Smart notes summarization & spaced-repetition flashcards',
+      'Adaptive practice quizzes with topic mastery analytics',
+    ],
+    details: {
+      architecture:
+        'Designed with a modular React frontend, interactive analytics charts, and AI-driven tutoring workflows tailored for personalized student learning.',
+      techStack: 'React, JavaScript, AI/LLM APIs, Tailwind CSS, Node.js',
     },
   },
 ];
