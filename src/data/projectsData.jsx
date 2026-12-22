@@ -1,5 +1,5 @@
 import React from 'react';
-import { Building, FileText, ShieldCheck } from 'lucide-react';
+import { Building, FileText, ShieldCheck, HeartPulse } from 'lucide-react';
 
 export const projectsData = [
   {
@@ -84,6 +84,34 @@ export const projectsData = [
       architecture:
         'Built on a FastAPI + SQLite3 backend powered by paraphrase-multilingual-MiniLM-L12-v2 embeddings, TF-IDF, Logistic Regression, and cosine similarity with an interactive HTML5/CSS3/Chart.js dashboard.',
       techStack: 'Python, FastAPI, SQLite3, MiniLM-L12-v2, TF-IDF, Chart.js',
+    },
+  },
+  {
+    id: 'pulse-track-ai',
+    number: '04',
+    title: 'Pulse Track AI',
+    badge: 'HealthTech & Computer Vision',
+    subtitle: 'Privacy-First Camera rPPG Heart Rate & Vital Signs Monitor',
+    category: 'React, MediaPipe, POS rPPG, Express, MongoDB',
+    icon: <HeartPulse size={22} color="#2CE6B8" />,
+    image: './projects/pulse-track-ai.jpg',
+    description:
+      'Privacy-first browser heart-rate monitoring web app using camera face landmarks and POS rPPG signal processing entirely on-device, backed by an Express + MongoDB API.',
+    tags: ['React', 'MediaPipe', 'rPPG', 'Express', 'MongoDB', 'Tailwind CSS'],
+    githubUrl: 'https://github.com/Dhruvrajzala2002/HEART-AI-',
+    demoUrl: 'https://github.com/Dhruvrajzala2002/HEART-AI-',
+    accentColor: '#2CE6B8',
+    previewType: 'pulse',
+    features: [
+      '100% on-device face landmark detection via MediaPipe Vision',
+      'Real-time contactless POS rPPG heart-rate estimation (zero video upload)',
+      'Interactive Recharts vital trends & session history tracking',
+      'Secure Express + MongoDB API with JWT auth & rate limiting',
+    ],
+    details: {
+      architecture:
+        'Built with React 18, Vite, Tailwind CSS, and MediaPipe Tasks Vision for local browser-side POS rPPG extraction, integrated with an Express + Mongoose/MongoDB backend with JWT authentication and Helmet security.',
+      techStack: 'React 18, MediaPipe Vision, Recharts, Tailwind CSS, Express, MongoDB',
     },
   },
 ];
