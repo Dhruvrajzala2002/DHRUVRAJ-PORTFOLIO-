@@ -1,5 +1,5 @@
 import React from 'react';
-import { Building, FileText, ShieldCheck, HeartPulse, GraduationCap } from 'lucide-react';
+import { Building, FileText, ShieldCheck, HeartPulse, GraduationCap, Car } from 'lucide-react';
 
 export const projectsData = [
   {
@@ -140,6 +140,35 @@ export const projectsData = [
       architecture:
         'Designed with a modular React frontend, interactive analytics charts, and AI-driven tutoring workflows tailored for personalized student learning.',
       techStack: 'React, JavaScript, AI/LLM APIs, Tailwind CSS, Node.js',
+    },
+  },
+  {
+    id: 'dubai-smart-parking-ai',
+    number: '06',
+    title: 'Dubai Smart Parking AI',
+    badge: 'Computer Vision & Smart City',
+    subtitle: 'SmartPark AI – Dubai | Real-Time AI Parking Management',
+    category: 'React, TypeScript, FastAPI, YOLO11n, OpenCV',
+    icon: <Car size={22} color="#35CFFF" />,
+    image: './projects/dubai-smart-parking-ai.jpg',
+    description:
+      'Real-time AI-powered parking management platform integrating YOLO11n and OpenCV with RTSP/RTSPS IP cameras, WebSocket slot tracking, RBAC, and an OpenRouter AI assistant.',
+    tags: ['React', 'TypeScript', 'FastAPI', 'YOLO11n', 'OpenCV', 'PostgreSQL', 'Redis', 'Docker'],
+    githubUrl: 'https://github.com/Dhruvrajzala2002?tab=repositories',
+    demoUrl: 'https://github.com/Dhruvrajzala2002?tab=repositories',
+    accentColor: '#35CFFF',
+    previewType: 'smartpark',
+    features: [
+      'YOLO11n & OpenCV vehicle detection via RTSP/RTSPS IP cameras',
+      'Polygon parking-slot mapping, temporal verification & live MJPEG feeds',
+      'Encrypted camera credentials, JWT auth, RBAC & OpenRouter AI assistant',
+      'GPU-ready Docker + Nginx deployment with 13 passing Pytest tests',
+    ],
+    details: {
+      architecture:
+        'Engineered with React, TypeScript, FastAPI, WebSockets, SQLAlchemy, PostgreSQL/SQLite, and Redis, packaged with Docker and Nginx for GPU-enabled real-time video analytics.',
+      techStack:
+        'React, TypeScript, Python, FastAPI, SQLAlchemy, PostgreSQL, SQLite, Redis, YOLO11n, OpenCV, WebSockets, OpenRouter API, JWT, RBAC, Docker, Nginx, Pytest',
     },
   },
 ];
