@@ -9,7 +9,6 @@ import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
-import ResumeModal from './components/ResumeModal';
 import FloatingAIBot from './components/FloatingAIBot';
 import GlobalBackground3D from './components/GlobalBackground3D';
 import LoadingScreen from './components/LoadingScreen';
@@ -23,7 +22,6 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [activeSection, setActiveSection] = useState('home');
   const [selectedProject, setSelectedProject] = useState(null);
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
 
   // Critical requirement: Ensure scrollRestoration is manual and page resets to top on F5 / Refresh
@@ -92,7 +90,7 @@ function App() {
       <main>
         <Hero
           scrollToSection={scrollToSection}
-          onOpenResumeModal={() => setIsResumeOpen(true)}
+          onDownloadResume={() => showToast('Dhruvraj Zala PDF Resume downloaded successfully!')}
         />
 
         <About />
@@ -119,12 +117,6 @@ function App() {
         project={selectedProject}
         onSelectProject={(project) => setSelectedProject(project)}
         onClose={() => setSelectedProject(null)}
-      />
-
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-        showToast={showToast}
       />
 
       {/* Floating Animated AI Robot Assistant */}

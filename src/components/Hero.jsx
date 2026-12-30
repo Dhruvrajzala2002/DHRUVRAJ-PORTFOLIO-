@@ -138,7 +138,7 @@ const NeuralGlobe3D = () => {
   );
 };
 
-const Hero = ({ scrollToSection, onOpenResumeModal }) => {
+const Hero = ({ scrollToSection, onDownloadResume }) => {
   return (
     <section
       id="home"
@@ -294,14 +294,16 @@ const Hero = ({ scrollToSection, onOpenResumeModal }) => {
                 <ArrowRight size={18} />
               </button>
 
-              <button
-                onClick={onOpenResumeModal}
+              <a
+                href="./Dhruvraj_Zala_Resume.pdf"
+                download="Dhruvraj_Zala_Resume.pdf"
+                onClick={() => onDownloadResume && onDownloadResume()}
                 className="btn btn-secondary btn-lg"
-                style={{ fontWeight: 600 }}
+                style={{ fontWeight: 600, textDecoration: 'none' }}
               >
                 <Download size={18} color="var(--accent-primary)" />
                 <span>Download Resume</span>
-              </button>
+              </a>
             </div>
 
             {/* Social Icons Strip */}
