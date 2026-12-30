@@ -396,17 +396,7 @@ const Hero = ({ scrollToSection, onDownloadResume }) => {
             </div>
           </div>
 
-          {/* Stat 2: 3+ Projects */}
-          <div style={{ padding: '0 12px', borderRight: '1px solid rgba(255, 255, 255, 0.08)' }} className="stat-col">
-            <div style={{ fontSize: '1.8rem', fontWeight: 900, color: 'var(--text-primary)', marginBottom: '4px' }}>
-              3+ Projects
-            </div>
-            <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
-              Built with Real Impact
-            </div>
-          </div>
-
-          {/* Stat 3: AI Specialization */}
+          {/* Stat 2: AI Specialization */}
           <div style={{ padding: '0 12px' }} className="stat-col">
             <div style={{ fontSize: '1.8rem', fontWeight: 900, color: 'var(--accent-primary)', marginBottom: '4px' }}>
               AI Specialization
