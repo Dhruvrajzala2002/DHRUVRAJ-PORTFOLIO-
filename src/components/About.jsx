@@ -103,17 +103,19 @@ const About = () => {
                 </div>
               </div>
 
-              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '20px' }}>
-                Hello! I’m <strong style={{ color: 'var(--text-primary)' }}>Dhruvrajsinh Zala</strong>, a Master of Computer Applications (MCA) student specializing in <strong style={{ color: 'var(--text-primary)' }}>Artificial Intelligence at <a href="https://www.paruluniversity.ac.in/" target="_blank" rel="noreferrer" style={{ color: 'var(--accent-primary)', textDecoration: 'underline', fontWeight: 600 }}>Parul University, Vadodara</a></strong>. With a strong foundation in computer applications from my BCA, I’m focused on turning ideas into practical software solutions through modern development and AI technologies.
-              </p>
+              <div style={{ textAlign: 'justify', textJustify: 'inter-word' }}>
+                <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '20px' }}>
+                  Hello! I’m <strong style={{ color: 'var(--text-primary)' }}>Dhruvrajsinh Zala</strong>, a Master of Computer Applications (MCA) student specializing in <strong style={{ color: 'var(--text-primary)' }}>Artificial Intelligence at <a href="https://www.paruluniversity.ac.in/" target="_blank" rel="noreferrer" style={{ color: 'var(--accent-primary)', textDecoration: 'underline', fontWeight: 600 }}>Parul University, Vadodara</a></strong>. With a strong foundation in computer applications from my BCA, I’m focused on turning ideas into practical software solutions through modern development and AI technologies.
+                </p>
 
-              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '20px' }}>
-                I enjoy building <strong style={{ color: 'var(--text-primary)' }}>AI-powered applications, modern web platforms, and intelligent APIs</strong> that solve real-world problems. From integrating AI capabilities into web applications to developing systems for areas like hostel management and education, I focus on writing clean, maintainable code and creating simple, effective user experiences.
-              </p>
+                <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '20px' }}>
+                  I enjoy building <strong style={{ color: 'var(--text-primary)' }}>AI-powered applications, modern web platforms, and intelligent APIs</strong> that solve real-world problems. From integrating AI capabilities into web applications to developing systems for areas like hostel management and education, I focus on writing clean, maintainable code and creating simple, effective user experiences.
+                </p>
 
-              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '24px' }}>
-                I’m continuously exploring <strong style={{ color: 'var(--text-primary)' }}>Artificial Intelligence, Machine Learning, modern web technologies, and software engineering</strong> while working on practical projects that help me grow as a developer.
-              </p>
+                <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '24px' }}>
+                  I’m continuously exploring <strong style={{ color: 'var(--text-primary)' }}>Artificial Intelligence, Machine Learning, modern web technologies, and software engineering</strong> while working on practical projects that help me grow as a developer.
+                </p>
+              </div>
             </div>
           </motion.div>
 
