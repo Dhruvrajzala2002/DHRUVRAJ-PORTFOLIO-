@@ -6,7 +6,7 @@ const Certifications = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const certData = {
-    imageSrc: './sih-2026-certificate.jpg',
+   imageSrc: './sih-2026-certificate.webp',
     pdfSrc: './sih-2026-certificate.pdf',
     alt: 'Smart India Hackathon (SIH) 2026 Certificate - Dhruvraj Zala',
   };

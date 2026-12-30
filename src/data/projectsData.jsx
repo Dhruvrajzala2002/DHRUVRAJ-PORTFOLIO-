@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Building, FileText, ShieldCheck, HeartPulse, GraduationCap, Car } from 'lucide-react';
 
@@ -10,7 +11,7 @@ export const projectsData = [
     subtitle: 'Student Support & Real-time Room Allocation Portal',
     category: 'PHP, MySQL, Bootstrap',
     icon: <Building size={22} color="#7B61FF" />,
-    image: './projects/hostel-helpdesk.jpg',
+    image: './projects/hostel-helpdesk.webp',
     description:
       'Student support and room management web portal with role-based access control, ticket tracking, and database administration.',
     tags: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap', 'HTML5'],
@@ -38,7 +39,7 @@ export const projectsData = [
     subtitle: "LLM-Based Autonomous Question Paper & Examination Generator",
     category: 'Next.js, FastAPI, Python, PostgreSQL',
     icon: <FileText size={22} color="#FFD21F" />,
-    image: './projects/papergen-ai.jpg',
+    image: './projects/papergen-ai.webp',
     description:
       "AI-powered examination design system transforming course syllabi into Bloom's Taxonomy-aligned question papers with interactive live editing and PDF/DOCX export.",
     tags: ['Next.js', 'React', 'FastAPI', 'Python', 'PostgreSQL', 'Docker'],
@@ -66,7 +67,7 @@ export const projectsData = [
     subtitle: 'Multilingual Fake News & Fact-Checking Detection System',
     category: 'FastAPI, Python, MiniLM NLP, Chart.js',
     icon: <ShieldCheck size={22} color="#FF6B9D" />,
-    image: './projects/factmatch-india.jpg',
+    image: './projects/factmatch-india.webp',
     description:
       'Multilingual fake news and fact-checking web application supporting English, Hindi, Gujarati, and Hinglish using hybrid ML retrieval, OCR extraction, and Chart.js analytics.',
     tags: ['Python', 'FastAPI', 'MiniLM NLP', 'TF-IDF', 'Chart.js', 'SQLite3'],
@@ -94,7 +95,7 @@ export const projectsData = [
     subtitle: 'Privacy-First Camera rPPG Heart Rate & Vital Signs Monitor',
     category: 'React, MediaPipe, POS rPPG, Express, MongoDB',
     icon: <HeartPulse size={22} color="#2CE6B8" />,
-    image: './projects/pulse-track-ai.jpg',
+    image: './projects/pulse-track-ai.webp',
     description:
       'Privacy-first browser heart-rate monitoring web app using camera face landmarks and POS rPPG signal processing entirely on-device, backed by an Express + MongoDB API.',
     tags: ['React', 'MediaPipe', 'rPPG', 'Express', 'MongoDB', 'Tailwind CSS'],
@@ -150,7 +151,7 @@ export const projectsData = [
     subtitle: 'SmartPark AI – Dubai | Real-Time AI Parking Management',
     category: 'React, TypeScript, FastAPI, YOLO11n, OpenCV',
     icon: <Car size={22} color="#35CFFF" />,
-    image: './projects/dubai-smart-parking-ai.jpg',
+    image: './projects/dubai-smart-parking-ai.webp',
     description:
       'Real-time AI-powered parking management platform integrating YOLO11n and OpenCV with RTSP/RTSPS IP cameras, WebSocket slot tracking, RBAC, and an OpenRouter AI assistant.',
     tags: ['React', 'TypeScript', 'FastAPI', 'YOLO11n', 'OpenCV', 'PostgreSQL', 'Redis', 'Docker'],
