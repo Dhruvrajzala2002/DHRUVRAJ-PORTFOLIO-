@@ -115,7 +115,7 @@ const Hero = ({ scrollToSection, onDownloadResume }) => {
             >
               I&apos;m <br />
               <span style={{ color: 'var(--accent-primary)', textShadow: '0 0 25px rgba(53, 207, 255, 0.35)' }}>
-                WEB DEVELOPER
+                AI &amp; WEB DEVELOPER
               </span>
             </h1>
 
