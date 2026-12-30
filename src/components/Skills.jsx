@@ -24,16 +24,31 @@ const Skills = () => {
   const dragStartOffsetRef = useRef(0);
 
   useEffect(() => {
-    let frameId;
-    let lastTime = performance.now();
+    const stageEl = stageRef.current;
+    if (!stageEl) return undefined;
 
-    const getPitch = () => {
-      if (window.innerWidth <= 480) return 172;
-      if (window.innerWidth <= 768) return 198;
-      return 236;
+    let frameId = null;
+    let isVisible = true;
+    let stageWidth = stageEl.clientWidth || window.innerWidth;
+    let pitch = window.innerWidth <= 480 ? 172 : window.innerWidth <= 768 ? 198 : 236;
+    let lastTime = performance.now();
+    const prevZ = new Array(skillItems.length).fill('');
+    const prevOp = new Array(skillItems.length).fill('');
+
+    const updateMetrics = () => {
+      stageWidth = stageEl.clientWidth || window.innerWidth;
+      pitch = window.innerWidth <= 480 ? 172 : window.innerWidth <= 768 ? 198 : 236;
     };
 
+    const resizeObserver = new ResizeObserver(updateMetrics);
+    resizeObserver.observe(stageEl);
+
     const tick = (now) => {
+      if (!isVisible || document.hidden) {
+        frameId = null;
+        return;
+      }
+
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
@@ -41,9 +56,7 @@ const Skills = () => {
         scrollOffsetRef.current += dt * 56;
       }
 
-      const stageWidth = stageRef.current ? stageRef.current.clientWidth : window.innerWidth;
       const halfSpan = Math.max(stageWidth * 0.52, 260);
-      const pitch = getPitch();
       const totalWidth = skillItems.length * pitch;
 
       for (let i = 0; i < skillItems.length; i++) {
@@ -63,15 +76,58 @@ const Skills = () => {
         const edgeFade = Math.abs(x) > halfSpan * 1.18 ? Math.max(0, 1 - (Math.abs(x) - halfSpan * 1.18) / 140) : 1;
 
         el.style.transform = `translate3d(${x.toFixed(1)}px, 0px, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-        el.style.zIndex = String(Math.round(10 + tSq * 40));
-        el.style.opacity = edgeFade.toFixed(3);
+
+        const nextZ = String(Math.round(10 + tSq * 40));
+        if (prevZ[i] !== nextZ) {
+          prevZ[i] = nextZ;
+          el.style.zIndex = nextZ;
+        }
+
+        const nextOp = edgeFade === 1 ? '1' : edgeFade.toFixed(2);
+        if (prevOp[i] !== nextOp) {
+          prevOp[i] = nextOp;
+          el.style.opacity = nextOp;
+        }
       }
 
       frameId = requestAnimationFrame(tick);
     };
 
-    frameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameId);
+    const startLoop = () => {
+      if (frameId === null && isVisible && !document.hidden) {
+        lastTime = performance.now();
+        frameId = requestAnimationFrame(tick);
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) {
+          startLoop();
+        } else if (frameId !== null) {
+          cancelAnimationFrame(frameId);
+          frameId = null;
+        }
+      },
+      { threshold: 0.05 }
+    );
+    intersectionObserver.observe(stageEl);
+
+    const handleVisibilityChange = () => {
+      if (!document.hidden && isVisible) {
+        startLoop();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    startLoop();
+    return () => {
+      if (frameId !== null) cancelAnimationFrame(frameId);
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
   }, []);
 
   const handlePointerDown = (e) => {

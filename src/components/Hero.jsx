@@ -1,142 +1,7 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Download, Mail, Sparkles, GraduationCap, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Download, Mail } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
-import * as THREE from 'three';
-
-// 3D Interactive Neural Globe with DZ Core Component
-const NeuralGlobe3D = () => {
-  const mountRef = useRef(null);
-
-  useEffect(() => {
-    const container = mountRef.current;
-    if (!container) return;
-
-    const width = container.clientWidth || 380;
-    const height = container.clientHeight || 380;
-
-    // Scene
-    const scene = new THREE.Scene();
-
-    // Camera
-    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-    camera.position.z = 5.2;
-
-    // Renderer
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    container.appendChild(renderer.domElement);
-
-    // Master Group
-    const masterGroup = new THREE.Group();
-    scene.add(masterGroup);
-
-    // 1. Globe Wireframe Sphere (Latitude / Longitude Lines)
-    const sphereGeo = new THREE.SphereGeometry(1.6, 28, 28);
-    const sphereMat = new THREE.MeshBasicMaterial({
-      color: 0x35CFFF,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.28,
-    });
-    const sphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
-    masterGroup.add(sphereMesh);
-
-    // 2. Neural Point Cloud (Network Nodes)
-    const pointCount = 180;
-    const pointGeo = new THREE.BufferGeometry();
-    const pointPositions = new Float32Array(pointCount * 3);
-    for (let i = 0; i < pointCount; i++) {
-      const u = Math.random();
-      const v = Math.random();
-      const theta = u * 2.0 * Math.PI;
-      const phi = Math.acos(2.0 * v - 1.0);
-      const r = 1.62 + (Math.random() - 0.5) * 0.1;
-      pointPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      pointPositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      pointPositions[i * 3 + 2] = r * Math.cos(phi);
-    }
-    pointGeo.setAttribute('position', new THREE.BufferAttribute(pointPositions, 3));
-    const pointMat = new THREE.PointsMaterial({
-      color: 0x35CFFF,
-      size: 0.05,
-      transparent: true,
-      opacity: 0.85,
-    });
-    const pointsMesh = new THREE.Points(pointGeo, pointMat);
-    masterGroup.add(pointsMesh);
-
-    // 3. Orbital Violet & Cyan Energy Rings
-    const ring1Geo = new THREE.TorusGeometry(2.1, 0.015, 16, 100);
-    const ring1Mat = new THREE.MeshBasicMaterial({
-      color: 0x7B61FF,
-      transparent: true,
-      opacity: 0.75,
-    });
-    const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
-    ring1.rotation.x = Math.PI / 3;
-    ring1.rotation.y = Math.PI / 6;
-    masterGroup.add(ring1);
-
-    const ring2Geo = new THREE.TorusGeometry(2.2, 0.015, 16, 100);
-    const ring2Mat = new THREE.MeshBasicMaterial({
-      color: 0x35CFFF,
-      transparent: true,
-      opacity: 0.7,
-    });
-    const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
-    ring2.rotation.x = -Math.PI / 4;
-    ring2.rotation.y = -Math.PI / 4;
-    masterGroup.add(ring2);
-
-    // Animation Loop
-    let animationFrameId;
-    const animate = () => {
-      animationFrameId = requestAnimationFrame(animate);
-      masterGroup.rotation.y += 0.005;
-      sphereMesh.rotation.y += 0.003;
-      ring1.rotation.z += 0.008;
-      ring2.rotation.z -= 0.006;
-      renderer.render(scene, camera);
-    };
-    animate();
-
-    const handleResize = () => {
-      if (!container) return;
-      const newW = container.clientWidth;
-      const newH = container.clientHeight;
-      camera.aspect = newW / newH;
-      camera.updateProjectionMatrix();
-      renderer.setSize(newW, newH);
-    };
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener('resize', handleResize);
-      if (container.contains(renderer.domElement)) {
-        container.removeChild(renderer.domElement);
-      }
-      renderer.dispose();
-    };
-  }, []);
-
-  return (
-    <div
-      ref={mountRef}
-      style={{
-        width: '100%',
-        height: '100%',
-        minHeight: '340px',
-        position: 'relative',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}
-    />
-  );
-};
 
 const Hero = ({ scrollToSection, onDownloadResume }) => {
   return (
@@ -456,11 +321,12 @@ const Hero = ({ scrollToSection, onDownloadResume }) => {
                   transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
                   style={{
                     position: 'absolute',
-                    top: '-75%',
-                    left: '-75%',
-                    width: '250%',
-                    height: '250%',
+                    top: '-22.5%',
+                    left: '-22.5%',
+                    width: '145%',
+                    height: '145%',
                     background: 'conic-gradient(from 0deg, transparent 0deg, transparent 240deg, #35CFFF 310deg, #64FFDA 360deg)',
+                    willChange: 'transform',
                     zIndex: 1,
                   }}
                 />

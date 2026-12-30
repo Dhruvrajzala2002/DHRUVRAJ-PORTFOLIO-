@@ -57,8 +57,10 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
   const [slideIndex, setSlideIndex] = useState(0);
   const [isResetting, setIsResetting] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
+  const [isInView, setIsInView] = useState(true);
   const [isDesktop3Up, setIsDesktop3Up] = useState(true);
 
+  const sliderRef = useRef(null);
   const dragStartXRef = useRef(0);
   const isDraggingRef = useRef(false);
   const dragMovedRef = useRef(false);
@@ -71,11 +73,24 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
     return () => mq.removeEventListener('change', updateLayout);
   }, []);
 
-  const handleNext = useCallback(() => {
-    setSlideIndex((prev) => (prev >= TOTAL_PROJECTS ? TOTAL_PROJECTS : prev + 1));
+  useEffect(() => {
+    const el = sliderRef.current;
+    if (!el) return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
+  const handleNext = useCallback(() => {
+    if (isResetting) return;
+    setSlideIndex((prev) => (prev >= TOTAL_PROJECTS ? TOTAL_PROJECTS : prev + 1));
+  }, [isResetting]);
+
   const handlePrev = useCallback(() => {
+    if (isResetting) return;
     if (slideIndex <= 0) {
       setIsResetting(true);
       setSlideIndex(TOTAL_PROJECTS);
@@ -88,27 +103,21 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
     } else {
       setSlideIndex((prev) => prev - 1);
     }
-  }, [slideIndex]);
+  }, [slideIndex, isResetting]);
 
   useEffect(() => {
-    if (isPaused || isModalOpen) return undefined;
-
-    const initialTimer = setTimeout(() => {
-      if (!isDraggingRef.current) handleNext();
-    }, 1000);
+    if (isPaused || isModalOpen || !isInView) return undefined;
 
     const timer = setInterval(() => {
       if (isDraggingRef.current) return;
       handleNext();
-    }, 2200);
+    }, 2600);
 
-    return () => {
-      clearTimeout(initialTimer);
-      clearInterval(timer);
-    };
-  }, [isPaused, isModalOpen, handleNext]);
+    return () => clearInterval(timer);
+  }, [isPaused, isModalOpen, isInView, handleNext]);
 
-  const handleTransitionEnd = () => {
+  const handleTransitionEnd = (e) => {
+    if (e.target !== e.currentTarget) return;
     if (slideIndex >= TOTAL_PROJECTS) {
       setIsResetting(true);
       setSlideIndex(0);
@@ -200,6 +209,7 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
 
         {/* Horizontal Sliding Carousel */}
         <motion.div
+          ref={sliderRef}
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -224,8 +234,8 @@ const Projects = ({ onSelectProject, isModalOpen = false }) => {
               className="projects-slider-track"
               onTransitionEnd={handleTransitionEnd}
               style={{
-                transform: `translateX(calc(-${slideIndex} * (100% + var(--projects-gap)) / var(--visible-projects)))`,
-                transition: isResetting ? 'none' : 'transform 0.72s cubic-bezier(0.16, 1, 0.3, 1)',
+                transform: `translate3d(calc(-${slideIndex} * (100% + var(--projects-gap)) / var(--visible-projects)), 0, 0)`,
+                transition: isResetting ? 'none' : 'transform 0.68s cubic-bezier(0.16, 1, 0.3, 1)',
               }}
             >
               {slides.map((project, idx) => (

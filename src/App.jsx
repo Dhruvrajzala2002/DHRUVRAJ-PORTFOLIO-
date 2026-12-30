@@ -10,13 +10,12 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
 import FloatingAIBot from './components/FloatingAIBot';
-import GlobalBackground3D from './components/GlobalBackground3D';
 import LoadingScreen from './components/LoadingScreen';
 import MouseSpotlight from './components/MouseSpotlight';
 import ScrollProgressBar from './components/ScrollProgressBar';
 import { motion, AnimatePresence } from 'framer-motion';
 
-import { CheckCircle, Cpu } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -32,23 +31,26 @@ function App() {
     window.scrollTo(0, 0);
   }, []);
 
-  // ScrollSpy to update active navbar section based on viewport scroll position
+  // ScrollSpy to update active navbar section via IntersectionObserver (zero layout thrash)
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = ['home', 'about', 'skills', 'projects', 'certifications', 'education', 'contact'];
-      const scrollPosition = window.scrollY + 200;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const sectionEl = document.getElementById(sections[i]);
-        if (sectionEl && sectionEl.offsetTop <= scrollPosition) {
-          setActiveSection(sections[i]);
-          break;
+    const sectionIds = ['home', 'about', 'skills', 'projects', 'certifications', 'education', 'contact'];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
         }
-      }
-    };
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+    );
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   const scrollToSection = (sectionId) => {

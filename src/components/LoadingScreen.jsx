@@ -14,9 +14,9 @@ const LoadingScreen = ({ onComplete }) => {
   ];
 
   useEffect(() => {
-    // Progress counter animation
-    const duration = 2800; // 2.8 seconds loading
-    const intervalTime = 30;
+    // Snappy boot progress sequence
+    const duration = 1100;
+    const intervalTime = 40;
     const steps = duration / intervalTime;
     const increment = 100 / steps;
 
@@ -31,7 +31,6 @@ const LoadingScreen = ({ onComplete }) => {
       });
     }, intervalTime);
 
-    // Status text cycle
     const statusTimer = setInterval(() => {
       setStatusIndex((prev) => {
         if (prev < statuses.length - 1) {
@@ -51,7 +50,7 @@ const LoadingScreen = ({ onComplete }) => {
     if (progress === 100) {
       const timeout = setTimeout(() => {
         if (onComplete) onComplete();
-      }, 600); // Small delay for smooth exit transition
+      }, 220);
       return () => clearTimeout(timeout);
     }
   }, [progress, onComplete]);
@@ -59,9 +58,9 @@ const LoadingScreen = ({ onComplete }) => {
   return (
     <motion.div
       initial={{ opacity: 1 }}
-      exit={{ 
+      exit={{
         opacity: 0,
-        transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] }
+        transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
       }}
       style={{
         position: 'fixed',
@@ -132,22 +131,24 @@ const LoadingScreen = ({ onComplete }) => {
 
           {/* Scanning Laser Line */}
           <motion.div
-            animate={{ 
-              top: ['18%', '82%', '18%'],
-              opacity: [0.3, 0.85, 0.3]
+            animate={{
+              y: [0, 210, 0],
+              opacity: [0.35, 0.85, 0.35],
             }}
-            transition={{ 
-              duration: 3, 
-              repeat: Infinity, 
-              ease: 'easeInOut' 
+            transition={{
+              duration: 2.2,
+              repeat: Infinity,
+              ease: 'easeInOut',
             }}
             style={{
               position: 'absolute',
+              top: '18%',
               left: '8%',
               width: '84%',
               height: '2px',
               background: 'linear-gradient(90deg, transparent, #00f2fe, #4facfe, transparent)',
               boxShadow: '0 0 10px #00f2fe, 0 0 20px #4facfe',
+              willChange: 'transform, opacity',
               zIndex: 3,
             }}
           />
@@ -194,12 +195,16 @@ const LoadingScreen = ({ onComplete }) => {
             border: '1px solid rgba(255, 255, 255, 0.1)',
           }}
         >
-          <motion.div
+          <div
             style={{
               height: '100%',
+              width: '100%',
               background: 'linear-gradient(90deg, #00f2fe, #4facfe)',
               boxShadow: '0 0 10px #00f2fe',
-              width: `${progress}%`,
+              transform: `scaleX(${progress / 100})`,
+              transformOrigin: 'left center',
+              transition: 'transform 60ms linear',
+              willChange: 'transform',
             }}
           />
         </div>
