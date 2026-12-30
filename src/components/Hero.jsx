@@ -367,27 +367,29 @@ const Hero = ({ scrollToSection, onDownloadResume }) => {
           </motion.div>
         </div>
 
-        {/* Achievement Strip (Directly Below Hero Grid as per Mockup) */}
+        {/* Achievement Strip (Directly Below Hero Grid) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="glass-card"
+          className="glass-card hero-stats-strip"
           style={{
-            padding: '24px 36px',
+            maxWidth: '720px',
+            margin: '0 auto',
+            padding: '24px 28px',
             borderRadius: '20px',
             background: 'linear-gradient(135deg, rgba(9, 24, 42, 0.75) 0%, rgba(5, 13, 24, 0.85) 100%)',
             border: '1px solid rgba(53, 207, 255, 0.25)',
             boxShadow: '0 15px 35px rgba(0, 0, 0, 0.6)',
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '24px',
+            gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+            gap: 0,
             alignItems: 'center',
             textAlign: 'center',
           }}
         >
           {/* Stat 1: 7.88 CGPA */}
-          <div style={{ padding: '0 12px', borderRight: '1px solid rgba(255, 255, 255, 0.08)' }} className="stat-col">
+          <div style={{ padding: '4px 24px', borderRight: '1px solid rgba(255, 255, 255, 0.1)' }} className="stat-col">
             <div style={{ fontSize: '1.8rem', fontWeight: 900, color: 'var(--text-primary)', marginBottom: '4px' }}>
               7.88 CGPA
             </div>
@@ -397,7 +399,7 @@ const Hero = ({ scrollToSection, onDownloadResume }) => {
           </div>
 
           {/* Stat 2: AI Specialization */}
-          <div style={{ padding: '0 12px' }} className="stat-col">
+          <div style={{ padding: '4px 24px' }} className="stat-col">
             <div style={{ fontSize: '1.8rem', fontWeight: 900, color: 'var(--accent-primary)', marginBottom: '4px' }}>
               AI Specialization
             </div>
@@ -415,15 +417,19 @@ const Hero = ({ scrollToSection, onDownloadResume }) => {
             gap: 36px !important;
           }
         }
-        @media (max-width: 768px) {
+        @media (max-width: 640px) {
+          .hero-stats-strip {
+            grid-template-columns: 1fr !important;
+            padding: 20px 24px !important;
+          }
           .stat-col {
             border-right: none !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0 0 16px !important;
           }
           .stat-col:last-child {
             border-bottom: none !important;
-            padding-bottom: 0;
+            padding: 16px 0 0 !important;
           }
         }
       `}</style>
