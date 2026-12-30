@@ -348,7 +348,7 @@ const Hero = ({ scrollToSection, onDownloadResume }) => {
                 >
                   <img
                     src="./dhruvraj-profile.png"
-                    alt="Dhruvraj Zala — Web Developer portrait"
+                    alt="Dhruvraj Zala — AI and Web Developer"
                     decoding="async"
                     fetchPriority="high"
                     style={{
