@@ -89,7 +89,7 @@ const ResumeModal = ({ isOpen, onClose, showToast }) => {
                 Dhruvraj Zala
               </h2>
               <p style={{ fontSize: '0.9rem', color: 'var(--accent-primary)', fontWeight: 600 }}>
-                MCA Student | AI & Web Development Enthusiast
+                Web Developer | MCA (Artificial Intelligence)
               </p>
             </div>
           </div>
@@ -103,20 +103,20 @@ const ResumeModal = ({ isOpen, onClose, showToast }) => {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
                 <Phone size={14} color="var(--accent-primary)" />
-                <span>+91-75670-12355</span>
+                <span>+91 75670 12355</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
                 <MapPin size={14} color="var(--accent-primary)" />
-                <span>Gujarat, India</span>
+                <span>Anand, Gujarat, India</span>
               </div>
             </div>
 
             <div>
               <h3 style={{ fontSize: '0.9rem', textTransform: 'uppercase', color: 'var(--accent-primary)', letterSpacing: '0.08em', marginBottom: '8px' }}>
-                Career Objective
+                Professional Summary
               </h3>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                To secure an entry-level position in the IT industry as a Software Developer, Web Developer, or AI Engineer, where I can apply my technical expertise in Artificial Intelligence and Web Development to drive innovation and solve real-world problems.
+                MCA student specializing in Artificial Intelligence, with hands-on experience developing web and AI-powered applications involving computer vision, LLM-based content generation, multilingual fact-checking, and real-time web systems using Python, FastAPI, React, Next.js, TypeScript, Docker, and automated testing.
               </p>
             </div>
 
@@ -126,20 +126,43 @@ const ResumeModal = ({ isOpen, onClose, showToast }) => {
               </h3>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <li style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
-                  🎓 <strong>MCA</strong> — Parul University, Vadodara (2025–2027, Pursuing) | <em>Specialization: Artificial Intelligence</em>
+                  🎓 <strong>Master of Computer Applications (MCA)</strong> — Parul University, Vadodara (2025–2027, Pursuing) | <em>Specialization: Artificial Intelligence</em>
                 </li>
                 <li style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
-                  🎓 <strong>BCA</strong> — Natubhai V. Patel College of Pure & Applied Science, Anand (2020–2023, Completed)
+                  🎓 <strong>Bachelor of Computer Applications (BCA)</strong> — Natubhai V. Patel College of Pure & Applied Science • Sardar Patel University, Anand (2020–2023, Completed)
                 </li>
               </ul>
             </div>
 
             <div>
               <h3 style={{ fontSize: '0.9rem', textTransform: 'uppercase', color: 'var(--accent-primary)', letterSpacing: '0.08em', marginBottom: '8px' }}>
-                Technical Skills & Projects
+                Technical Skills & Selected Projects
               </h3>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                {['Python', 'Java', 'C++', 'JavaScript', 'MySQL', 'Artificial Intelligence', 'PaperGen AI', 'FactMatch India', 'Pulse Track AI', 'EDU AI', 'Hostel Help Desk'].map((skill, sIdx) => (
+                {[
+                  'Python',
+                  'Java',
+                  'C++',
+                  'JavaScript',
+                  'PHP',
+                  'TypeScript',
+                  'React.js',
+                  'Next.js',
+                  'Tailwind CSS',
+                  'FastAPI',
+                  'Node.js',
+                  'Express.js',
+                  'YOLO11n & OpenCV',
+                  'LLMs (OpenAI, Gemini, OpenRouter)',
+                  'MySQL / PostgreSQL / MongoDB',
+                  'Docker & Git',
+                  'ASP.NET Core & C#',
+                  'SmartPark AI – Dubai',
+                  'Hostel Help Desk',
+                  'PaperGen AI',
+                  'FactMatch India',
+                  'Pulse AI',
+                ].map((skill, sIdx) => (
                   <span key={sIdx} style={{ padding: '4px 10px', borderRadius: '6px', backgroundColor: 'rgba(255, 255, 255, 0.05)', fontSize: '0.8rem', color: 'var(--text-secondary)', border: '1px solid var(--border-subtle)' }}>
                     {skill}
                   </span>
