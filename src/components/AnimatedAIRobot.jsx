@@ -251,7 +251,7 @@ const AnimatedAIRobot = () => {
               >
                 {/* Robot Image */}
                 <motion.img
-                  src="/cyber-robot.jpg"
+                  src="/cyber-robot.webp"
                   alt="Futuristic AI Robot"
                   style={{
                     width: '105%',
